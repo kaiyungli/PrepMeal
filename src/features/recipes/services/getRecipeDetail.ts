@@ -3,7 +3,7 @@
  *
  * Single source for fetching recipe detail from database.
  * Uses RPC function get_recipe_detail_json for single DB round trip.
- * Falls back to multi-query approach if RPC fails.
+ * Falls back to direct reads when the RPC is unavailable on an older schema.
  */
 import { supabaseServer } from '@/lib/supabaseServer';
 
@@ -105,8 +105,11 @@ export async function getRecipeDetail(recipeIdOrSlug: string, traceId?: string):
 
   // If RPC succeeds, return directly
   if (!rpcError && rpcRecipe) {
+    if (!Array.isArray(rpcRecipe.ingredients) || !Array.isArray(rpcRecipe.steps)) {
+      throw new Error('Recipe fetch failed');
+    }
     let detail = rpcRecipe;
-    const needsIngredientMetadata = Array.isArray(rpcRecipe.ingredients) && rpcRecipe.ingredients.some(
+    const needsIngredientMetadata = rpcRecipe.ingredients.some(
       (ingredient: RecipeIngredient) => ingredient.is_optional === undefined || ingredient.prep_note === undefined
     );
     // Older RPC versions omit these columns. Re-check public visibility when
@@ -124,12 +127,12 @@ export async function getRecipeDetail(recipeIdOrSlug: string, traceId?: string):
       const { data, error } = await supabase.from('recipe_ingredients')
         .select('quantity, is_optional, prep_note, unit:units(id, code, name, display_name_zh), ingredients(id, name, slug, shopping_category)')
         .eq('recipe_id', detail.id);
-      if (error) throw new Error('Recipe fetch failed');
-      detail = { ...detail, ingredients: (data || []).map(mapIngredientRow) };
+      if (error || !data) throw new Error('Recipe fetch failed');
+      detail = { ...detail, ingredients: data.map(mapIngredientRow) };
     }
     const resolvedId = detail.id;
-    const ingredientCount = Array.isArray(rpcRecipe.ingredients) ? rpcRecipe.ingredients.length : 0;
-    const stepCount = Array.isArray(rpcRecipe.steps) ? rpcRecipe.steps.length : 0;
+    const ingredientCount = detail.ingredients.length;
+    const stepCount = detail.steps.length;
 
     console.log('[recipe-detail] service_total', {
       traceId,
@@ -150,12 +153,17 @@ export async function getRecipeDetail(recipeIdOrSlug: string, traceId?: string):
     throw new Error('Recipe not found');
   }
 
-  // Fallback: RPC failed, use old multi-query approach
-  console.error('[recipe-detail] rpc_failed_fallback', {
+  // Avoid issuing more queries when the database timed out or failed.
+  // The compatibility path is only for installations missing this RPC.
+  const canFallback = rpcError.code === 'PGRST202';
+  console.error('[recipe-detail] rpc_failed', {
     traceId,
     id_or_slug: recipeIdOrSlug,
-    error: rpcError.message
+    code: rpcError.code,
+    error: rpcError.message,
+    fallback: canFallback,
   });
+  if (!canFallback) throw new Error('Recipe fetch failed');
 
   // Legacy multi-query approach
   // Detect UUID vs slug - UUIDs follow specific pattern
@@ -267,8 +275,11 @@ export async function getRecipeDetail(recipeIdOrSlug: string, traceId?: string):
     });
   }
 
-  const ingredientCount = (ingredientsResult?.data || []).length;
-  const stepCount = (stepsResult?.data || []).length;
+  if (ingredientsResult.error || stepsResult.error || !ingredientsResult.data || !stepsResult.data) {
+    throw new Error('Recipe fetch failed');
+  }
+  const ingredientCount = ingredientsResult.data.length;
+  const stepCount = stepsResult.data.length;
 
   console.log('[recipe-detail] ingredients_query_done', {
     traceId,
@@ -292,9 +303,9 @@ export async function getRecipeDetail(recipeIdOrSlug: string, traceId?: string):
   });
   
   // Transform ingredients with joined unit (no separate query needed)
-  const ingredients = (ingredientsResult?.data || []).map(mapIngredientRow);
+  const ingredients = ingredientsResult.data.map(mapIngredientRow);
 
-  const steps = (stepsResult?.data || []).map((s) => ({
+  const steps = stepsResult.data.map((s) => ({
     step_no: s.step_no,
     text: s.text,
     time_seconds: s.time_seconds

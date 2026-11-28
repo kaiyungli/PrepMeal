@@ -81,12 +81,15 @@ function createDatabase({
       if (table === 'recipe_ingredients') {
         return {
           select: () => ({
-            in: async () => {
-              ingredientQueryCount += 1;
-              return failingTable === 'recipe_ingredients'
-                ? { data: null, error: queryError }
-                : { data: ingredientRows, error: null };
-            },
+            in: () => ({
+              eq: async (column: string, value: boolean) => {
+                expect([column, value]).toEqual(['recipes.is_public', true]);
+                ingredientQueryCount += 1;
+                return failingTable === 'recipe_ingredients'
+                  ? { data: null, error: queryError }
+                  : { data: ingredientRows, error: null };
+              },
+            }),
           }),
         };
       }

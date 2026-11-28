@@ -47,17 +47,19 @@ describe('recipe page for an old slug', () => {
     expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
   });
 
-  it.each(['Recipe fetch failed', 'Supabase is not configured', null])('does not turn an unconfirmed source failure into a permanent redirect: %s', async error => {
-    loadRecipeDetailMock.mockResolvedValueOnce({ recipe: null, error }).mockResolvedValueOnce(target);
-    expect(await getStaticProps({ params: { id: oldSlug } })).toEqual(notFound);
+  it.each(['Recipe fetch failed', 'Supabase is not configured', null])('fails regeneration when the source lookup is inconclusive: %s', async error => {
+    loadRecipeDetailMock.mockResolvedValueOnce({ recipe: null, error });
+    await expect(getStaticProps({ params: { id: oldSlug } })).rejects.toThrow('Recipe fetch failed');
     expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
   });
 
-  it.each([
-    missing, { recipe: null, error: 'Recipe fetch failed' },
-    { recipe: { id: 'r', slug: 'wrong-target' }, error: null },
-    { recipe: { id: 'r', slug: 'nikujaga' }, error: 'Recipe fetch failed' },
-  ])('never permanently redirects to a missing, private, failed or mismatched target', async result => {
+  it.each([null, target.recipe])('fails regeneration when the redirect target lookup fails', async recipe => {
+    loadRecipeDetailMock.mockResolvedValueOnce(missing).mockResolvedValueOnce({ recipe, error: 'Recipe fetch failed' });
+    await expect(getStaticProps({ params: { id: oldSlug } })).rejects.toThrow('Recipe fetch failed');
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([missing, { recipe: { id: 'r', slug: 'wrong-target' }, error: null }])('never redirects to a missing, private or mismatched target', async result => {
     loadRecipeDetailMock.mockResolvedValueOnce(missing).mockResolvedValueOnce(result);
     expect(await getStaticProps({ params: { id: oldSlug } })).toEqual(notFound);
     expect(loadRecipeDetailMock).toHaveBeenCalledTimes(2);

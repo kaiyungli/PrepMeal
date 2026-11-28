@@ -105,11 +105,13 @@ export async function getStaticProps({ params }) {
   ]);
 
   if (!recipe) {
+    if (error !== 'Recipe not found') throw new Error('Recipe fetch failed');
     const renamed = canonicalRecipeSlug(params.id);
     // Never permanently cache a redirect caused by a fetch outage or a target
     // that is missing/private. Next.js permanent:true emits HTTP 308.
-    if (error === 'Recipe not found' && renamed !== params.id) {
+    if (renamed !== params.id) {
       const target = await loadRecipeDetail(renamed);
+      if (target.error && target.error !== 'Recipe not found') throw new Error('Recipe fetch failed');
       if (!target.error && target.recipe?.slug === renamed) {
         return {
           redirect: { destination: `/recipes/${encodeURIComponent(renamed)}`, permanent: true },

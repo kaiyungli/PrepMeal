@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { GuidePage, GuideSection } from '@/components/guides/GuidePage';
-import { SAMPLE_PLAN_DAYS, type SamplePlan } from '@/features/guides/samplePlan';
+import type { SamplePlan } from '@/features/guides/samplePlan';
 
 const STORE_CATEGORIES = new Set(['seasoning', 'pantry']);
 type Props = { plan: SamplePlan; firstTrip: SamplePlan; secondTrip: SamplePlan };
@@ -106,13 +106,9 @@ export default function MealPlanExample({ plan, firstTrip, secondTrip }: Props) 
 }
 
 export async function getStaticProps() {
-  const { loadSamplePlan } = await import('@/features/guides/samplePlan.server');
-  const [plan, firstTrip, secondTrip] = await Promise.all([
-    loadSamplePlan(SAMPLE_PLAN_DAYS, undefined, true),
-    loadSamplePlan(SAMPLE_PLAN_DAYS.slice(0, 3), undefined, true),
-    loadSamplePlan(SAMPLE_PLAN_DAYS.slice(3), undefined, true),
-  ]);
-  // Keep the previous ISR page if any dish or ingredient calculation is missing.
-  if (!plan || !firstTrip || !secondTrip) throw new Error('Unable to load the sample meal plan');
-  return { props: { plan, firstTrip, secondTrip }, revalidate: 3600 };
+  const { loadMealPlanExample } = await import('@/features/guides/samplePlan.server');
+  const example = await loadMealPlanExample();
+  // Throw so ISR retains the last complete example.
+  if (!example) throw new Error('Unable to load the sample meal plan');
+  return { props: example, revalidate: 3600 };
 }

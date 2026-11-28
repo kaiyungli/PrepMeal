@@ -13,9 +13,8 @@ vi.mock('@/features/layout/hooks/useHeaderController', () => ({
 vi.mock('@/features/home/hooks/useHomeFeaturedFavorites', () => ({ useHomeFeaturedFavorites: () => ({ isFavorite: () => false, isPending: () => false, onFavoriteClick: vi.fn(), toast: null }) }));
 import Home from '@/pages/index';
 import MealPlanExample, { getStaticProps as getMealExampleProps } from '@/pages/meal-plan-example';
-import { SAMPLE_PLAN_DAYS } from '@/features/guides/samplePlan';
-const { loadSamplePlanMock } = vi.hoisted(() => ({ loadSamplePlanMock: vi.fn() }));
-vi.mock('@/features/guides/samplePlan.server', () => ({ loadSamplePlan: loadSamplePlanMock }));
+const { loadMealPlanExampleMock } = vi.hoisted(() => ({ loadMealPlanExampleMock: vi.fn() }));
+vi.mock('@/features/guides/samplePlan.server', () => ({ loadMealPlanExample: loadMealPlanExampleMock }));
 import HealthyDinnerGuide from '@/pages/healthy-dinner-guide';
 import IngredientPairingGuide from '@/pages/ingredient-pairing-guide';
 import About from '@/pages/about';
@@ -175,19 +174,14 @@ describe('guide pages render real content on the server', () => {
   it('calculates complete five-night and separate three/two-night lists using the same servings calculator', async () => {
     const firstTrip = { ...PLAN, itemCount: 12 };
     const secondTrip = { ...PLAN, itemCount: 8 };
-    loadSamplePlanMock.mockReset().mockResolvedValueOnce(PLAN).mockResolvedValueOnce(firstTrip).mockResolvedValueOnce(secondTrip);
+    loadMealPlanExampleMock.mockReset().mockResolvedValueOnce({ plan: PLAN, firstTrip, secondTrip });
     const result = await getMealExampleProps();
-    expect(loadSamplePlanMock.mock.calls).toEqual([
-      [SAMPLE_PLAN_DAYS, undefined, true],
-      [SAMPLE_PLAN_DAYS.slice(0, 3), undefined, true],
-      [SAMPLE_PLAN_DAYS.slice(3), undefined, true],
-    ]);
+    expect(loadMealPlanExampleMock).toHaveBeenCalledTimes(1);
     expect(result).toEqual({ props: { plan: PLAN, firstTrip, secondTrip }, revalidate: 3600 });
   });
 
-  it.each([0, 1, 2])('keeps ISR from publishing partial shopping data when calculation %i fails', async (failed) => {
-    loadSamplePlanMock.mockReset();
-    for (let i = 0; i < 3; i++) loadSamplePlanMock.mockResolvedValueOnce(i === failed ? null : PLAN);
+  it('keeps ISR from publishing partial shopping data when loading fails', async () => {
+    loadMealPlanExampleMock.mockReset().mockResolvedValueOnce(null);
     await expect(getMealExampleProps()).rejects.toThrow('Unable to load the sample meal plan');
   });
 

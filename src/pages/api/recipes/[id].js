@@ -61,13 +61,14 @@ export default async function handler(req, res) {
         start,
         meta: { recipeId: id, success: false }
       });
-      console.log('[recipe-detail-api] response_not_found', {
+      console.log('[recipe-detail-api] response_error', {
         traceId,
         id,
         duration_ms: Math.round(perfNow() - start),
         error: error || 'Recipe not found'
       });
-      return res.status(404).json({ error: error || 'Recipe not found' });
+      if (error !== 'Recipe not found') return res.status(503).json({ error: 'Recipe fetch failed' });
+      return res.status(404).json({ error });
     }
 
     perfLog({
