@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const db = vi.hoisted(() => ({ rows: [] as Array<{ slug: string; updated_at: string | null }>, ranges: [] as Array<[number, number]> }));
+const db = vi.hoisted(() => ({ rows: [] as Array<{ slug: string; updated_at: string | null }>, ranges: [] as Array<[number, number]>, failFrom: -1, throws: false, missing: false }));
 vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     from: () => {
@@ -10,6 +10,10 @@ vi.mock('@supabase/supabase-js', () => ({
         order: () => query,
         range: async (from: number, to: number) => {
           db.ranges.push([from, to]);
+          if (from === db.failFrom) {
+            if (db.throws) throw new Error('network failure');
+            return { data: null, error: db.missing ? null : { code: '57014' } };
+          }
           return { data: db.rows.slice(from, to + 1), error: null };
         },
       };
@@ -29,7 +33,7 @@ async function render() {
 }
 
 beforeEach(() => {
-  db.rows = []; db.ranges = [];
+  db.rows = []; db.ranges = []; db.failFrom = -1; db.throws = false; db.missing = false;
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://127.0.0.1:54321';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'synthetic-service';
 });
@@ -58,5 +62,31 @@ describe('sitemap.xml', () => {
   it('turns invalid timestamps into no lastmod', () => {
     expect(toLastmod('not a date')).toBe('');
     expect(toLastmod(undefined)).toBe('');
+  });
+});
+
+
+describe('sitemap failure responses', () => {
+  it.each([0, 1000])('never caches partial output after a failure at offset %i', async from => {
+    db.rows = Array.from({ length: 1001 }, (_, i) => ({ slug: `r-${i}`, updated_at: null }));
+    db.failFrom = from;
+    const res = await render();
+    expect(res.statusCode).toBe(503);
+    expect(res.headers['Cache-Control']).toBe('no-store');
+    expect(res.body).not.toContain('<urlset');
+    expect(res.body).not.toContain('/recipes/');
+  });
+  it.each(['exception', 'missing-data', 'missing-key'])('does not publish a success after %s', async mode => {
+    db.failFrom = 0; db.throws = mode === 'exception'; db.missing = mode === 'missing-data';
+    if (mode === 'missing-key') delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const res = await render();
+    expect(res.statusCode).toBe(503);
+    expect(res.headers['Cache-Control']).toBe('no-store');
+  });
+  it('retains a cacheable static sitemap for a successful empty public catalogue', async () => {
+    const res = await render();
+    expect(res.statusCode).toBe(200);
+    expect(res.body.match(/<loc>/g)).toHaveLength(15);
+    expect(res.headers['Cache-Control']).toContain('s-maxage=86400');
   });
 });

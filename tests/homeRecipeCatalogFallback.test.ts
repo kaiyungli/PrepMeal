@@ -19,7 +19,7 @@ vi.mock('@/lib/supabaseServer', () => ({
   },
 }));
 
-import { fetchHomeRecipeCatalog } from '@/lib/recipesServer';
+import { fetchHomeRecipeCatalog, fetchRecipesForServerWithTotal } from '@/lib/recipesServer';
 
 describe('homepage catalogue preload fallback', () => {
   beforeEach(() => {
@@ -46,5 +46,28 @@ describe('homepage catalogue preload fallback', () => {
     expect(await fetchHomeRecipeCatalog()).toBeNull();
     limit.mockImplementation(() => { throw new Error('network failure'); });
     expect(await fetchHomeRecipeCatalog()).toBeNull();
+  });
+});
+
+
+describe('recipe list preload failure handling', () => {
+  beforeEach(() => { limit.mockReset(); });
+  it('returns real populated and empty public results', async () => {
+    limit.mockResolvedValueOnce({ data: [{ id: 1 }], count: 2, error: null });
+    expect(await fetchRecipesForServerWithTotal()).toEqual({ recipes: [{ id: 1 }], total: 2 });
+    limit.mockResolvedValueOnce({ data: [], count: 0, error: null });
+    expect(await fetchRecipesForServerWithTotal()).toEqual({ recipes: [], total: 0 });
+  });
+  it('rejects query failures instead of returning a successful empty catalogue', async () => {
+    limit.mockResolvedValueOnce({ data: null, count: null, error: { code: '57014' } });
+    await expect(fetchRecipesForServerWithTotal()).rejects.toThrow();
+    limit.mockRejectedValueOnce(new Error('network failure'));
+    await expect(fetchRecipesForServerWithTotal()).rejects.toThrow();
+  });
+  it('rejects missing data or count instead of pretending the catalogue is empty', async () => {
+    for (const result of [{ data: null, count: 0 }, { data: [], count: null }]) {
+      limit.mockResolvedValueOnce({ ...result, error: null });
+      await expect(fetchRecipesForServerWithTotal()).rejects.toThrow();
+    }
   });
 });

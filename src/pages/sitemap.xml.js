@@ -67,7 +67,7 @@ async function fetchRecipeSlugs() {
     
     if (!supabaseKey) {
       console.error('[sitemap] no supabase key');
-      return [];
+      return null;
     }
     
     const supabase = createClient(supabaseUrl, supabaseKey);
@@ -83,16 +83,16 @@ async function fetchRecipeSlugs() {
         .order('slug', { ascending: true })
         .range(from, from + PAGE_SIZE - 1);
 
-      if (error) {
-        console.error('[sitemap] query error:', error.message);
-        return rows;
+      if (error || !data) {
+        console.error('[sitemap] query failed');
+        return null;
       }
-      rows.push(...(data || []));
-      if (!data || data.length < PAGE_SIZE) return rows;
+      rows.push(...data);
+      if (data.length < PAGE_SIZE) return rows;
     }
   } catch (err) {
     console.error('[sitemap] exception:', err.message);
-    return [];
+    return null;
   }
 }
 
@@ -101,7 +101,16 @@ export async function getServerSideProps({ res }) {
   
   // Fetch recipe slugs
   const recipes = await fetchRecipeSlugs();
-  
+  // Never cache a partial sitemap as a valid replacement after a database outage.
+  // A successful empty catalogue still publishes the static URLs below.
+  if (!recipes) {
+    res.statusCode = 503;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end('Sitemap temporarily unavailable');
+    return { props: {} };
+  }
+
   // Add recipe URLs
   if (recipes && recipes.length > 0) {
     for (const recipe of recipes) {
