@@ -71,25 +71,18 @@ export async function fetchRecipesForServer(limit = 24) {
  * Fetch recipes for server-side props with total count
  */
 export async function fetchRecipesForServerWithTotal(limit = 24) {
-  if (!supabaseServer) return { recipes: [], total: 0 };
+  // Failure must propagate to ISR; an empty success would replace cached content.
+  if (!supabaseServer) throw new Error('Recipe catalogue is not configured');
+  const { data, error, count } = await supabaseServer
+    .from('recipes')
+    .select(CARD_FIELDS, { count: 'exact' })
+    .eq('is_public', true)
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(limit);
 
-  try {
-    const { data, error, count } = await supabaseServer
-      .from('recipes')
-      .select(CARD_FIELDS, { count: 'exact' })
-      .eq('is_public', true)
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: false })
-      .limit(limit);
-
-    if (error) return { recipes: [], total: 0 };
-    return {
-      recipes: data || [],
-      total: count ?? 0
-    };
-  } catch {
-    return { recipes: [], total: 0 };
-  }
+  if (error || !data || count == null) throw new Error('Unable to load recipe catalogue');
+  return { recipes: data, total: count };
 }
 
 const LINK_FIELDS = 'id, slug, name, meal_role, is_complete_meal, primary_protein, cuisine, method, flavor';

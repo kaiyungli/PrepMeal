@@ -282,9 +282,7 @@ export async function getStaticProps() {
       duration_ms,
       error: String(err)
     });
-    return {
-      props: { initialRecipes: [], initialTotalCount: 0 },
-      revalidate: 60
-    };
+    // Preserve the previous complete page on an ISR regeneration failure.
+    throw err;
   }
 }

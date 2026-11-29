@@ -1,8 +1,11 @@
 {
-  "regions": ["syd1"],
+  "regions": [
+    "syd1"
+  ],
   "git": {
     "deploymentEnabled": {
-      "fix/public-recipe-sample-plan-timeouts": false
+      "fix/public-recipe-sample-plan-timeouts": false,
+      "fix/catalogue-failure-cache": false
     }
   },
   "env": {
