@@ -1,5 +1,10 @@
 {
   "regions": ["syd1"],
+  "git": {
+    "deploymentEnabled": {
+      "fix/public-recipe-sample-plan-timeouts": false
+    }
+  },
   "env": {
     "FAVORITES_RPC_COMPARISON_ENABLED": "1",
     "FAVORITES_PREVIEW_RPC_ENABLED": "1",

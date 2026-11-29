@@ -90,8 +90,10 @@ function fakeSupabase() {
         } }) };
       }
       if (table === 'recipe_ingredients') {
-        return { select: () => ({ in: async (_c: string, ids: string[]) => ({
-          data: INGREDIENT_ROWS.filter((r) => ids.includes(r.recipe_id)), error: null,
+        return { select: () => ({ in: (_c: string, ids: string[]) => ({
+          eq: async () => ({
+            data: INGREDIENT_ROWS.filter((r) => ids.includes(r.recipe_id)), error: null,
+          }),
         }) }) };
       }
       if (table === 'user_preferences') {

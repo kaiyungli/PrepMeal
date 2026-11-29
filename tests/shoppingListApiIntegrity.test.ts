@@ -64,10 +64,13 @@ function fakeDatabase(rows: Row[], publicIds = [R1, R2], bases: Record<string, n
             // Enforce the real schema rather than silently accepting any query.
             if (/(^|,)\s*optional\s*(,|$)/.test(columns)) throw new Error('column optional does not exist');
             if (!/\bis_optional\b/.test(columns)) throw new Error('required is_optional column missing');
-            return { in: async (_c: string, ids: string[]) => {
-            calls.ingredientIdsQueried.push(ids);
-            return { data: rows.filter((r) => ids.includes(r.recipe_id)), error: null };
-          } }; } };
+            return { in: (_c: string, ids: string[]) => ({
+              eq: async () => {
+                calls.ingredientIdsQueried.push(ids);
+                return { data: rows.filter((r) => ids.includes(r.recipe_id)), error: null };
+              },
+            }) };
+          } };
         }
         throw new Error(`Unexpected table: ${table}`);
       },

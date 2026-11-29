@@ -248,6 +248,11 @@ describe('Recipe detail server HTML', () => {
     const result = await getStaticProps({ params: { id: RECIPE.slug } });
     expect(result).toEqual({ props: { recipe, error: null, related: null }, revalidate: 300 });
   });
+  it('throws on a detail fetch failure so ISR can retain the prior page', async () => {
+    vi.mocked(loadRecipeDetail).mockResolvedValueOnce({ recipe: null, error: 'Recipe fetch failed' });
+    vi.mocked(fetchRecipeLinkCatalog).mockResolvedValueOnce(null);
+    await expect(getStaticProps({ params: { id: RECIPE.slug } })).rejects.toThrow('Recipe fetch failed');
+  });
   it('returns notFound for an absent primary recipe even when recommendations are available', async () => {
     vi.mocked(loadRecipeDetail).mockResolvedValueOnce({ recipe: null, error: 'Recipe not found' });
     vi.mocked(fetchRecipeLinkCatalog).mockResolvedValueOnce([{ id: 'other', slug: 'other', name: '其他菜', meal_role: null,

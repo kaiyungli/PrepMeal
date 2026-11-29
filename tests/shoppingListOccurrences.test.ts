@@ -103,11 +103,13 @@ function createDatabase(publicRecipeIds = ['recipe-a', 'recipe-b', RECIPE_C], re
       if (table === 'recipe_ingredients') {
         return {
           select: () => ({
-            in: async (_column: string, ids: string[]) => {
-              ingredientQueryIds.push([...ids]);
-              const requested = ids.map(pgId);
-              return { data: returnedRows ?? INGREDIENT_ROWS.filter((r) => requested.includes(r.recipe_id)), error: null };
-            },
+            in: (_column: string, ids: string[]) => ({
+              eq: async () => {
+                ingredientQueryIds.push([...ids]);
+                const requested = ids.map(pgId);
+                return { data: returnedRows ?? INGREDIENT_ROWS.filter((r) => requested.includes(r.recipe_id)), error: null };
+              },
+            }),
           }),
         };
       }

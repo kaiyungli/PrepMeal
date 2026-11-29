@@ -46,6 +46,7 @@ const tables: Record<string, Row[]> = {
 const db = vi.hoisted(() => ({
   rpcResult: { data: null as unknown, error: null as unknown },
   fallbackError: null as unknown,
+  failingChild: null as string | null,
   queries: [] as Array<{ table: string; filters: Array<[string, unknown]> }>,
   client: null as unknown,
 }));
@@ -72,7 +73,9 @@ function createQuery(table: string) {
         : { data: null, error: { message: 'Cannot coerce the result to a single JSON object' } };
     },
     then: (resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) =>
-      Promise.resolve({ data: rows(), error: null }).then(resolve, reject),
+      Promise.resolve(db.failingChild === table
+        ? { data: null, error: { code: '57014', message: 'canceling statement due to statement timeout' } }
+        : { data: rows(), error: null }).then(resolve, reject),
   };
   return query;
 }
@@ -89,7 +92,7 @@ import { getRecipeDetail } from '@/features/recipes/services/getRecipeDetail';
 import { loadRecipeDetail } from '@/features/recipes';
 import handler from '@/pages/api/recipes/[id]';
 
-const RPC_ERROR = { data: null, error: { message: 'function get_recipe_detail_json does not exist' } };
+const RPC_ERROR = { data: null, error: { code: 'PGRST202', message: 'function get_recipe_detail_json does not exist' } };
 
 function response() {
   return {
@@ -111,6 +114,7 @@ const recipeQueries = () => db.queries.filter(query => query.table === 'recipes'
 beforeEach(() => {
   db.rpcResult = { data: null, error: null };
   db.fallbackError = null;
+  db.failingChild = null;
   db.queries = [];
   vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -223,6 +227,29 @@ describe('getRecipeDetail public visibility', () => {
     await expect(loadRecipeDetail('private-recipe')).resolves.toEqual({ recipe: null, error: 'Recipe not found' });
   });
 
+  it.each(['ingredients', 'steps'])('rejects a malformed RPC payload missing %s', async field => {
+    const detail: Row = { id: PUBLIC_ID, ingredients: [], steps: [] };
+    delete detail[field];
+    db.rpcResult = { data: detail, error: null };
+
+    await expect(getRecipeDetail(PUBLIC_ID)).rejects.toThrow(/^Recipe fetch failed$/);
+    expect(db.queries).toHaveLength(0);
+  });
+
+  it.each(['57014', '55P03', '42501'])('does not fall back after RPC error %s', async code => {
+    db.rpcResult = { data: null, error: { code, message: 'database error' } };
+
+    await expect(getRecipeDetail(PUBLIC_ID)).rejects.toThrow(/^Recipe fetch failed$/);
+    expect(db.queries).toHaveLength(0);
+  });
+
+  it.each(['recipe_ingredients', 'recipe_steps'])('rejects a partial recipe when %s times out in the fallback', async table => {
+    db.rpcResult = RPC_ERROR;
+    db.failingChild = table;
+
+    await expect(getRecipeDetail(PUBLIC_ID)).rejects.toThrow(/^Recipe fetch failed$/);
+  });
+
   it('does not expose raw database errors from the fallback', async () => {
     db.rpcResult = RPC_ERROR;
     db.fallbackError = { message: 'permission denied for table recipes' };
@@ -232,6 +259,14 @@ describe('getRecipeDetail public visibility', () => {
 });
 
 describe('/api/recipes/[id] public visibility', () => {
+  it('returns a generic 503 when the RPC times out', async () => {
+    db.rpcResult = { data: null, error: { code: '57014', message: 'canceling statement due to statement timeout' } };
+    const res = await callApi(PUBLIC_ID);
+    expect(res.statusCode).toBe(503);
+    expect(res.body).toEqual({ error: 'Recipe fetch failed' });
+    expect(db.queries).toHaveLength(0);
+  });
+
   it('returns 200 with the recipe for a public recipe', async () => {
     db.rpcResult = { data: { id: PUBLIC_ID, name: 'Public recipe', ingredients: [], steps: [] }, error: null };
 
