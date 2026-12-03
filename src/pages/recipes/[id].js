@@ -79,7 +79,7 @@ export default function RecipeDetail({ recipe, error, related = null }) {
           <div className="max-w-[800px] mx-auto py-6 px-4">
             {/* Standalone page: full recipe in server HTML, hero is the LCP image */}
             <RecipeDetailContent recipe={safeRecipe} pairingLinks={related?.pairWith} showAds deferHeavySections={false} heroPriority />
-            <RelatedRecipeLinks related={related} />
+            <RelatedRecipeLinks related={related} pairingsAlreadyShown />
           </div>
         </div>
       </Layout>

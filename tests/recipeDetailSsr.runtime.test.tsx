@@ -68,7 +68,8 @@ describe('Recipe detail server HTML', () => {
     expect(hrefs).toEqual(expected);
     for (const target of related.pairWith) expect(section.textContent).toContain(target.name);
     const relatedLinks = [...container.querySelector('#related-recipes')!.parentElement!.querySelectorAll('a')];
-    expect(relatedLinks.slice(0, expected.length).map(a => a.getAttribute('href'))).toEqual(expected);
+    expect(relatedLinks.filter(a => expected.includes(a.getAttribute('href') || ''))).toHaveLength(0);
+    for (const href of expected) expect([...container.querySelectorAll('a')].filter(a => a.getAttribute('href') === href)).toHaveLength(1);
     expect(html).not.toContain('本頁的湯不是另外的飯量');
     if (current.slug === 'tomato-fish-fillet-soup-xhs') {
       expect(html).toContain('先從350毫升水中取少量煮番茄，再加入餘下的水煮湯。');
@@ -237,7 +238,9 @@ describe('Recipe detail server HTML', () => {
     expect(html).not.toContain('翻熱至滾燙');
     const container = document.createElement('div'); container.innerHTML = html;
     const related = container.querySelector('section[aria-labelledby="related-recipes"]')!;
-    expect(related.querySelectorAll('a[href^="/recipes/"]')).toHaveLength(8);
+    expect(related.querySelectorAll('a[href^="/recipes/"]')).toHaveLength(selectRelatedRecipes(current, catalogue).similar.length);
+    expect(html).toContain('一般剩食保存指引');
+    expect(html).toContain('並非本菜式保存期限的實測結果');
     expect(related.querySelector(`a[href="/recipes/${current.slug}"]`)).toBeNull();
     expect(container.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://eatwhathk.com/recipes/${current.slug}`);
   });

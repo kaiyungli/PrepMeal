@@ -40,12 +40,12 @@ function LinkList({ recipes }: { recipes: RecipeLink[] }) {
 }
 
 /** Links from a recipe page to dishes that complete the meal and similar dishes. */
-export function RelatedRecipeLinks({ related }: { related?: RelatedRecipes | null }) {
+export function RelatedRecipeLinks({ related, pairingsAlreadyShown = false }: { related?: RelatedRecipes | null; pairingsAlreadyShown?: boolean }) {
   if (!related || (!related.pairWith.length && !related.similar.length)) return null;
   return (
     <section className="mt-8 rounded-2xl border-2 border-[#DDD0B0] bg-[#FEFCF8] p-6 text-[#5A4030]" aria-labelledby="related-recipes">
       <h2 id="related-recipes" className="mb-4 text-lg font-bold text-[#3A2010]">再揀多道菜</h2>
-      {related.pairWith.length > 0 && (
+      {!pairingsAlreadyShown && related.pairWith.length > 0 && (
         <div className="mb-4">
           <h3 className="mb-2 font-semibold">可以一齊煮</h3>
           <LinkList recipes={related.pairWith} />

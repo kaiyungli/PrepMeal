@@ -106,5 +106,8 @@ describe('recipe link sections' , () => {
     expect(related).toContain('href="/recipes/v1"');
     expect(related).toContain('href="/generate"');
     expect(renderToString(<RelatedRecipeLinks related={null} />)).toBe('');
+    const deduped = renderToString(<RelatedRecipeLinks pairingsAlreadyShown related={{ pairWith: [{ slug: 'v1', name: '蒜蓉菜心' }], similar: [] }} />);
+    expect(deduped).not.toContain('href="/recipes/v1"');
+    expect(deduped).toContain('href="/generate"');
   });
 });

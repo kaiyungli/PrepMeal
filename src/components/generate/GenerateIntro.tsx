@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function GenerateIntro() {
   return (
     <section aria-labelledby="generate-title" className="py-3 text-[#3A2010]">
@@ -12,5 +14,18 @@ export default function GenerateIntro() {
       </ol>
       <p className="mt-2 text-xs leading-relaxed text-[#66594B]">毋須登入即可生成及查看購物清單；保存到帳戶需登入。</p>
     </section>
+  );
+}
+
+
+/** Public worked example, available before and after auth hydration. */
+export function GenerateExample() {
+  return (
+    <aside className="mt-4 max-w-2xl rounded-xl border border-[#DDD0B0] bg-white p-4 text-sm leading-relaxed text-[#66594B]" aria-labelledby="generate-example-title">
+      <h2 id="generate-example-title" className="font-semibold text-[#3A2010]">兩人晚餐點樣合併買餸？</h2>
+      <p className="mt-2">以兩人五晚、一肉一菜的餐單示例為例：頭三晚安排蒸肉餅、豉汁蒸魚柳及麻婆豆腐，配不同蔬菜。買餸前先將重複用到的材料合計。</p>
+      <p className="mt-2">例如兩份一人食譜分別需要100克及150克同一食材，兩人份合計就是500克（示意數字，實際用量以購物清單為準）。換菜後再核對清單，家中已有的材料毋須重複買。</p>
+      <p className="mt-2"><Link href="/meal-plan-example" className="font-medium text-[#9B6035] underline underline-offset-2">查看完整五晚餐單與兩次採購清單</Link>。這是公開示例，不會改動你目前的餐單草稿。</p>
+    </aside>
   );
 }

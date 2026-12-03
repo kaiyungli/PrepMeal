@@ -361,17 +361,21 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
           </div>
         )}
 
-        {/* SEO Section: 保存方法 */}
+        {/* General food-safety guidance, not a recipe-specific shelf-life claim. */}
         <div className="mt-8">
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#3A2010' }}>❄️ 保存方法</h3>
-          <ul className="space-y-2" style={{ color: '#5A4030' }}>
-            {generateStorageTips(recipe).map((tip: string, i: number) => (
-              <li key={i} className="flex gap-2">
-                <span>•</span>
-                <span>{tip}</span>
-              </li>
-            ))}
-          </ul>
+          <h3 className="text-lg font-bold mb-3" style={{ color: '#3A2010' }}>❄️ 一般剩食保存指引</h3>
+          <p className="mb-2 text-sm" style={{ color: '#5A4030' }}>以下為通用食安指引，並非本菜式保存期限的實測結果。</p>
+          <details className="mb-2">
+            <summary className="cursor-pointer font-medium" style={{ color: '#9B6035' }}>查看冷藏及剩食處理指引</summary>
+            <ul className="mt-3 space-y-2" style={{ color: '#5A4030' }}>
+              {generateStorageTips(recipe).map((tip: string, i: number) => (
+                <li key={i} className="flex gap-2">
+                  <span>•</span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
           <a href={STORAGE_GUIDANCE_SOURCE} target="_blank" rel="noopener noreferrer" className="text-sm underline" style={{ color: '#9B6035' }}>參考：食物安全中心剩食處理指引</a>
         </div>
         </>
