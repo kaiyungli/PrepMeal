@@ -224,8 +224,9 @@ describe('Recipe detail server HTML', () => {
     expect(html).toContain('圖片為AI生成示意圖。');
     expect(html).toContain('本版保留薑汁。');
     expect(html).toContain('href="https://example.com/recipe"');
-    expect(html).toContain('酒精揮發未經實測');
-    expect(html).toContain('營養為估算，未經化驗。');
+    expect(html).not.toContain('酒精揮發未經實測');
+    expect(html).toContain('營養數值為估算，僅供參考。');
+    expect(html).not.toContain('營養為估算，未經化驗。');
     expect(html).not.toMatch(/依批准|須明示|最後更新|編輯整理|實煮|試煮|已實測/);
   });
   it('keeps reviewed cold guidance and adds related links in the same server HTML after main integration', () => {
