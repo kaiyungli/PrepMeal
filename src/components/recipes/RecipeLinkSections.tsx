@@ -54,12 +54,12 @@ export function DinnerPairings({ dinners }: { dinners: DinnerCombination[] }) {
 
 function LinkList({ recipes, navigation = false }: { recipes: RecipeLink[]; navigation?: boolean }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className={navigation ? "grid gap-2 sm:grid-cols-2" : "flex flex-wrap gap-2"}>
       {recipes.map(r => (
         <li key={r.slug}>
           <Link href={recipeHref(r.slug)} prefetch={false}
-            className={navigation ? "inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#9B6035] bg-white px-3 py-2 text-sm font-medium text-[#9B6035] hover:bg-[#F8F3E8] active:bg-[#E9E0D0] focus-visible:outline-2 focus-visible:outline-offset-2" : "inline-block rounded-full border border-[#DDD0B0] bg-white px-3 py-1 text-sm text-[#9B6035] hover:bg-[#FEFCF8]"}>
-            {r.name}{navigation && <span aria-hidden="true">›</span>}
+            className={navigation ? "flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-[#DDD0B0] bg-white px-4 py-3 text-base font-semibold text-[#3A2010] shadow-sm hover:border-[#9B6035] hover:bg-[#F8F3E8] active:bg-[#E9E0D0] focus-visible:outline-2 focus-visible:outline-offset-2" : "inline-block rounded-full border border-[#DDD0B0] bg-white px-3 py-1 text-sm text-[#9B6035] hover:bg-[#FEFCF8]"}>
+            {r.name}{navigation && <span aria-hidden="true" className="shrink-0 rounded-md bg-[#F3E7D5] px-3 py-1 text-sm font-medium text-[#824D2C]">查看 ›</span>}
           </Link>
         </li>
       ))}
