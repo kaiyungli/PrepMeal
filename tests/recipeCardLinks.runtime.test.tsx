@@ -83,7 +83,8 @@ describe('recipe link sections' , () => {
       {slug:'tomato-eggs',name:'番茄炒蛋',ingredients:[{id:'tomato',name:'番茄'},{id:'egg',name:'雞蛋'}]}
     ]}} />);
     expect(html).toContain('共用食材的其他菜式');
-    expect(html).toContain('共用：番茄、雞蛋');
+    const container = document.createElement('div'); container.innerHTML = html;
+    expect(container.textContent).toContain('共用：番茄、雞蛋');
     expect(html).toContain('href="/recipes/tomato-eggs"');
     expect(html).toContain('查看');
     expect(html).not.toContain('剩餘');
