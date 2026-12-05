@@ -78,6 +78,16 @@ describe('card interaction boundaries', () => {
 });
 
 describe('recipe link sections' , () => {
+  it('renders shared ingredients as native navigation cards with actual names but no leftover claims', () => {
+    const html = renderToString(<RelatedRecipeLinks related={{pairWith:[],similar:[],sharedIngredients:[
+      {slug:'tomato-eggs',name:'番茄炒蛋',ingredients:[{id:'tomato',name:'番茄'},{id:'egg',name:'雞蛋'}]}
+    ]}} />);
+    expect(html).toContain('共用食材的其他菜式');
+    expect(html).toContain('共用：番茄、雞蛋');
+    expect(html).toContain('href="/recipes/tomato-eggs"');
+    expect(html).toContain('查看');
+    expect(html).not.toContain('剩餘');
+  });
   it('renders all 303 catalogue links in server HTML without JavaScript', () => {
     const catalogue: LinkRecipe[] = JSON.parse(readFileSync('docs/qa/editorial-guidance-20261113/recipe-snapshot.json', 'utf8'));
     const html = renderToString(<RecipeIndex groups={groupRecipeIndex(catalogue)} />);

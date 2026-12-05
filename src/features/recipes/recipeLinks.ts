@@ -86,7 +86,7 @@ const PAIR_ROLES: Record<string, string[]> = {
 export type DinnerRole = 'protein_main' | 'protein_side' | 'veg_side' | 'soup' | 'complete_meal';
 export interface DinnerDish extends RecipeLink { id?: string | number; role: DinnerRole; current: boolean }
 export interface DinnerCombination { dishes: DinnerDish[]; staple: 'separate' | 'complete_meal' }
-export interface RelatedRecipes { pairWith: RecipeLink[]; similar: RecipeLink[]; dinners?: DinnerCombination[] }
+export interface RelatedRecipes { pairWith: RecipeLink[]; similar: RecipeLink[]; dinners?: DinnerCombination[]; sharedIngredients?: import('./sharedIngredientRecommendations').SharedIngredientRecommendation[] }
 
 function complementScore(a: LinkRecipe, b: LinkRecipe): number {
   return (a.primary_protein && a.primary_protein !== 'vegetarian' && a.primary_protein === b.primary_protein ? -4 : 0)

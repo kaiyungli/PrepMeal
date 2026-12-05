@@ -69,7 +69,7 @@ function LinkList({ recipes, navigation = false }: { recipes: RecipeLink[]; navi
 
 /** Links from a recipe page to dishes that complete the meal and similar dishes. */
 export function RelatedRecipeLinks({ related, pairingsAlreadyShown = false }: { related?: RelatedRecipes | null; pairingsAlreadyShown?: boolean }) {
-  if (!related || (!related.pairWith.length && !related.similar.length)) return null;
+  if (!related || (!related.pairWith.length && !related.similar.length && !related.sharedIngredients?.length)) return null;
   return (
     <section className="mt-8 rounded-2xl border-2 border-[#DDD0B0] bg-[#FEFCF8] p-6 text-[#5A4030]" aria-labelledby="related-recipes">
       <h2 id="related-recipes" className="mb-4 text-lg font-bold text-[#3A2010]">再揀多道菜</h2>
@@ -86,6 +86,19 @@ export function RelatedRecipeLinks({ related, pairingsAlreadyShown = false }: { 
           <LinkList recipes={related.similar} navigation />
         </div>
       )}
+      {!!related.sharedIngredients?.length && <div className="mt-5">
+        <h3 className="mb-2 font-semibold">共用食材的其他菜式</h3>
+        <p className="mb-3 text-sm">如果打算再買或使用相同食材，可參考以下菜式；按各食譜用量安排。</p>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {related.sharedIngredients.map(recipe => <li key={recipe.slug}>
+            <Link href={recipeHref(recipe.slug)} prefetch={false}
+              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-[#DDD0B0] bg-white px-4 py-3 text-base font-semibold text-[#3A2010] shadow-sm hover:border-[#9B6035] hover:bg-[#F8F3E8] active:bg-[#E9E0D0] focus-visible:outline-2 focus-visible:outline-offset-2">
+              <span className="min-w-0">{recipe.name}<span className="mt-1 block text-sm font-normal text-[#7A6050]">共用：{recipe.ingredients.map(item => item.name).join('、')}</span></span>
+              <span aria-hidden="true" className="shrink-0 rounded-md bg-[#F3E7D5] px-3 py-1 text-sm font-medium text-[#824D2C]">查看 ›</span>
+            </Link>
+          </li>)}
+        </ul>
+      </div>}
       <p className="mt-4 text-sm">
         想一次過安排幾晚？配好菜式，再查看合併購物清單。
       </p>

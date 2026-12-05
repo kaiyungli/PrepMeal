@@ -125,13 +125,14 @@ export async function getStaticProps({ params }) {
     };
   }
   
+  // A failed catalogue fetch still renders the complete recipe without recommendations.
+  const related = linkCatalogue && recipe.slug ? selectRecipeDetailRecommendations(recipe, linkCatalogue) : null;
+  if (related) {
+    const { loadSharedIngredientRecommendations } = await import('@/features/recipes/services/loadSharedIngredientRecommendations.server');
+    related.sharedIngredients = await loadSharedIngredientRecommendations(recipe, related);
+  }
   return {
-    props: {
-      recipe,
-      error: error || null,
-      // Links only: a failed catalogue fetch renders the page without them.
-      related: linkCatalogue && recipe.slug ? selectRecipeDetailRecommendations(recipe, linkCatalogue) : null
-    },
+    props: { recipe, error: error || null, related },
     revalidate: 300
   };
 }
