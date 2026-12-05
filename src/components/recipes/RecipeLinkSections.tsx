@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DinnerIngredients from './DinnerIngredients';
 import type { ReactNode } from 'react';
 import type { DinnerCombination, DinnerRole, RecipeIndexGroup, RecipeLink, RelatedRecipes } from '@/features/recipes/recipeLinks';
 
@@ -45,19 +46,20 @@ export function DinnerPairings({ dinners }: { dinners: DinnerCombination[] }) {
         <p className="mt-2 text-xs text-[#66594B]">{dinner.staple === 'separate'
           ? '主食可按個人食量另配白飯或其他主食。'
           : '以這道完整餐作主體，按個人食量決定是否另加主食。'}</p>
+        <DinnerIngredients dinner={dinner} />
       </div>
     ))}
   </div>;
 }
 
-function LinkList({ recipes }: { recipes: RecipeLink[] }) {
+function LinkList({ recipes, navigation = false }: { recipes: RecipeLink[]; navigation?: boolean }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className={navigation ? "grid gap-2 sm:grid-cols-2" : "flex flex-wrap gap-2"}>
       {recipes.map(r => (
         <li key={r.slug}>
           <Link href={recipeHref(r.slug)} prefetch={false}
-            className="inline-block rounded-full border border-[#DDD0B0] bg-white px-3 py-1 text-sm text-[#9B6035] hover:bg-[#FEFCF8]">
-            {r.name}
+            className={navigation ? "flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-[#DDD0B0] bg-white px-4 py-3 text-base font-semibold text-[#3A2010] shadow-sm hover:border-[#9B6035] hover:bg-[#F8F3E8] active:bg-[#E9E0D0] focus-visible:outline-2 focus-visible:outline-offset-2" : "inline-block rounded-full border border-[#DDD0B0] bg-white px-3 py-1 text-sm text-[#9B6035] hover:bg-[#FEFCF8]"}>
+            {r.name}{navigation && <span aria-hidden="true" className="shrink-0 rounded-md bg-[#F3E7D5] px-3 py-1 text-sm font-medium text-[#824D2C]">查看 ›</span>}
           </Link>
         </li>
       ))}
@@ -74,18 +76,20 @@ export function RelatedRecipeLinks({ related, pairingsAlreadyShown = false }: { 
       {!pairingsAlreadyShown && related.pairWith.length > 0 && (
         <div className="mb-4">
           <h3 className="mb-2 font-semibold">可以一齊煮</h3>
-          <LinkList recipes={related.pairWith} />
+          <LinkList recipes={related.pairWith} navigation />
         </div>
       )}
       {related.similar.length > 0 && (
         <div>
           <h3 className="mb-2 font-semibold">同類食譜</h3>
-          <LinkList recipes={related.similar} />
+          <p className="mb-3 text-sm">選擇菜式查看完整食譜。</p>
+          <LinkList recipes={related.similar} navigation />
         </div>
       )}
       <p className="mt-4 text-sm">
-        想一次過安排幾晚？用<Link href="/generate" className="underline">一週晚餐生成器</Link>配好菜式，再睇合併購物清單。
+        想一次過安排幾晚？配好菜式，再查看合併購物清單。
       </p>
+      <Link href="/generate" className="mt-3 flex min-h-11 items-center justify-between gap-2 rounded-lg bg-[#9B6035] px-4 py-3 font-semibold text-white hover:bg-[#824D2C] focus-visible:outline-2 focus-visible:outline-offset-2">生成一週晚餐餐單 <span aria-hidden="true">›</span></Link>
     </section>
   );
 }
