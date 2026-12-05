@@ -293,8 +293,6 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
         {/* Nutrition Card - Keep immediate for now (lightweight) */}
         <div className="rounded-2xl p-6 border-2" style={{ backgroundColor: '#FFF9E6', borderColor: '#F0A060' }}>
           <h3 className="text-lg font-bold mb-4" style={{ color: '#3A2010' }}>📊 營養資料（每人份）</h3>
-          {recipe.nutrition_is_estimate && <p className="text-sm mb-3" style={{ color: '#5A4030' }}>營養數值為食材投入量推算，並非化驗結果；實際數值會因品牌、份量及烹調而異。</p>}
-          {!!recipe.nutrition_notes?.length && <ul className="text-sm mb-3 list-disc pl-5" style={{ color: '#5A4030' }}>{recipe.nutrition_notes.map((note, i) => <li key={i}>{note}</li>)}</ul>}
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-lg p-3 text-center" style={{ backgroundColor: 'white' }}>
               <div className="text-xl font-bold" style={{ color: '#9B6035' }}>{nutritionValue(recipe.calories_per_serving) ?? '-'}</div>
@@ -313,6 +311,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
               <div className="text-xs" style={{ color: '#AA7A50' }}>脂肪(g)</div>
             </div>
           </div>
+          {(recipe.nutrition_is_estimate || !!recipe.nutrition_notes?.length) && <p className="mt-3 text-center text-xs" style={{ color: '#7A6050' }}>營養數值為估算，僅供參考。</p>}
         </div>
 
         {/* Summary cards lack serving-style metadata until detail loading finishes. */}
