@@ -98,6 +98,10 @@ describe('real generate page draft integration', () => {
     expect(html).toContain('先安排幾日晚餐，再集中一至兩次買餸');
     expect(html).toContain('揀日數同人數');
     expect(html).toContain('保存到帳戶需登入');
+    expect(html).toContain('兩人晚餐點樣合併買餸？');
+    expect(html).toContain('兩人份合計就是500克');
+    expect(html).toContain('href="/meal-plan-example"');
+    expect(html).toContain('不會改動你目前的餐單草稿');
     expect(html).toContain('<title>一週晚餐餐單生成器 | 今晚食乜</title>');
     expect(html).toContain('rel="canonical" href="https://eatwhathk.com/generate"');
     expect(html).toContain('name="description"');
@@ -114,6 +118,7 @@ describe('real generate page draft integration', () => {
     rerender(<GeneratePage />);
     expect(screen.getByRole('heading', { name: '一週餐單', level: 1 })).toBeTruthy();
     expect(screen.getByRole('list', { name: '安排餐單步驟' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: '查看完整五晚餐單與兩次採購清單' })).toBeTruthy();
     expect(screen.queryByText('帳戶A晚餐')).toBeNull();
     expect(screen.queryByRole('button', { name: /^保存$/ })).toBeNull();
     state.user = null; state.loading = false;

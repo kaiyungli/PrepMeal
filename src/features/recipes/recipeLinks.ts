@@ -83,7 +83,18 @@ const PAIR_ROLES: Record<string, string[]> = {
   complete_meal: ['veg_side', 'soup'],
 };
 
-export interface RelatedRecipes { pairWith: RecipeLink[]; similar: RecipeLink[] }
+export type DinnerRole = 'protein_main' | 'protein_side' | 'veg_side' | 'soup' | 'complete_meal';
+export interface DinnerDish extends RecipeLink { id?: string | number; role: DinnerRole; current: boolean }
+export interface DinnerCombination { dishes: DinnerDish[]; staple: 'separate' | 'complete_meal' }
+export interface RelatedRecipes { pairWith: RecipeLink[]; similar: RecipeLink[]; dinners?: DinnerCombination[]; sharedIngredients?: import('./sharedIngredientRecommendations').SharedIngredientRecommendation[] }
+
+function complementScore(a: LinkRecipe, b: LinkRecipe): number {
+  return (a.primary_protein && a.primary_protein !== 'vegetarian' && a.primary_protein === b.primary_protein ? -4 : 0)
+    + (a.flavor?.includes('spicy') && b.flavor?.includes('spicy') ? -3 : 0)
+    + (a.method && a.method === b.method ? -1 : 0)
+    + (a.cuisine && a.cuisine === b.cuisine ? 1 : 0);
+}
+
 
 export function selectRelatedRecipes(current: LinkRecipe, catalogue: LinkRecipe[], count = 4): RelatedRecipes {
   count = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
@@ -93,12 +104,7 @@ export function selectRelatedRecipes(current: LinkRecipe, catalogue: LinkRecipe[
   const pairRoles = PAIR_ROLES[role] || [];
   // Rank complementary categories separately, then alternate them so a large
   // vegetable catalogue cannot crowd out every soup (or vice versa).
-  const score = (candidate: LinkRecipe) =>
-    (current.primary_protein && current.primary_protein !== 'vegetarian' &&
-      current.primary_protein === candidate.primary_protein ? -4 : 0) +
-    (current.flavor?.includes('spicy') && candidate.flavor?.includes('spicy') ? -3 : 0) +
-    (current.method && current.method === candidate.method ? -1 : 0) +
-    (current.cuisine && current.cuisine === candidate.cuisine ? 1 : 0);
+  const score = (candidate: LinkRecipe) => complementScore(current, candidate);
   const pools = pairRoles.map(pairRole => others.filter(r => roleOf(r) === pairRole)
     .sort((a, b) => score(b) - score(a) || hash(`${current.slug}:pair:${a.slug}`) - hash(`${current.slug}:pair:${b.slug}`) || a.slug.localeCompare(b.slug)));
   const pairWith: RecipeLink[] = [];
@@ -121,4 +127,88 @@ export function selectRelatedRecipes(current: LinkRecipe, catalogue: LinkRecipe[
     similar.push(...pick(sameRole.filter(r => !selected.has(r.slug)), `${current.slug}:role`, count - similar.length));
   }
   return { pairWith, similar };
+}
+
+/** Required roles are deliberately strict. A protein side or soup cannot replace a main. */
+const DINNER_ROLES: Record<DinnerRole, { required: DinnerRole[]; optional?: DinnerRole }> = {
+  protein_main: { required: ['veg_side'], optional: 'soup' },
+  protein_side: { required: ['protein_main', 'veg_side'] },
+  veg_side: { required: ['protein_main'], optional: 'soup' },
+  soup: { required: ['protein_main', 'veg_side'] },
+  complete_meal: { required: ['veg_side'], optional: 'soup' },
+};
+
+const DINNER_ORDER: DinnerRole[] = ['complete_meal', 'protein_main', 'protein_side', 'veg_side', 'soup'];
+const sameRecipe = (a: LinkRecipe, b: LinkRecipe) => a.slug === b.slug ||
+  (a.id != null && b.id != null && String(a.id) === String(b.id));
+
+/** Build up to two distinct dinners, each containing the current recipe.
+ * Rank entire combinations (not independent links) on the existing flavor,
+ * method, protein and cuisine heuristic. Bound candidate pools for SSR.
+ * Missing required roles yield no complete dinner rather than a misleading one.
+ */
+export function selectDinnerCombinations(current: LinkRecipe, catalogue: LinkRecipe[]): DinnerCombination[] {
+  if (!current.slug || !current.name) return [];
+  const role = roleOf(current) as DinnerRole;
+  if (!Object.prototype.hasOwnProperty.call(DINNER_ROLES, role)) return [];
+  const layout = DINNER_ROLES[role];
+  // The normalized detail currently omits flavor. Enrich only from the same
+  // public catalogue record, never from a similarly named dish.
+  const catalogueCurrent = catalogue.find(row => row.slug === current.slug &&
+    (current.id == null || row.id == null || String(row.id) === String(current.id)));
+  const anchor = { ...current, flavor: current.flavor ?? catalogueCurrent?.flavor };
+  const others = uniqueRecipes(catalogue).filter(row => !sameRecipe(row, anchor));
+  const selected: LinkRecipe[] = [];
+  const dinners: DinnerCombination[] = [];
+  for (let option = 0; option < 2; option++) {
+    const pool = (r: DinnerRole) => others.filter(row => roleOf(row) === r &&
+      !selected.some(previous => sameRecipe(previous, row)))
+      .sort((a, b) => complementScore(anchor, b) - complementScore(anchor, a)
+        || hash(anchor.slug + ':' + a.slug) - hash(anchor.slug + ':' + b.slug)
+        || a.slug.localeCompare(b.slug)).slice(0, 12);
+    const pools = layout.required.map(pool);
+    if (pools.some(rows => !rows.length)) break;
+    const optional = layout.optional ? pool(layout.optional) : [];
+    if (optional.length) pools.push(optional);
+    let best: LinkRecipe[] | null = null;
+    let bestScore = -Infinity;
+    let bestKey = '';
+    const visit = (chosen: LinkRecipe[], level: number) => {
+      if (level < pools.length) {
+        for (const candidate of pools[level]) {
+          if (!chosen.some(row => sameRecipe(row, candidate))) visit([...chosen, candidate], level + 1);
+        }
+        return;
+      }
+      const all = [anchor, ...chosen];
+      let score = 0;
+      for (let i = 0; i < all.length; i++) {
+        for (let j = i + 1; j < all.length; j++) score += complementScore(all[i], all[j]);
+      }
+      const key = chosen.map(r => r.slug).join(':');
+      if (score > bestScore || (score === bestScore && (hash(anchor.slug + ':' + key) < hash(anchor.slug + ':' + bestKey)
+        || (hash(anchor.slug + ':' + key) === hash(anchor.slug + ':' + bestKey) && key < bestKey)))) {
+        best = chosen;
+        bestScore = score;
+        bestKey = key;
+      }
+    };
+    visit([], 0);
+    // Optional soup cannot make a viable required combination fail merely due
+    // to duplicated catalogue IDs. Retry required slots alone if necessary.
+    if (!best && optional.length) { pools.pop(); visit([], 0); }
+    if (!best) break;
+    const companions: LinkRecipe[] = best;
+    selected.push(...companions);
+    const dishes = [anchor, ...companions].map(row => ({
+      ...toLink(row), ...(row.id == null ? {} : { id: row.id }),
+      role: roleOf(row) as DinnerRole, current: sameRecipe(row, anchor),
+    })).sort((a, b) => DINNER_ORDER.indexOf(a.role) - DINNER_ORDER.indexOf(b.role));
+    dinners.push({ dishes, staple: role === 'complete_meal' ? 'complete_meal' : 'separate' });
+  }
+  return dinners;
+}
+
+export function selectRecipeDetailRecommendations(current: LinkRecipe, catalogue: LinkRecipe[]): RelatedRecipes {
+  return { ...selectRelatedRecipes(current, catalogue), dinners: selectDinnerCombinations(current, catalogue) };
 }

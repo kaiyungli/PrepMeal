@@ -6,7 +6,7 @@ import { useHomeGenerateEntry } from '@/features/generate/hooks/useHomeGenerateE
 import { getDefaultPlanName } from '@/features/generate/mappers/normalizePlanForSave';
 
 import SEO from '@/components/seo/SEO';
-import GenerateIntro from '@/components/generate/GenerateIntro';
+import GenerateIntro, { GenerateExample } from '@/components/generate/GenerateIntro';
 import Header from '@/components/layout/Header';
 import { useHeaderController } from '@/features/layout/hooks/useHeaderController';
 import Footer from '@/components/layout/Footer';
@@ -34,6 +34,7 @@ export default function GeneratePage() {
           <GenerateIntro />
           {loading ? <p role="status" className="text-sm text-[#3A2010]">確認登入狀態，準備餐單工具…</p> :
             <GenerateWorkspace key={user?.id || 'guest'} isAuthenticated={!!user} />}
+          <GenerateExample />
         </div>
       </main>
       <Footer />

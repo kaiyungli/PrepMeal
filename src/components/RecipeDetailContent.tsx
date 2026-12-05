@@ -12,11 +12,12 @@ import { ingredientPrepNote } from '@/features/recipes/mappers/ingredientPrepNot
 import { recipeReaderStep, recipeReaderGuidance } from '@/features/recipes/mappers/recipeReaderText';
 import type { RecipeProvenance as Provenance } from '@/features/recipes/mappers/recipeProvenance';
 import type { EditorialGuidance } from '@/features/recipes/mappers/recipeEditorialGuidance';
-import { PairingSuggestion } from '@/components/recipes/RecipeLinkSections';
-import type { RecipeLink } from '@/features/recipes/recipeLinks';
+import { DinnerPairings, PairingSuggestion } from '@/components/recipes/RecipeLinkSections';
+import type { DinnerCombination, RecipeLink } from '@/features/recipes/recipeLinks';
 
 export interface RecipeDetailContentProps {
   pairingLinks?: RecipeLink[];
+  dinnerCombinations?: DinnerCombination[];
   recipe: Partial<Provenance> & EditorialGuidance & {
     meal_role?: string | null
     dish_type?: string | null
@@ -80,7 +81,7 @@ const getUnitLabel = (unit?: string | { code?: string; name?: string; display_na
 };
 
 export default function RecipeDetailContent({ recipe, isLoading, isFavorite, favoriteLoading, onFavoriteClick, showAds = false,
-  deferHeavySections = true, heroPriority = false, pairingLinks }: RecipeDetailContentProps) {
+  deferHeavySections = true, heroPriority = false, pairingLinks, dinnerCombinations }: RecipeDetailContentProps) {
   // Defer heavy sections to reduce initial paint cost on iPad
   const recipeId = recipe?.id;
   const [deferredSections, setDeferredSections] = useState({ recipeId, ready: false });
@@ -292,8 +293,6 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
         {/* Nutrition Card - Keep immediate for now (lightweight) */}
         <div className="rounded-2xl p-6 border-2" style={{ backgroundColor: '#FFF9E6', borderColor: '#F0A060' }}>
           <h3 className="text-lg font-bold mb-4" style={{ color: '#3A2010' }}>📊 營養資料（每人份）</h3>
-          {recipe.nutrition_is_estimate && <p className="text-sm mb-3" style={{ color: '#5A4030' }}>營養數值為食材投入量推算，並非化驗結果；實際數值會因品牌、份量及烹調而異。</p>}
-          {!!recipe.nutrition_notes?.length && <ul className="text-sm mb-3 list-disc pl-5" style={{ color: '#5A4030' }}>{recipe.nutrition_notes.map((note, i) => <li key={i}>{note}</li>)}</ul>}
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-lg p-3 text-center" style={{ backgroundColor: 'white' }}>
               <div className="text-xl font-bold" style={{ color: '#9B6035' }}>{nutritionValue(recipe.calories_per_serving) ?? '-'}</div>
@@ -312,6 +311,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
               <div className="text-xs" style={{ color: '#AA7A50' }}>脂肪(g)</div>
             </div>
           </div>
+          {(recipe.nutrition_is_estimate || !!recipe.nutrition_notes?.length) && <p className="mt-3 text-center text-xs" style={{ color: '#7A6050' }}>營養數值為估算，僅供參考。</p>}
         </div>
 
         {/* Summary cards lack serving-style metadata until detail loading finishes. */}
@@ -338,6 +338,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
         {/* SEO Section: 配搭建議 */}
         <div className="mt-8">
           <h3 className="text-lg font-bold mb-4" style={{ color: '#3A2010' }}>🍽️ 配搭建議</h3>
+          {dinnerCombinations?.length ? <DinnerPairings dinners={dinnerCombinations} /> :
           <ul className="space-y-2" style={{ color: '#5A4030' }}>
             {generatePairingSuggestions(recipe, pairingLinks).map((tip: string, i: number) => (
               <li key={i} className="flex gap-2">
@@ -345,7 +346,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
                 <span><PairingSuggestion text={recipeReaderGuidance(tip)} recipes={pairingLinks} /></span>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
 
         <div className="mt-8"><RecipeProvenance recipe={recipe} /></div>
@@ -361,17 +362,21 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
           </div>
         )}
 
-        {/* SEO Section: 保存方法 */}
+        {/* General food-safety guidance, not a recipe-specific shelf-life claim. */}
         <div className="mt-8">
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#3A2010' }}>❄️ 保存方法</h3>
-          <ul className="space-y-2" style={{ color: '#5A4030' }}>
-            {generateStorageTips(recipe).map((tip: string, i: number) => (
-              <li key={i} className="flex gap-2">
-                <span>•</span>
-                <span>{tip}</span>
-              </li>
-            ))}
-          </ul>
+          <h3 className="text-lg font-bold mb-3" style={{ color: '#3A2010' }}>❄️ 一般剩食保存指引</h3>
+          <p className="mb-2 text-sm" style={{ color: '#5A4030' }}>以下為通用食安指引，請按食材及保存情況處理。</p>
+          <details className="mb-2">
+            <summary className="cursor-pointer font-medium" style={{ color: '#9B6035' }}>查看冷藏及剩食處理指引</summary>
+            <ul className="mt-3 space-y-2" style={{ color: '#5A4030' }}>
+              {generateStorageTips(recipe).map((tip: string, i: number) => (
+                <li key={i} className="flex gap-2">
+                  <span>•</span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
           <a href={STORAGE_GUIDANCE_SOURCE} target="_blank" rel="noopener noreferrer" className="text-sm underline" style={{ color: '#9B6035' }}>參考：食物安全中心剩食處理指引</a>
         </div>
         </>

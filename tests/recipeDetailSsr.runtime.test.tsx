@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { readFileSync } from 'node:fs';
 import { normalizeRecipeDetail, type NormalizedRecipe } from '@/features/recipes/mappers/normalizeRecipeDetail';
 import type { RecipeDetailRow } from '@/features/recipes/services/getRecipeDetail';
-import { selectRelatedRecipes } from '@/features/recipes/recipeLinks';
+import { selectRelatedRecipes, selectRecipeDetailRecommendations } from '@/features/recipes/recipeLinks';
 import { loadRecipeDetail } from '@/features/recipes';
 import { fetchRecipeLinkCatalog } from '@/lib/recipesServer';
 import { recipeProvenance } from '@/features/recipes/mappers/recipeProvenance';
@@ -58,17 +58,24 @@ describe('Recipe detail server HTML', () => {
       ingredients: target.ingredients.map((i: { note: string; optional: boolean }) => ({ ...i, prep_note: i.note, is_optional: i.optional })),
       cooking_tips: guidance.cooking_tips, pairing_suggestions: guidance.pairing_suggestions };
     const original = JSON.stringify(current);
-    const related = selectRelatedRecipes(current, catalogue);
+    const related = selectRecipeDetailRecommendations(current, catalogue);
     const html = renderToString(<RecipeDetail recipe={current} related={related} error={null} />);
     const container = document.createElement('div'); container.innerHTML = html;
     const heading = [...container.querySelectorAll('h3')].find(el => el.textContent?.includes('配搭建議'))!;
     const section = heading.parentElement!;
     const hrefs = [...section.querySelectorAll('a')].map(a => a.getAttribute('href'));
-    const expected = related.pairWith.map(target => `/recipes/${encodeURIComponent(target.slug)}`);
+    const recommendations = related.dinners?.length ? related.dinners.flatMap(d => d.dishes.filter(dish => !dish.current)) : related.pairWith;
+    const expected = recommendations.map(target => `/recipes/${encodeURIComponent(target.slug)}`);
     expect(hrefs).toEqual(expected);
-    for (const target of related.pairWith) expect(section.textContent).toContain(target.name);
+    for (const target of recommendations) expect(section.textContent).toContain(target.name);
+    if (related.dinners?.length) {
+      expect(section.querySelectorAll('h4')).toHaveLength(related.dinners.length);
+      expect(section.textContent).toContain('本食譜');
+      expect(section.textContent).not.toContain('中選擇配搭');
+    }
     const relatedLinks = [...container.querySelector('#related-recipes')!.parentElement!.querySelectorAll('a')];
-    expect(relatedLinks.slice(0, expected.length).map(a => a.getAttribute('href'))).toEqual(expected);
+    expect(relatedLinks.filter(a => expected.includes(a.getAttribute('href') || ''))).toHaveLength(0);
+    for (const href of expected) expect([...container.querySelectorAll('a')].filter(a => a.getAttribute('href') === href)).toHaveLength(1);
     expect(html).not.toContain('本頁的湯不是另外的飯量');
     if (current.slug === 'tomato-fish-fillet-soup-xhs') {
       expect(html).toContain('先從350毫升水中取少量煮番茄，再加入餘下的水煮湯。');
@@ -217,8 +224,9 @@ describe('Recipe detail server HTML', () => {
     expect(html).toContain('圖片為AI生成示意圖。');
     expect(html).toContain('本版保留薑汁。');
     expect(html).toContain('href="https://example.com/recipe"');
-    expect(html).toContain('酒精揮發未經實測');
-    expect(html).toContain('營養為估算，未經化驗。');
+    expect(html).not.toContain('酒精揮發未經實測');
+    expect(html).toContain('營養數值為估算，僅供參考。');
+    expect(html).not.toContain('營養為估算，未經化驗。');
     expect(html).not.toMatch(/依批准|須明示|最後更新|編輯整理|實煮|試煮|已實測/);
   });
   it('keeps reviewed cold guidance and adds related links in the same server HTML after main integration', () => {
@@ -231,13 +239,16 @@ describe('Recipe detail server HTML', () => {
         prep_note: ingredient.note, is_optional: ingredient.optional, unit: { code: ingredient.unit, name: ingredient.unit } })),
     } as RecipeDetailRow;
     const recipe = normalizeRecipeDetail(row);
-    const html = renderToString(<RecipeDetail recipe={recipe} error={null} related={selectRelatedRecipes(current, catalogue)} />);
+    const html = renderToString(<RecipeDetail recipe={recipe} error={null} related={selectRecipeDetailRecommendations(current, catalogue)} />);
     expect(html).toContain(guidance.cooking_tips[0]);
     expect(html).toContain('保持冷藏');
     expect(html).not.toContain('翻熱至滾燙');
     const container = document.createElement('div'); container.innerHTML = html;
     const related = container.querySelector('section[aria-labelledby="related-recipes"]')!;
-    expect(related.querySelectorAll('a[href^="/recipes/"]')).toHaveLength(8);
+    expect(related.querySelectorAll('a[href^="/recipes/"]')).toHaveLength(selectRelatedRecipes(current, catalogue).similar.length);
+    expect(html).toContain('一般剩食保存指引');
+    expect(html).toContain('以下為通用食安指引');
+    expect(html).not.toContain('並非本菜式保存期限的實測結果');
     expect(related.querySelector(`a[href="/recipes/${current.slug}"]`)).toBeNull();
     expect(container.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://eatwhathk.com/recipes/${current.slug}`);
   });
