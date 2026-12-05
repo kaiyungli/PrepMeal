@@ -25,7 +25,7 @@ const row=(recipe_id:string, is_public=true,is_optional=false)=>({recipe_id,ingr
 beforeEach(()=>{range.mockReset();inFilter.mockClear();eq.mockClear();neq.mockClear();or.mockClear();select.mockClear();order.mockClear();});
 describe('shared ingredient public lookup',()=>{
   it('queries only required exact IDs and rechecks joined public visibility',async()=>{
-    range.mockResolvedValueOnce({data:[row('b'),row('private',false),row('optional',true)],count:3,error:null});
+    range.mockResolvedValueOnce({data:[row('b'),row('private',false),row('optional',true,true)],count:3,error:null});
     const result=await loadSharedIngredientRecommendations(anchor,related);
     expect(result).toEqual([{slug:'b',name:'菜式 b',ingredients:[{id:'tomato',name:'番茄'}]}]);
     expect(inFilter).toHaveBeenCalledWith('ingredient_id',['tomato']);
