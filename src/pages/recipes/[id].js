@@ -8,6 +8,7 @@ import { measurePageLoadMetrics } from '@/utils/perf';
 import { DEFAULT_OG_IMAGE } from '@/constants/site';
 import { RelatedRecipeLinks } from '@/components/recipes/RecipeLinkSections';
 import { canonicalRecipeSlug } from '@/constants/recipeSlugRenames';
+import { retiredRecipeTarget } from '@/constants/legacyRecipeRedirects';
 
 /**
  * Recipe Detail Page - dumb shell only
@@ -106,7 +107,7 @@ export async function getStaticProps({ params }) {
 
   if (!recipe) {
     if (error !== 'Recipe not found') throw new Error('Recipe fetch failed');
-    const renamed = canonicalRecipeSlug(params.id);
+    const renamed = retiredRecipeTarget(canonicalRecipeSlug(params.id));
     // Never permanently cache a redirect caused by a fetch outage or a target
     // that is missing/private. Next.js permanent:true emits HTTP 308.
     if (renamed !== params.id) {
