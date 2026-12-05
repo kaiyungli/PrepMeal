@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DinnerIngredients from './DinnerIngredients';
 import type { ReactNode } from 'react';
 import type { DinnerCombination, DinnerRole, RecipeIndexGroup, RecipeLink, RelatedRecipes } from '@/features/recipes/recipeLinks';
 
@@ -45,6 +46,7 @@ export function DinnerPairings({ dinners }: { dinners: DinnerCombination[] }) {
         <p className="mt-2 text-xs text-[#66594B]">{dinner.staple === 'separate'
           ? '主食可按個人食量另配白飯或其他主食。'
           : '以這道完整餐作主體，按個人食量決定是否另加主食。'}</p>
+        <DinnerIngredients dinner={dinner} />
       </div>
     ))}
   </div>;
