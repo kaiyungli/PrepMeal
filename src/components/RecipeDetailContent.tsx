@@ -12,11 +12,12 @@ import { ingredientPrepNote } from '@/features/recipes/mappers/ingredientPrepNot
 import { recipeReaderStep, recipeReaderGuidance } from '@/features/recipes/mappers/recipeReaderText';
 import type { RecipeProvenance as Provenance } from '@/features/recipes/mappers/recipeProvenance';
 import type { EditorialGuidance } from '@/features/recipes/mappers/recipeEditorialGuidance';
-import { PairingSuggestion } from '@/components/recipes/RecipeLinkSections';
-import type { RecipeLink } from '@/features/recipes/recipeLinks';
+import { DinnerPairings, PairingSuggestion } from '@/components/recipes/RecipeLinkSections';
+import type { DinnerCombination, RecipeLink } from '@/features/recipes/recipeLinks';
 
 export interface RecipeDetailContentProps {
   pairingLinks?: RecipeLink[];
+  dinnerCombinations?: DinnerCombination[];
   recipe: Partial<Provenance> & EditorialGuidance & {
     meal_role?: string | null
     dish_type?: string | null
@@ -80,7 +81,7 @@ const getUnitLabel = (unit?: string | { code?: string; name?: string; display_na
 };
 
 export default function RecipeDetailContent({ recipe, isLoading, isFavorite, favoriteLoading, onFavoriteClick, showAds = false,
-  deferHeavySections = true, heroPriority = false, pairingLinks }: RecipeDetailContentProps) {
+  deferHeavySections = true, heroPriority = false, pairingLinks, dinnerCombinations }: RecipeDetailContentProps) {
   // Defer heavy sections to reduce initial paint cost on iPad
   const recipeId = recipe?.id;
   const [deferredSections, setDeferredSections] = useState({ recipeId, ready: false });
@@ -338,6 +339,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
         {/* SEO Section: 配搭建議 */}
         <div className="mt-8">
           <h3 className="text-lg font-bold mb-4" style={{ color: '#3A2010' }}>🍽️ 配搭建議</h3>
+          {dinnerCombinations?.length ? <DinnerPairings dinners={dinnerCombinations} /> :
           <ul className="space-y-2" style={{ color: '#5A4030' }}>
             {generatePairingSuggestions(recipe, pairingLinks).map((tip: string, i: number) => (
               <li key={i} className="flex gap-2">
@@ -345,7 +347,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
                 <span><PairingSuggestion text={recipeReaderGuidance(tip)} recipes={pairingLinks} /></span>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
 
         <div className="mt-8"><RecipeProvenance recipe={recipe} /></div>
@@ -364,7 +366,7 @@ export default function RecipeDetailContent({ recipe, isLoading, isFavorite, fav
         {/* General food-safety guidance, not a recipe-specific shelf-life claim. */}
         <div className="mt-8">
           <h3 className="text-lg font-bold mb-3" style={{ color: '#3A2010' }}>❄️ 一般剩食保存指引</h3>
-          <p className="mb-2 text-sm" style={{ color: '#5A4030' }}>以下為通用食安指引，並非本菜式保存期限的實測結果。</p>
+          <p className="mb-2 text-sm" style={{ color: '#5A4030' }}>以下為通用食安指引，請按食材及保存情況處理。</p>
           <details className="mb-2">
             <summary className="cursor-pointer font-medium" style={{ color: '#9B6035' }}>查看冷藏及剩食處理指引</summary>
             <ul className="mt-3 space-y-2" style={{ color: '#5A4030' }}>

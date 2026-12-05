@@ -78,7 +78,7 @@ export default function RecipeDetail({ recipe, error, related = null }) {
         <div className="min-h-screen bg-[#F8F3E8]">
           <div className="max-w-[800px] mx-auto py-6 px-4">
             {/* Standalone page: full recipe in server HTML, hero is the LCP image */}
-            <RecipeDetailContent recipe={safeRecipe} pairingLinks={related?.pairWith} showAds deferHeavySections={false} heroPriority />
+            <RecipeDetailContent recipe={safeRecipe} pairingLinks={related?.pairWith} dinnerCombinations={related?.dinners} showAds deferHeavySections={false} heroPriority />
             <RelatedRecipeLinks related={related} pairingsAlreadyShown />
           </div>
         </div>
@@ -98,7 +98,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   
   const { fetchRecipeLinkCatalog } = await import('@/lib/recipesServer');
-  const { selectRelatedRecipes } = await import('@/features/recipes/recipeLinks');
+  const { selectRecipeDetailRecommendations } = await import('@/features/recipes/recipeLinks');
   const [{ recipe, error }, linkCatalogue] = await Promise.all([
     loadRecipeDetail(params.id),
     fetchRecipeLinkCatalog(),
@@ -130,7 +130,7 @@ export async function getStaticProps({ params }) {
       recipe,
       error: error || null,
       // Links only: a failed catalogue fetch renders the page without them.
-      related: linkCatalogue && recipe.slug ? selectRelatedRecipes(recipe, linkCatalogue) : null
+      related: linkCatalogue && recipe.slug ? selectRecipeDetailRecommendations(recipe, linkCatalogue) : null
     },
     revalidate: 300
   };

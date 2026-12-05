@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { RecipeIndexGroup, RecipeLink, RelatedRecipes } from '@/features/recipes/recipeLinks';
+import type { DinnerCombination, DinnerRole, RecipeIndexGroup, RecipeLink, RelatedRecipes } from '@/features/recipes/recipeLinks';
 
 const recipeHref = (slug: string) => `/recipes/${encodeURIComponent(slug)}`;
 
@@ -22,6 +22,32 @@ export function PairingSuggestion({ text, recipes = [] }: { text: string; recipe
   }
   parts.push(text.slice(cursor));
   return <>{parts}</>;
+}
+
+const DINNER_ROLE_LABELS: Record<DinnerRole, string> = {
+  protein_main: '主菜', protein_side: '小菜', veg_side: '蔬菜', soup: '湯', complete_meal: '完整餐',
+};
+
+/** Actual dinner groups from the current public catalogue, usable without JS. */
+export function DinnerPairings({ dinners }: { dinners: DinnerCombination[] }) {
+  return <div className="space-y-3" style={{ color: '#5A4030' }}>
+    <p className="text-sm">以下每個配搭都包括本食譜，可按食量及口味選擇其中一組。</p>
+    {dinners.map((dinner, index) => (
+      <div key={dinner.dishes.map(dish => dish.slug).join(':')} className="rounded-lg border border-[#DDD0B0] bg-white p-3">
+        <h4 className="mb-2 font-semibold text-sm text-[#3A2010]">晚餐配搭 {index + 1}</h4>
+        <ul className="space-y-1 text-sm">
+          {dinner.dishes.map(dish => <li className="flex gap-2" key={dish.slug}>
+            <span className="shrink-0 text-[#7A6050]">{DINNER_ROLE_LABELS[dish.role]}：</span>
+            {dish.current ? <span>{dish.name}（本食譜）</span> :
+              <Link href={recipeHref(dish.slug)} prefetch={false} className="underline underline-offset-2 hover:text-[#9B6035]">{dish.name}</Link>}
+          </li>)}
+        </ul>
+        <p className="mt-2 text-xs text-[#66594B]">{dinner.staple === 'separate'
+          ? '主食可按個人食量另配白飯或其他主食。'
+          : '以這道完整餐作主體，按個人食量決定是否另加主食。'}</p>
+      </div>
+    ))}
+  </div>;
 }
 
 function LinkList({ recipes }: { recipes: RecipeLink[] }) {
