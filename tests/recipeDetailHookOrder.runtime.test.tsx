@@ -84,7 +84,8 @@ describe('recipe detail content hook order and deferred rendering', () => {
     expect(screen.getByText('原方 2 人份')).toBeTruthy();
     expect(screen.getByText('🥬 食材（2 人份總量）')).toBeTruthy();
     expect(screen.getByText('📊 營養資料（每人份）')).toBeTruthy();
-    expect(screen.getByText(/營養數值為食材投入量推算/)).toBeTruthy();
+    expect(screen.getByText('營養數值為估算，僅供參考。')).toBeTruthy();
+    expect(screen.queryByText('品牌有所不同')).toBeNull();
     expect(screen.getByRole('link', { name: 'Just One Cookbook' }).getAttribute('href')).toBe('https://www.justonecookbook.com/');
     expect(screen.getByText('材料涉及：甲殼類、黃豆')).toBeTruthy();
     expect(screen.getByText('家常改編')).toBeTruthy();
