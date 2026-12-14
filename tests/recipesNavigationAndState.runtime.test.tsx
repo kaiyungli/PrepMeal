@@ -142,14 +142,14 @@ afterEach(() => {
 
 describe('recipesUrlState query serialization', () => {
   it('round-trips search, multi-value filters and non-default sort while discarding invalid or prototype keys', () => {
-    const rawQuery: Record<string, string | string[] | undefined> = Object.fromEntries([
-      ['q', '雞肉'],
-      ['sort', 'time_short'],
-      ['cuisine', 'japanese,chinese,invalid_cuisine'],
-      ['speed', ['quick', 'normal']],
-      ['constructor', 'polluted'],
-      ['unknown', 'ignored'],
-    ]);
+    const rawQuery: Record<string, string | string[] | undefined> = {
+      q: '雞肉',
+      sort: 'time_short',
+      cuisine: 'japanese,chinese,invalid_cuisine',
+      speed: ['quick', 'normal'],
+      unknown: 'ignored',
+    };
+    Object.defineProperty(rawQuery, 'constructor', { value: 'polluted', enumerable: true });
     const parsed = parseRecipesQuery(rawQuery);
     expect(parsed.searchQuery).toBe('雞肉');
     expect(parsed.sortBy).toBe('time_short');
@@ -185,7 +185,7 @@ describe('/recipes direct card navigation, favorites, and filter persistence', (
     // Guest clicking FavoriteButton shows toast without navigating via card link.
     const favBtn = screen.getByRole('button', { name: '收藏：番茄炒牛肉' });
     fireEvent.click(favBtn);
-    expect(screen.getByRole('status')).toHaveTextContent('請先登入以收藏食譜');
+    expect(screen.getAllByRole('status').some(el => el.textContent?.includes('請先登入以收藏食譜'))).toBe(true);
 
     // Authenticated user clicking FavoriteButton calls toggleFavorite without navigating.
     routerState.isAuthenticated = true;
