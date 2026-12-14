@@ -1,71 +1,69 @@
 import { act, cleanup } from '@testing-library/react';
 import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ComponentProps } from 'react';
 import HomeFeaturedRecipes from '@/components/home/HomeFeaturedRecipes';
 import RecipeDetailContent from '@/components/RecipeDetailContent';
+import { resetHomeSelectionState } from '@/features/home/homeSelection';
 import { normalizeRecipeDetail } from '@/features/recipes/mappers/normalizeRecipeDetail';
 import type { RecipeDetailRow } from '@/features/recipes/services/getRecipeDetail';
 vi.mock('next/link', () => ({ default: ({ href, children, prefetch, ...props }: ComponentProps<'a'> & { prefetch?: boolean }) => { void prefetch; return <a href={href} {...props}>{children}</a>; } }));
 vi.mock('@/features/home/hooks/useHomeFeaturedFavorites', () => ({ useHomeFeaturedFavorites: () => ({ isFavorite: () => false, isPending: () => false, onFavoriteClick: vi.fn(), toast: null }) }));
-const source = readFileSync('src/features/home/featuredBootstrap.js', 'utf8');
 const rows = Array.from({ length: 8 }, (_, i) => ({ id: `${i}`, slug: `food-${i}`, name: `菜式${i}`, image_url: 'https://images.unsplash.com/test.jpg', total_time_minutes: 20, difficulty: 'easy', calories_per_serving: 361, protein_g: 37 }));
 let root: Root | undefined;
 beforeEach(() => {
-  delete window.__prepmealHomeFeatured;
-  sessionStorage.removeItem('prepmeal:home-featured:v1'); localStorage.removeItem('prepmeal:home-featured:last:v1');
-  document.getElementById('home-featured-visibility')?.remove();
+  resetHomeSelectionState();
+  sessionStorage.removeItem('prepmeal:home-featured:v1');
+  localStorage.removeItem('prepmeal:home-featured:last:v1');
 });
 afterEach(async () => { if (root) await act(async () => root?.unmount()); root = undefined; cleanup(); document.body.innerHTML = ''; vi.restoreAllMocks(); });
 
 describe('featured SSR and hydration lifecycle', () => {
-  it.each([1, 2, 3, 8])('keeps complete SSR markup for %i candidates and hydrates without replacing the chosen group', async count => {
-    const recipes = rows.slice(0, count), element = <HomeFeaturedRecipes recipes={recipes} bootstrap={source} />;
+  it.each([1, 2, 3, 8])('renders only %i active cards (max 3) in SSR HTML and hydrates cleanly without scripts or hidden styles', async count => {
+    const recipes = rows.slice(0, count), element = <HomeFeaturedRecipes recipes={recipes} />;
     const container = document.createElement('div'); document.body.appendChild(container);
-    container.innerHTML = renderToString(element);
-    expect(container.querySelectorAll('.pm-recipe-card')).toHaveLength(count);
+    const html = renderToString(element);
+    container.innerHTML = html;
+    expect(container.querySelectorAll('.pm-recipe-card')).toHaveLength(Math.min(3, count));
+    expect(container.querySelectorAll('script')).toHaveLength(0);
+    expect(container.querySelector('style')).toBeNull();
     expect(container.querySelector('h3')?.textContent).toBe('菜式0');
-    // Emulate the parser executing the trusted bootstrap before the cards paint.
-    window.eval(source);
-    const first = window.__prepmealHomeFeatured!.mount(recipes.map(r => r.slug), true);
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     await act(async () => { root = hydrateRoot(container, element); });
-    expect(window.__prepmealHomeFeatured!.mount(recipes.map(r => r.slug), false)).toEqual(first);
+    const first = Array.from(container.querySelectorAll('.pm-recipe-card a')).map(a => a.getAttribute('href'));
+    expect(first).toEqual(recipes.slice(0, Math.min(3, count)).map(r => `/recipes/${r.slug}`));
     expect(error).not.toHaveBeenCalled();
     expect(container.querySelectorAll('a a,a button,button a')).toHaveLength(0);
-    await act(async () => { root!.render(<HomeFeaturedRecipes recipes={recipes.map(r => ({ ...r }))} bootstrap={source} />); });
+    await act(async () => { root!.render(<HomeFeaturedRecipes recipes={recipes.map(r => ({ ...r }))} />); });
     window.dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange'));
-    expect(window.__prepmealHomeFeatured!.mount(recipes.map(r => r.slug), false)).toEqual(first);
+    expect(Array.from(container.querySelectorAll('.pm-recipe-card a')).map(a => a.getAttribute('href'))).toEqual(first);
     expect(error).not.toHaveBeenCalled();
   });
-  it('uses DOM order for the visible cards even when the saved draw order differs', async () => {
+
+  it('uses DOM pool order for restored back_forward cards without rendering hidden cards', async () => {
     const selected = ['food-7', 'food-1', 'food-4'];
     sessionStorage.setItem('prepmeal:home-featured:v1', JSON.stringify(selected));
-    const element = <HomeFeaturedRecipes recipes={rows} bootstrap={source} />;
+    vi.spyOn(window.performance, 'getEntriesByType').mockReturnValue([{ type: 'back_forward' } as unknown as PerformanceEntry]);
+    const element = <HomeFeaturedRecipes recipes={rows} />;
     const container = document.createElement('div'); document.body.appendChild(container);
     container.innerHTML = renderToString(element);
-    window.eval(source);
-    expect(window.__prepmealHomeFeatured!.mount(rows.map(r => r.slug), false)).toEqual(selected);
-    const visible = () => Array.from(container.querySelectorAll<HTMLAnchorElement>('.pm-recipe-card'))
-      .filter(card => getComputedStyle(card).display !== 'none');
-    const before = visible().map(card => card.querySelector('a')?.getAttribute('href'));
-    expect(before).toEqual(['/recipes/food-1', '/recipes/food-4', '/recipes/food-7']);
-    expect(visible().every(card => !card.hasAttribute('tabindex') && !getComputedStyle(card).order)).toBe(true);
+    expect(container.querySelectorAll('.pm-recipe-card')).toHaveLength(3);
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     await act(async () => { root = hydrateRoot(container, element); });
-    expect(visible().map(card => card.querySelector('a')?.getAttribute('href'))).toEqual(before);
+    const cards = Array.from(container.querySelectorAll<HTMLElement>('.pm-recipe-card'));
+    expect(cards).toHaveLength(3);
+    expect(cards.map(card => card.querySelector('a')?.getAttribute('href'))).toEqual(['/recipes/food-1', '/recipes/food-4', '/recipes/food-7']);
+    expect(cards.every(card => !card.hasAttribute('tabindex') && !getComputedStyle(card).order)).toBe(true);
     expect(error).not.toHaveBeenCalled();
   });
-  it('escapes a closing script tag in serialized recipe identities', () => {
-    const html = renderToString(<HomeFeaturedRecipes recipes={[{ ...rows[0], slug: '</script><script>alert(1)</script>' }]} bootstrap={source} />);
-    const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '';
-    expect(script).toContain('\\u003c/script>');
-    expect(script).not.toContain('</script>');
+
+  it('safely escapes special characters and encodes slugs in server HTML with no inline script', () => {
+    const html = renderToString(<HomeFeaturedRecipes recipes={[{ ...rows[0], slug: '</script><script>alert(1)</script>', name: '<script>x</script>' }]} />);
+    expect(html).not.toContain('<script>');
+    expect(html).toContain(encodeURIComponent('</script><script>alert(1)</script>'));
   });
 });
-
 
 describe('home card facts and per-person detail values', () => {
   it.each([

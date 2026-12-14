@@ -72,7 +72,7 @@ describe('homepage ISR content and safe fallbacks', () => {
       expect(selected?.map(r => r.slug).sort()).toEqual(days.flatMap(d => d.slugs).sort());
       expect(fetchCatalogue).toHaveBeenCalledTimes(1);
       expect(content.featuredRecipes).toHaveLength(36);
-      expect(content.featuredBootstrap).toContain('installHomeFeatured');
+      expect('featuredBootstrap' in content).toBe(false);
     }
   });
   it.each(['missing', 'private', 'photo', 'role', 'image-request'])('falls back as a whole when the selected example has %s data', async failure => {

@@ -151,9 +151,6 @@
 
 .home :global(#home-hero-list) { min-width: 0; }
 
-.home :global(.pm-hero-item):not(:first-child) { display: none; }
-.home :global(.pm-sample-item):not(:first-child) { display: none; }
-
 .home :global(.pm-hero-photo) {
   position: relative;
   padding: 6px 0 30px;
@@ -440,9 +437,6 @@
 }
 
 .home :global(.pm-recipe-card) { min-width: 0; }
-
-/* Same public SSR candidates; only the chosen three are visible. */
-.home :global(.pm-recipe-card):nth-child(n+4) { display: none; }
 
 .home :global(.pm-featured-link) { color: inherit; text-decoration: none; }
 
