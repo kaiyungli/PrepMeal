@@ -25,11 +25,11 @@
 
 以下 4 道邊界個案及 1 道先前已修補食譜僅納入 [`preflight-query.sql`](./preflight-query.sql) 方便唯讀覆核，待另行確認取向再決定是否處理：
 
-1. **`japanese-sweet-vinegar-chicken-lotus-root`（日式糖醋雞蓮藕，`238c2401-2eb8-43a4-9849-4c4623c97518`）**：快照現值為 `stir_fry`；步驟為平底鑊兩面煎 3–4 分鐘，再加蓋焗煮 4–6 分鐘，最後中火翻拌收汁。屬「先煎後燜收汁」複合做法，交由編輯決定維持 `stir_fry` 或改為 `fried`。
-2. **`prepmeal-batch3-06`（檸檬蒜香紙包烤三文魚配蘆筍，`afc398ca-ac87-43d5-8ced-2fb3e1a48507`）**：快照現值為 `steamed`；步驟為錫紙包好後放入平底鑊底加水加蓋煮 15–18 分鐘，實質屬隔水蒸焗，維持 `steamed` 屬合理分類。
-3. **`tomato-egg-tofu-pot`（番茄滑蛋豆腐煲，`4355baeb-12b9-483b-9d61-696fcdb505ab`）**：快照現值為 `braised`；步驟為炒番茄出汁、加豆腐與水推勻再倒蛋液推成滑蛋，未見明確加蓋燜煮步驟，且 PR #193 已修訂其 reader 文案，列為邊界個案待另外決定是否改為 `stir_fry`。
-4. **`prepmeal-batch2-22`（手撕雞麻醬青瓜麵，`1d8364f5-5068-4bfc-992b-81abbfe7810a`）**：材料表含 `辣椒`（`0.5 stick`, `is_optional = false`, `prep_note = '選鮮辣椒'`），但 Step 3 逐一點名薑、蒜、芫荽、蔥及全部醬料唯獨漏提鮮辣椒。因涉及「改為 `is_optional = true`（可選）」抑或「於 Step 3 明確補寫鮮辣椒」兩種編輯選擇，留待另行拍板。
-5. **`prepmeal-25-14-som-tam`（青木瓜沙律，`a857763a-b6b6-4df6-9005-81d31a6ea592`）**：根據 [`docs/qa/editorial-guidance-20261113/apply.sql`](../editorial-guidance-20261113/apply.sql) 記錄，已隨 `2026-11-13` 批次回報並更新為 `method = 'boiled'`（豆角須先沸水煮熟）。本輪納入 `preflight-query.sql` 供線上覆核確認，無須重複修補。
+1. **`japanese-sweet-vinegar-chicken-lotus-root`（日式蓮藕甘醋雞，`238c2401-2eb8-43a4-9849-4c4623c97518`）**：快照現值為 `stir_fry`；步驟為平底鑊兩面煎 3–4 分鐘，再加蓋焗煮 4–6 分鐘，最後中火翻拌收汁。屬「先煎後焗收汁」複合做法，交由編輯決定維持 `stir_fry` 或改為 `fried`。
+2. **`prepmeal-batch3-06`（日式牛油雜菇三文魚包，`afc398ca-ac87-43d5-8ced-2fb3e1a48507`）**：快照現值為 `steamed`；步驟為用錫紙包好後放入平底鑊底加 100 毫升水（不入包）加蓋煮 15–18 分鐘，實質屬隔水蒸焗，維持 `steamed` 屬合理分類。
+3. **`tomato-egg-tofu-pot`（番茄滑蛋豆腐煲，`4355baeb-12b9-483b-9d61-696fcdb505ab`）**：快照現值為 `braised`；步驟為炒番茄出汁、加豆腐與 2 湯匙水推勻再倒蛋液推成滑蛋，未見明確加蓋燜煮步驟，且 PR #193 已修訂其 reader 文案，列為邊界個案待另外決定是否改為 `stir_fry`。
+4. **`prepmeal-batch2-22`（蒜蓉粉絲蒸帶子（簡易版），`1d8364f5-5068-4bfc-992b-81abbfe7810a`）**：材料表含 `辣椒`（`0.5 stick`, `is_optional = false`, `prep_note = '選鮮辣椒'`），但 Step 3 僅寫「其餘薑、蒜、芫荽、蔥及全部醬料拌勻至糖溶」，唯獨漏提鮮辣椒。因涉及「改為 `is_optional = true`（可選）」抑或「於 Step 3 明確補寫鮮辣椒」兩種編輯選擇，留待另行拍板。
+5. **`prepmeal-25-14-som-tam`（泰式青木瓜沙律，`a857763a-b6b6-4df6-9005-81d31a6ea592`）**：根據 [`docs/qa/editorial-guidance-20261113/apply.sql`](../editorial-guidance-20261113/apply.sql) 記錄，已隨 `2026-11-13` 批次回報並更新為 `method = 'boiled'`（豆角須先沸水煮熟）。本輪納入 `preflight-query.sql` 供線上覆核確認，無須重複修補。
 
 ## 未來批核與執行次序（僅供參考，未批核切勿執行）
 
