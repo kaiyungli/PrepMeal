@@ -33,7 +33,17 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
   const prevRouterKeyRef = useRef(initialUrlKey);
   const lastSyncedKeyRef = useRef(initialUrlKey);
   const pendingUrlSyncRef = useRef(null);
-  const writtenKeysRef = useRef(new Set());
+  const inFlightWritesRef = useRef(new Map());
+  const committedEchoesRef = useRef(new Map());
+  const writeSeqRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   
   const { 
     isAuthenticated,
@@ -92,10 +102,29 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     if (!routerReady || routerKey === null) return;
     if (routerKey === prevRouterKeyRef.current) return;
     prevRouterKeyRef.current = routerKey;
-    if (writtenKeysRef.current.has(routerKey)) {
-      writtenKeysRef.current.delete(routerKey);
+
+    let matchedSeq = null;
+    for (const [seq, key] of inFlightWritesRef.current.entries()) {
+      if (key === routerKey && (matchedSeq === null || seq > matchedSeq)) {
+        matchedSeq = seq;
+      }
+    }
+    const committedSeq = committedEchoesRef.current.get(routerKey);
+    if (committedSeq !== undefined && (matchedSeq === null || committedSeq > matchedSeq)) {
+      matchedSeq = committedSeq;
+    }
+
+    if (matchedSeq !== null) {
+      for (const [key, seq] of committedEchoesRef.current.entries()) {
+        if (seq <= matchedSeq) committedEchoesRef.current.delete(key);
+      }
+      if (routerKey === stateKey) {
+        committedEchoesRef.current.clear();
+      }
       return;
     }
+
+    committedEchoesRef.current.clear();
     if (routerKey === lastSyncedKeyRef.current) return;
     lastSyncedKeyRef.current = routerKey;
     if (routerKey !== stateKey) {
@@ -119,8 +148,40 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     }
     if (stateKey === lastSyncedKeyRef.current) return;
     lastSyncedKeyRef.current = stateKey;
-    writtenKeysRef.current.add(stateKey);
-    void router?.replace?.({ pathname: '/recipes', query: JSON.parse(stateKey) }, undefined, { shallow: true, scroll: false });
+
+    const seq = ++writeSeqRef.current;
+    const targetKey = stateKey;
+    inFlightWritesRef.current.set(seq, targetKey);
+
+    const finishWrite = (succeeded) => {
+      inFlightWritesRef.current.delete(seq);
+      if (!mountedRef.current) return;
+      if (succeeded) {
+        if (prevRouterKeyRef.current !== targetKey) {
+          committedEchoesRef.current.set(targetKey, seq);
+        }
+      } else if (lastSyncedKeyRef.current === targetKey && inFlightWritesRef.current.size === 0) {
+        lastSyncedKeyRef.current = prevRouterKeyRef.current;
+      }
+    };
+
+    try {
+      const result = router?.replace?.(
+        { pathname: '/recipes', query: JSON.parse(targetKey) },
+        undefined,
+        { shallow: true, scroll: false }
+      );
+      if (result && typeof result.then === 'function') {
+        result.then(
+          (ok) => finishWrite(ok !== false),
+          () => finishWrite(false)
+        );
+      } else {
+        finishWrite(result !== false);
+      }
+    } catch {
+      finishWrite(false);
+    }
   }, [router, routerReady, stateKey]);
 
   const { recipes, totalCount, loading, fetchError, loadMore, hasMore, loadingMore, isListSettled } = useFilteredRecipes(

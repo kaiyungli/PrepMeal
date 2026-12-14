@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps, ReactNode } from 'react';
 
 type MockRouter = {
@@ -243,6 +243,98 @@ describe('/recipes direct card navigation, favorites, and filter persistence', (
     expect(screen.getByRole('button', { name: '西式' })).toHaveAttribute('aria-pressed', 'true');
     expect((screen.getByRole('combobox', { name: '排序方式' }) as HTMLSelectElement).value).toBe('calories_low');
     expect(routerState.router.replace).not.toHaveBeenCalled();
+  });
+
+  it('restores search, filter and sort when returning to a query whose earlier router.replace() returned false (cancelled)', async () => {
+    routerState.router.replace.mockImplementation(() => Promise.resolve(false));
+
+    const view = render(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    fireEvent.change(screen.getByPlaceholderText(/搜尋食譜/), { target: { value: '牛肉' } });
+    fireEvent.click(screen.getByRole('button', { name: '中式' }));
+    fireEvent.change(screen.getByRole('combobox', { name: '排序方式' }), { target: { value: 'time_short' } });
+    await act(async () => {});
+
+    expect(routerState.router.query).toEqual({});
+
+    // Subsequent change succeeds and commits another URL state.
+    routerState.router.replace.mockImplementation((url: unknown) => {
+      if (url && typeof url === 'object' && 'query' in url) {
+        const target = url as { query?: Record<string, string> };
+        routerState.router.query = { ...(target.query ?? {}) };
+      }
+      return Promise.resolve(true);
+    });
+    fireEvent.change(screen.getByPlaceholderText(/搜尋食譜/), { target: { value: '檸檬' } });
+    fireEvent.click(screen.getByRole('button', { name: '中式' }));
+    fireEvent.click(screen.getByRole('button', { name: '西式' }));
+    await act(async () => {});
+
+    // Returning via history to the exact cancelled query must still restore search, filter and sort.
+    routerState.router.query = { q: '牛肉', cuisine: 'chinese', sort: 'time_short' };
+    view.rerender(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+
+    expect((screen.getByPlaceholderText(/搜尋食譜/) as HTMLInputElement).value).toBe('牛肉');
+    expect(screen.getByRole('button', { name: '中式' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '西式' })).toHaveAttribute('aria-pressed', 'false');
+    expect((screen.getByRole('combobox', { name: '排序方式' }) as HTMLSelectElement).value).toBe('time_short');
+  });
+
+  it('cleans up failed/rejected router.replace() keys without unhandled rejection and restores later return to that query', async () => {
+    routerState.router.replace.mockImplementation(() =>
+      Promise.reject(Object.assign(new Error('Route Cancelled'), { cancelled: true }))
+    );
+
+    const view = render(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    fireEvent.change(screen.getByPlaceholderText(/搜尋食譜/), { target: { value: '牛肉' } });
+    await act(async () => {});
+
+    expect(routerState.router.query).toEqual({});
+
+    routerState.router.replace.mockImplementation((url: unknown) => {
+      if (url && typeof url === 'object' && 'query' in url) {
+        const target = url as { query?: Record<string, string> };
+        routerState.router.query = { ...(target.query ?? {}) };
+      }
+      return Promise.resolve(true);
+    });
+    fireEvent.change(screen.getByPlaceholderText(/搜尋食譜/), { target: { value: '檸檬' } });
+    await act(async () => {});
+
+    // Navigating back to q='牛肉' must restore cleanly instead of being skipped.
+    routerState.router.query = { q: '牛肉' };
+    view.rerender(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+
+    expect((screen.getByPlaceholderText(/搜尋食譜/) as HTMLInputElement).value).toBe('牛肉');
+  });
+
+  it('handles superseded in-flight router.replace() during rapid typing without stale rollback or lost back restoration', async () => {
+    const pending: Array<{ resolve: (v: boolean) => void; reject: (err: unknown) => void; query: Record<string, string> }> = [];
+    routerState.router.replace.mockImplementation((url: unknown) => {
+      const target = (url && typeof url === 'object' && 'query' in url)
+        ? (url as { query?: Record<string, string> })
+        : {};
+      return new Promise<boolean>((resolve, reject) => {
+        pending.push({ resolve, reject, query: { ...(target.query ?? {}) } });
+      });
+    });
+
+    const view = render(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    fireEvent.change(screen.getByPlaceholderText(/搜尋食譜/), { target: { value: '牛' } });
+    fireEvent.change(screen.getByPlaceholderText(/搜尋食譜/), { target: { value: '牛肉' } });
+    expect(pending).toHaveLength(2);
+
+    // First write rejects as cancelled; second write resolves and updates router.query.
+    pending[0].reject(Object.assign(new Error('Cancelled'), { cancelled: true }));
+    routerState.router.query = { ...pending[1].query };
+    pending[1].resolve(true);
+    await act(async () => {});
+    view.rerender(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    expect((screen.getByPlaceholderText(/搜尋食譜/) as HTMLInputElement).value).toBe('牛肉');
+
+    // Navigating back to the earlier rejected key q='牛' restores it cleanly.
+    routerState.router.query = { q: '牛' };
+    view.rerender(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    expect((screen.getByPlaceholderText(/搜尋食譜/) as HTMLInputElement).value).toBe('牛');
   });
 });
 
