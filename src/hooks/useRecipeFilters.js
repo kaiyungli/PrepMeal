@@ -3,21 +3,36 @@ import { useState, useMemo, useCallback } from 'react';
 import { recipeMatchesFilters } from '@/constants/filters';
 import { RECIPE_FILTER_GROUPS, buildFilterSections } from '@/constants/filterGroups';
 
-export function useRecipeFilters(options = {}) {
-  const { initialShowFilters = true } = options;
-  const [filters, setFilters] = useState({
-    cuisine: [],
-    dish_type: [],
-    protein: [],
-    method: [],
-    speed: [],
-    difficulty: [],
-    diet: [],
-    flavor: [],
-  });
+const EMPTY_FILTER_GROUPS = {
+  cuisine: [],
+  dish_type: [],
+  protein: [],
+  method: [],
+  speed: [],
+  difficulty: [],
+  diet: [],
+  flavor: [],
+};
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('newest');
+function cloneFilters(source) {
+  const next = {};
+  for (const key of Object.keys(EMPTY_FILTER_GROUPS)) {
+    next[key] = Array.isArray(source?.[key]) ? [...source[key]] : [];
+  }
+  return next;
+}
+
+export function useRecipeFilters(options = {}) {
+  const {
+    initialShowFilters = true,
+    initialFilters,
+    initialSearchQuery = '',
+    initialSortBy = 'newest',
+  } = options;
+  const [filters, setFilters] = useState(() => cloneFilters(initialFilters));
+
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
+  const [sortBy, setSortBy] = useState(initialSortBy);
   const [showFilters, setShowFilters] = useState(initialShowFilters);
 
   // Build filter sections using centralized config - memoized

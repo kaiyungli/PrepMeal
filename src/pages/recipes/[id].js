@@ -95,6 +95,18 @@ export async function getStaticPaths() {
   };
 }
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isSafeCanonicalSlug(value) {
+  return (
+    typeof value === 'string' &&
+    value.length > 0 &&
+    value.trim() === value &&
+    !/[\s/?#\\]/.test(value) &&
+    !UUID_PATTERN.test(value)
+  );
+}
+
 export async function getStaticProps({ params }) {
   
   const { fetchRecipeLinkCatalog } = await import('@/lib/recipesServer');
@@ -123,6 +135,24 @@ export async function getStaticProps({ params }) {
       notFound: true,
       revalidate: 300
     };
+  }
+
+  const requestedId = String(params?.id ?? '');
+  const canonicalSlug = typeof recipe.slug === 'string' ? recipe.slug : '';
+  if (isSafeCanonicalSlug(canonicalSlug) && canonicalSlug !== requestedId) {
+    const target = await loadRecipeDetail(canonicalSlug);
+    if (target.error && target.error !== 'Recipe not found') throw new Error('Recipe fetch failed');
+    if (
+      !target.error &&
+      target.recipe &&
+      String(target.recipe.id) === String(recipe.id) &&
+      target.recipe.slug === canonicalSlug
+    ) {
+      return {
+        redirect: { destination: `/recipes/${encodeURIComponent(canonicalSlug)}`, permanent: true },
+        revalidate: 300,
+      };
+    }
   }
   
   // A failed catalogue fetch still renders the complete recipe without recommendations.
