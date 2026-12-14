@@ -167,7 +167,7 @@ describe('recipesUrlState query serialization', () => {
 
 describe('/recipes direct card navigation, favorites, and filter persistence', () => {
   it('links cards directly to canonical /recipes/[slug] pages without opening a preview modal and keeps favorite separate', () => {
-    const { container } = render(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    const { container, rerender } = render(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
     const link = container.querySelector('a[href="/recipes/tomato-beef"]') as HTMLAnchorElement;
     expect(link).toBeTruthy();
 
@@ -189,7 +189,8 @@ describe('/recipes direct card navigation, favorites, and filter persistence', (
 
     // Authenticated user clicking FavoriteButton calls toggleFavorite without navigating.
     routerState.isAuthenticated = true;
-    fireEvent.click(favBtn);
+    rerender(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    fireEvent.click(screen.getByRole('button', { name: '收藏：番茄炒牛肉' }));
     expect(routerState.toggleFavorite).toHaveBeenCalledWith('fe923544-5b9a-4e28-920d-61b66c318e6b');
   });
 
