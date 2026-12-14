@@ -128,13 +128,126 @@ const payloadEntries = JSON.parse(
   readFileSync(resolve(EDITORIAL_DIR, 'payload.json'), 'utf8'),
 ) as PayloadEntry[];
 
-function unitMetadata(code: string): { unitType: 'mass' | 'volume' | 'count'; toBase: number; name: string } {
-  if (code === 'g') return { unitType: 'mass', toBase: 1, name: 'g' };
-  if (code === 'ml') return { unitType: 'volume', toBase: 1, name: 'ml' };
-  if (code === 'tsp') return { unitType: 'volume', toBase: 5, name: '茶匙' };
-  if (code === 'tbsp') return { unitType: 'volume', toBase: 15, name: '湯匙' };
-  return { unitType: 'count', toBase: 1, name: code };
+function unitMetadata(code: string): { code: string; unit_type: 'mass' | 'volume' | 'count'; to_base: number; name: string } {
+  if (code === 'g') return { code, unit_type: 'mass', to_base: 1, name: 'g' };
+  if (code === 'ml') return { code, unit_type: 'volume', to_base: 1, name: 'ml' };
+  if (code === 'tsp') return { code, unit_type: 'volume', to_base: 5, name: '茶匙' };
+  if (code === 'tbsp') return { code, unit_type: 'volume', to_base: 15, name: '湯匙' };
+  return { code, unit_type: 'count', to_base: 1, name: code };
 }
+
+function buildCommitted20261113Fixtures() {
+  const payloadById = new Map(payloadEntries.map((entry) => [entry.id, entry]));
+  const unitMap = new Map<string, ReturnType<typeof unitMetadata>>();
+  const ingredientMap = new Map<string, { id: string; name: string; slug: string }>();
+
+  const recipes: Array<{
+    id: string;
+    slug: string;
+    name: string;
+    description: string | null;
+    method: string;
+    meal_role: string | null;
+    is_complete_meal: boolean;
+    primary_protein: string | null;
+    base_servings: number;
+    total_time_minutes: number | null;
+    diet: string[];
+    source_data: { editorial_guidance: PayloadEntry['guidance'] };
+  }> = [];
+
+  const steps: Array<{ recipe_id: string; step_no: number; text: string }> = [];
+  const recipeIngredients: Array<{
+    recipe_id: string;
+    ingredient_id: string;
+    unit_code: string;
+    quantity: number;
+    is_optional: boolean;
+    prep_note: string | null;
+  }> = [];
+
+  for (const recipe of snapshotRecipes) {
+    const payload = payloadById.get(recipe.id);
+    if (!payload) {
+      throw new Error(`Missing 2026-11-13 payload entry for ${recipe.slug}`);
+    }
+
+    const mergedSteps = recipe.steps.map((step) => ({ ...step }));
+    for (const changed of payload.changed_steps ?? []) {
+      const targetStep = mergedSteps.find((step) => step.step_no === changed.step_no);
+      if (!targetStep || targetStep.text !== changed.old) {
+        throw new Error(`Snapshot step mismatch for ${recipe.slug} step ${changed.step_no}`);
+      }
+      targetStep.text = changed.text;
+    }
+
+    const mergedIngredients = recipe.ingredients.map((item) => ({ ...item }));
+    for (const change of payload.ingredient_changes ?? []) {
+      if (change.old === null && change.new) {
+        mergedIngredients.push({ ...change.new });
+      } else if (change.old && change.new) {
+        const targetIng = mergedIngredients.find((item) => item.id === change.old!.id);
+        if (!targetIng) {
+          throw new Error(`Missing ingredient ${change.old.id} for ${recipe.slug}`);
+        }
+        targetIng.quantity = change.new.quantity;
+        targetIng.unit = change.new.unit;
+        targetIng.optional = change.new.optional;
+        targetIng.note = change.new.note;
+      }
+    }
+
+    recipes.push({
+      id: recipe.id,
+      slug: recipe.slug,
+      name: recipe.name,
+      description: payload.recipe_updates?.description ?? recipe.description,
+      method: payload.recipe_updates?.method ?? recipe.method,
+      meal_role: recipe.meal_role,
+      is_complete_meal: recipe.is_complete_meal,
+      primary_protein: recipe.primary_protein,
+      base_servings: recipe.base_servings,
+      total_time_minutes: recipe.total_time_minutes,
+      diet: recipe.diet ?? [],
+      source_data: { editorial_guidance: payload.guidance },
+    });
+
+    for (const step of mergedSteps) {
+      steps.push({ recipe_id: recipe.id, step_no: step.step_no, text: step.text });
+    }
+
+    for (const ing of mergedIngredients) {
+      if (!unitMap.has(ing.unit)) {
+        unitMap.set(ing.unit, unitMetadata(ing.unit));
+      }
+      if (!ingredientMap.has(ing.id)) {
+        ingredientMap.set(ing.id, {
+          id: ing.id,
+          name: ing.name,
+          slug: `ingredient-${ing.id}`,
+        });
+      }
+      recipeIngredients.push({
+        recipe_id: recipe.id,
+        ingredient_id: ing.id,
+        unit_code: ing.unit,
+        quantity: ing.quantity,
+        is_optional: ing.optional,
+        prep_note: ing.note || null,
+      });
+    }
+  }
+
+  return {
+    units: [...unitMap.values()],
+    ingredients: [...ingredientMap.values()],
+    recipes,
+    steps,
+    recipeIngredients,
+  };
+}
+
+const seededFixtures = buildCommitted20261113Fixtures();
 
 async function createSeededDatabase(): Promise<PGlite> {
   const db = new PGlite();
@@ -218,111 +331,68 @@ async function createSeededDatabase(): Promise<PGlite> {
     );
   `);
 
-  const payloadById = new Map(payloadEntries.map((entry) => [entry.id, entry]));
-  const unitIdByCode = new Map<string, string>();
-  const seededIngredientIds = new Set<string>();
+  await db.query(
+    `INSERT INTO public.units (code, name, unit_type, to_base)
+     SELECT u->>'code', u->>'name', u->>'unit_type', (u->>'to_base')::numeric
+     FROM jsonb_array_elements($1::jsonb) u`,
+    [JSON.stringify(seededFixtures.units)],
+  );
 
-  await db.exec('BEGIN');
-  try {
-    for (const recipe of snapshotRecipes) {
-      const payload = payloadById.get(recipe.id);
-      if (!payload) {
-        throw new Error(`Missing 2026-11-13 payload entry for ${recipe.slug}`);
-      }
+  await db.query(
+    `INSERT INTO public.ingredients (id, name, slug, shopping_category)
+     SELECT (i->>'id')::uuid, i->>'name', i->>'slug', NULL
+     FROM jsonb_array_elements($1::jsonb) i`,
+    [JSON.stringify(seededFixtures.ingredients)],
+  );
 
-      const steps = recipe.steps.map((step) => ({ ...step }));
-      for (const changed of payload.changed_steps ?? []) {
-        const targetStep = steps.find((step) => step.step_no === changed.step_no);
-        if (!targetStep || targetStep.text !== changed.old) {
-          throw new Error(`Snapshot step mismatch for ${recipe.slug} step ${changed.step_no}`);
-        }
-        targetStep.text = changed.text;
-      }
+  await db.query(
+    `INSERT INTO public.recipes (
+       id, slug, name, description, method, meal_role, is_complete_meal,
+       primary_protein, base_servings, total_time_minutes, diet, is_public, source_data
+     )
+     SELECT
+       (r->>'id')::uuid,
+       r->>'slug',
+       r->>'name',
+       r->>'description',
+       r->>'method',
+       r->>'meal_role',
+       (r->>'is_complete_meal')::boolean,
+       r->>'primary_protein',
+       (r->>'base_servings')::integer,
+       (r->>'total_time_minutes')::integer,
+       COALESCE(
+         (SELECT array_agg(d) FROM jsonb_array_elements_text(r->'diet') AS d),
+         '{}'::text[]
+       ),
+       true,
+       r->'source_data'
+     FROM jsonb_array_elements($1::jsonb) r`,
+    [JSON.stringify(seededFixtures.recipes)],
+  );
 
-      const ingredients = recipe.ingredients.map((item) => ({ ...item }));
-      for (const change of payload.ingredient_changes ?? []) {
-        if (change.old === null && change.new) {
-          ingredients.push({ ...change.new });
-        } else if (change.old && change.new) {
-          const targetIng = ingredients.find((item) => item.id === change.old!.id);
-          if (!targetIng) {
-            throw new Error(`Missing ingredient ${change.old.id} for ${recipe.slug}`);
-          }
-          targetIng.quantity = change.new.quantity;
-          targetIng.unit = change.new.unit;
-          targetIng.optional = change.new.optional;
-          targetIng.note = change.new.note;
-        }
-      }
+  await db.query(
+    `INSERT INTO public.recipe_steps (recipe_id, step_no, text)
+     SELECT (s->>'recipe_id')::uuid, (s->>'step_no')::integer, s->>'text'
+     FROM jsonb_array_elements($1::jsonb) s`,
+    [JSON.stringify(seededFixtures.steps)],
+  );
 
-      const effectiveMethod = payload.recipe_updates?.method ?? recipe.method;
-      const effectiveDescription = payload.recipe_updates?.description ?? recipe.description;
-
-      await db.query(
-        `INSERT INTO public.recipes (
-          id, slug, name, description, method, meal_role, is_complete_meal,
-          primary_protein, base_servings, total_time_minutes, diet, is_public, source_data
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, true, $12::jsonb)`,
-        [
-          recipe.id,
-          recipe.slug,
-          recipe.name,
-          effectiveDescription,
-          effectiveMethod,
-          recipe.meal_role,
-          recipe.is_complete_meal,
-          recipe.primary_protein,
-          recipe.base_servings,
-          recipe.total_time_minutes,
-          recipe.diet,
-          JSON.stringify({ editorial_guidance: payload.guidance }),
-        ],
-      );
-
-      for (const step of steps) {
-        await db.query(
-          `INSERT INTO public.recipe_steps (recipe_id, step_no, text) VALUES ($1, $2, $3)`,
-          [recipe.id, step.step_no, step.text],
-        );
-      }
-
-      for (const ing of ingredients) {
-        let unitId = unitIdByCode.get(ing.unit);
-        if (!unitId) {
-          const meta = unitMetadata(ing.unit);
-          const unitRes = await db.query<{ id: string }>(
-            `INSERT INTO public.units (code, name, unit_type, to_base)
-             VALUES ($1, $2, $3, $4)
-             RETURNING id`,
-            [ing.unit, meta.name, meta.unitType, meta.toBase],
-          );
-          unitId = unitRes.rows[0].id;
-          unitIdByCode.set(ing.unit, unitId);
-        }
-
-        if (!seededIngredientIds.has(ing.id)) {
-          await db.query(
-            `INSERT INTO public.ingredients (id, name, slug, shopping_category)
-             VALUES ($1, $2, $3, NULL)`,
-            [ing.id, ing.name, `ingredient-${ing.id}`],
-          );
-          seededIngredientIds.add(ing.id);
-        }
-
-        await db.query(
-          `INSERT INTO public.recipe_ingredients (
-            recipe_id, ingredient_id, unit_id, quantity, is_optional, prep_note
-          ) VALUES ($1, $2, $3, $4, $5, $6)`,
-          [recipe.id, ing.id, unitId, ing.quantity, ing.optional, ing.note || null],
-        );
-      }
-    }
-
-    await db.exec('COMMIT');
-  } catch (error) {
-    await db.exec('ROLLBACK');
-    throw error;
-  }
+  await db.query(
+    `INSERT INTO public.recipe_ingredients (
+       recipe_id, ingredient_id, unit_id, quantity, is_optional, prep_note
+     )
+     SELECT
+       (ri->>'recipe_id')::uuid,
+       (ri->>'ingredient_id')::uuid,
+       u.id,
+       (ri->>'quantity')::numeric,
+       (ri->>'is_optional')::boolean,
+       ri->>'prep_note'
+     FROM jsonb_array_elements($1::jsonb) ri
+     JOIN public.units u ON u.code = ri->>'unit_code'`,
+    [JSON.stringify(seededFixtures.recipeIngredients)],
+  );
 
   return db;
 }
@@ -534,10 +604,20 @@ describe('2026-12-14 6-recipe method and missing-ingredient patch', () => {
 
       const targetIds = new Set(patchEntries.map((entry) => entry.id));
       const beforeSnapshot = await captureDatabaseSnapshot(db);
+      const beforeUpdatedAt = await db.query<{ id: string; updated_at: string }>(
+        `SELECT id, updated_at::text AS updated_at FROM public.recipes WHERE id = ANY($1::uuid[]) ORDER BY id`,
+        [[...targetIds]],
+      );
 
       await db.exec(applySql);
 
       const afterSnapshot = await captureDatabaseSnapshot(db);
+      const afterUpdatedAt = await db.query<{ id: string; updated_at: string }>(
+        `SELECT id, updated_at::text AS updated_at FROM public.recipes WHERE id = ANY($1::uuid[]) ORDER BY id`,
+        [[...targetIds]],
+      );
+      expect(afterUpdatedAt.rows).not.toEqual(beforeUpdatedAt.rows);
+
       expect(
         afterSnapshot.recipes.filter((row) => !targetIds.has(row.id)),
       ).toEqual(
@@ -576,6 +656,7 @@ describe('2026-12-14 6-recipe method and missing-ingredient patch', () => {
       expect(whiteSauceAfter.steps.find((s) => s.step_no === 6)?.text).toContain('黑胡椒');
 
       await expect(db.exec(applySql)).rejects.toThrow(/precondition changed/i);
+      await db.exec('ROLLBACK');
 
       await db.exec(rollbackSql);
 
@@ -583,6 +664,7 @@ describe('2026-12-14 6-recipe method and missing-ingredient patch', () => {
       expect(rolledBackSnapshot).toEqual(beforeSnapshot);
 
       await expect(db.exec(rollbackSql)).rejects.toThrow(/Rollback precondition changed/i);
+      await db.exec('ROLLBACK');
     } finally {
       await db.close();
     }
@@ -619,6 +701,7 @@ describe('2026-12-14 6-recipe method and missing-ingredient patch', () => {
       const beforeSnapshot = await captureDatabaseSnapshot(db);
 
       await expect(db.exec(applySql)).rejects.toThrow(/Recipe precondition changed: corn-fish-rice/);
+      await db.exec('ROLLBACK');
 
       const afterFailedSnapshot = await captureDatabaseSnapshot(db);
       expect(afterFailedSnapshot).toEqual(beforeSnapshot);
