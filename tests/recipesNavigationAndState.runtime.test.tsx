@@ -124,9 +124,12 @@ beforeEach(() => {
   routerState.router.isReady = true;
   routerState.router.query = {};
   routerState.router.push.mockReset().mockResolvedValue(true);
-  routerState.router.replace.mockReset().mockImplementation((url: { query?: Record<string, string> } | string) => {
-    if (typeof url === 'object' && url?.query) {
-      routerState.router.query = { ...url.query };
+  routerState.router.replace.mockReset().mockImplementation((url: unknown) => {
+    if (url && typeof url === 'object' && 'query' in url) {
+      const target = url as { query?: Record<string, string> };
+      if (target.query) {
+        routerState.router.query = { ...target.query };
+      }
     }
     return Promise.resolve(true);
   });
@@ -139,14 +142,15 @@ afterEach(() => {
 
 describe('recipesUrlState query serialization', () => {
   it('round-trips search, multi-value filters and non-default sort while discarding invalid or prototype keys', () => {
-    const parsed = parseRecipesQuery({
-      q: '雞肉',
-      sort: 'time_short',
-      cuisine: 'japanese,chinese,invalid_cuisine',
-      speed: ['quick', 'normal'],
-      constructor: 'polluted',
-      unknown: 'ignored',
-    });
+    const rawQuery: Record<string, string | string[] | undefined> = Object.fromEntries([
+      ['q', '雞肉'],
+      ['sort', 'time_short'],
+      ['cuisine', 'japanese,chinese,invalid_cuisine'],
+      ['speed', ['quick', 'normal']],
+      ['constructor', 'polluted'],
+      ['unknown', 'ignored'],
+    ]);
+    const parsed = parseRecipesQuery(rawQuery);
     expect(parsed.searchQuery).toBe('雞肉');
     expect(parsed.sortBy).toBe('time_short');
     expect(parsed.filters.cuisine).toEqual(['chinese', 'japanese']);

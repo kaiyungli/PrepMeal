@@ -99,7 +99,7 @@ export function parseRecipesQuery(
 export function serializeRecipesQuery(state: {
   searchQuery: string;
   sortBy: string;
-  filters: Partial<Record<string, string[]>>;
+  filters: Partial<Record<RecipeFilterKey, string[]>> | Record<string, string[] | undefined>;
 }): Record<string, string> {
   const query: Record<string, string> = {};
   const trimmedSearch = typeof state.searchQuery === 'string' ? state.searchQuery.trim() : '';

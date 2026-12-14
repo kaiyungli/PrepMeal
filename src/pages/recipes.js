@@ -33,6 +33,7 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
   const prevRouterKeyRef = useRef(initialUrlKey);
   const lastSyncedKeyRef = useRef(initialUrlKey);
   const pendingUrlSyncRef = useRef(null);
+  const writtenKeysRef = useRef(new Set());
   
   const { 
     isAuthenticated,
@@ -91,6 +92,10 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     if (!routerReady || routerKey === null) return;
     if (routerKey === prevRouterKeyRef.current) return;
     prevRouterKeyRef.current = routerKey;
+    if (writtenKeysRef.current.has(routerKey)) {
+      writtenKeysRef.current.delete(routerKey);
+      return;
+    }
     if (routerKey === lastSyncedKeyRef.current) return;
     lastSyncedKeyRef.current = routerKey;
     if (routerKey !== stateKey) {
@@ -114,6 +119,7 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     }
     if (stateKey === lastSyncedKeyRef.current) return;
     lastSyncedKeyRef.current = stateKey;
+    writtenKeysRef.current.add(stateKey);
     void router?.replace?.({ pathname: '/recipes', query: JSON.parse(stateKey) }, undefined, { shallow: true, scroll: false });
   }, [router, routerReady, stateKey]);
 
