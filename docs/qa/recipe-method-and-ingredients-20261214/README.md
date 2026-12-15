@@ -27,12 +27,21 @@
 
 1. **`japanese-sweet-vinegar-chicken-lotus-root`（日式蓮藕甘醋雞，`238c2401-2eb8-43a4-9849-4c4623c97518`）**：快照現值為 `stir_fry`；步驟為平底鑊兩面煎 3–4 分鐘，再加蓋焗煮 4–6 分鐘，最後中火翻拌收汁。屬「先煎後焗收汁」複合做法，交由編輯決定維持 `stir_fry` 或改為 `fried`。
 2. **`prepmeal-batch3-06`（日式牛油雜菇三文魚包，`afc398ca-ac87-43d5-8ced-2fb3e1a48507`）**：快照現值為 `steamed`；步驟為用錫紙包好後放入平底鑊底加 100 毫升水（不入包）加蓋煮 15–18 分鐘，實質屬隔水蒸焗，維持 `steamed` 屬合理分類。
-3. **`tomato-egg-tofu-pot`（番茄滑蛋豆腐煲，`4355baeb-12b9-483b-9d61-696fcdb505ab`）**：快照現值為 `braised`；步驟為炒番茄出汁、加豆腐與 2 湯匙水推勻再倒蛋液推成滑蛋，未見明確加蓋燜煮步驟，且 PR #193 已修訂其 reader 文案，列為邊界個案待另外決定是否改為 `stir_fry`。
+3. **`tomato-egg-tofu-pot`（番茄滑蛋豆腐煲，`4355baeb-12b9-483b-9d61-696fcdb505ab`）**：快照現值為 `braised`；步驟為炒番茄出汁、加豆腐與 2 湯匙水推勻再倒蛋液推成滑蛋，未見明確加蓋燜煮步驟，且主分支 `recipeReaderText.ts` 已修訂其 reader 文案，列為邊界個案待另外決定是否改為 `stir_fry`。
 4. **`prepmeal-batch2-22`（蒜蓉粉絲蒸帶子（簡易版），`1d8364f5-5068-4bfc-992b-81abbfe7810a`）**：材料表含 `辣椒`（`0.5 stick`, `is_optional = false`, `prep_note = '選鮮辣椒'`），但 Step 3 僅寫「其餘薑、蒜、芫荽、蔥及全部醬料拌勻至糖溶」，唯獨漏提鮮辣椒。因涉及「改為 `is_optional = true`（可選）」抑或「於 Step 3 明確補寫鮮辣椒」兩種編輯選擇，留待另行拍板。
 5. **`prepmeal-25-14-som-tam`（泰式青木瓜沙律，`a857763a-b6b6-4df6-9005-81d31a6ea592`）**：根據 [`docs/qa/editorial-guidance-20261113/apply.sql`](../editorial-guidance-20261113/apply.sql) 記錄，已隨 `2026-11-13` 批次回報並更新為 `method = 'boiled'`（豆角須先沸水煮熟）。本輪納入 `preflight-query.sql` 供線上覆核確認，無須重複修補。
 
-## 未來批核與執行次序（僅供參考，未批核切勿執行）
+## 第二輪核對基準與正式上線次序（供審核，未批核切勿執行）
 
-1. 先以唯讀權限執行 [`preflight-query.sql`](./preflight-query.sql)，比對線上現值與 [`patch.json`](./patch.json) 的 `old_method`、`old_fingerprint`、步驟全文及必填材料。
-2. 獲明確批核寫入正式庫後，方可於單一交易內執行 [`apply.sql`](./apply.sql)（含 `FOR UPDATE` 鎖定、前置條件檢查及受保護欄位驗證，任何偏差即自動失敗中止）。
-3. 如須復原至修補前狀態，執行 [`rollback.sql`](./rollback.sql) 即可按原指紋與步驟舊文案原子還原。
+- **最新 `origin/main` 對齊**：已合併 `ab2b0b643abe8885fba0e7d2d3e14ef0fb7432cb`（含已上線的 PR #197 及 #198）。
+- **本輪證據基礎**：以 repo 已提交之 `docs/qa/editorial-guidance-20261113/` 快照與 payload 為對照基準，並結合獨立 Codex 此前對線上正式庫執行之 `SELECT`-only 比對結果（6 道菜均符合本補丁 `old_method`、`old_fingerprint` 及必填材料預期）；本執行環境未設正式庫連線憑證，未直連正式庫亦未作任何寫入，僅於 `PGlite` 測試庫完整驗證 `preflight-query.sql`、`apply.sql`、`rollback.sql` 與回歸測試。
+- **重疊檢查**：PR #193（12 道菜，純 `recipeReaderText.ts` 顯示映射，無 DB 寫入）與第一批主力食譜（10 道菜）之 UUID 均與本 PR #199（6 道菜）完全不重疊。惟須留意 `prepmeal-25-02-soboro-don` 同時存在於 [`docs/qa/slug-rename-20261114/rename.sql`](../slug-rename-20261114/rename.sql)：`#199` 的 `apply.sql` 已同時相容 `prepmeal-25-02-soboro-don` 與 `soboro-don`，但 `rename.sql` 會檢查包含 `method` 與 `source_data` 的 `content_md5`。
+
+### 建議正式上線次序
+1. **PR #193（可獨立先合）**：純前端顯示映射、不寫入資料庫，與 #199 零重疊。
+2. **PR #199（獲資料庫寫入批核後）**：
+   - 如 `slug-rename-20261114` 尚未執行，建議**先決定次序**：先跑 `slug-rename-20261114` 再跑 `#199` `apply.sql` 可直接通過兩者守衛；若先跑 `#199` `apply.sql`，之後執行 `slug-rename-20261114` 前須為 `soboro-don` 重新計算 `content_md5`。
+   - **執行前**：先以唯讀帳號執行 [`preflight-query.sql`](./preflight-query.sql) 確認 6 道目標菜現值未再異動。
+   - **寫入與驗收**：單一交易執行 [`apply.sql`](./apply.sql)，確認 6 道頁面的 `method`、步驟及編輯貼士／配搭正常顯示並視需要重整 ISR；如有異常即以 [`rollback.sql`](./rollback.sql) 原子還原。
+3. **第一批主力食譜 Draft PR**：10 道菜與 #199、#193 及 `slug-rename-20261114` 均無重疊，可於批核後獨立上線（同樣遵守先 `preflight-query.sql` 後單一交易 `apply.sql`）。
+
