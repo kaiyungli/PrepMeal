@@ -65,3 +65,66 @@ describe('recipe page for an old slug', () => {
     expect(loadRecipeDetailMock).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('recipe page legacy UUID to canonical slug redirect', () => {
+  const uuid = 'fe923544-5b9a-4e28-920d-61b66c318e6b';
+  const canonical = { recipe: { id: uuid, slug: 'lemon-butter-fish-fillet', name: '檸檬牛油煎魚柳' }, error: null };
+
+  beforeEach(() => loadRecipeDetailMock.mockReset());
+
+  it.each([uuid, uuid.toUpperCase()])('redirects legacy UUID %s to its verified canonical slug with HTTP 308 and no loop', async rawUuid => {
+    loadRecipeDetailMock
+      .mockResolvedValueOnce(canonical)
+      .mockResolvedValueOnce(canonical)
+      .mockResolvedValueOnce(canonical);
+
+    const uuidResult = await getStaticProps({ params: { id: rawUuid } });
+    expect(uuidResult).toEqual({
+      redirect: { destination: '/recipes/lemon-butter-fish-fillet', permanent: true },
+      revalidate: 300,
+    });
+    expect(getRedirectStatus(uuidResult.redirect!)).toBe(308);
+    expect(loadRecipeDetailMock.mock.calls.map(([arg]) => arg)).toEqual([rawUuid, 'lemon-butter-fish-fillet']);
+
+    // Following the redirect target serves props directly with a single lookup and zero further redirects.
+    const slugResult = await getStaticProps({ params: { id: 'lemon-butter-fish-fillet' } });
+    expect(slugResult).toMatchObject({ props: { recipe: canonical.recipe } });
+    expect(slugResult).not.toHaveProperty('redirect');
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(3);
+  });
+
+  it.each([null, '', '  ', 'bad/slug', 'bad?slug=1', uuid])('renders safely without looping when recipe.slug is invalid or unsafe (%s)', async unsafeSlug => {
+    const row = { recipe: { id: uuid, slug: unsafeSlug, name: '無安全網址食譜' }, error: null };
+    loadRecipeDetailMock.mockResolvedValueOnce(row);
+    const result = await getStaticProps({ params: { id: uuid } });
+    expect(result).toMatchObject({ props: { recipe: row.recipe } });
+    expect(result).not.toHaveProperty('redirect');
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    missing,
+    { recipe: { id: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', slug: 'lemon-butter-fish-fillet' }, error: null },
+    { recipe: { id: uuid, slug: 'different-slug' }, error: null },
+  ])('does not redirect when canonical slug lookup fails to confirm the exact target recipe', async badTarget => {
+    loadRecipeDetailMock.mockResolvedValueOnce(canonical).mockResolvedValueOnce(badTarget);
+    const result = await getStaticProps({ params: { id: uuid } });
+    expect(result).toMatchObject({ props: { recipe: canonical.recipe } });
+    expect(result).not.toHaveProperty('redirect');
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('throws on transient target verification errors so an incomplete redirect is never cached', async () => {
+    loadRecipeDetailMock
+      .mockResolvedValueOnce(canonical)
+      .mockResolvedValueOnce({ recipe: null, error: 'Recipe fetch failed' });
+    await expect(getStaticProps({ params: { id: uuid } })).rejects.toThrow('Recipe fetch failed');
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('returns notFound for an unknown UUID', async () => {
+    loadRecipeDetailMock.mockResolvedValueOnce(missing);
+    expect(await getStaticProps({ params: { id: uuid } })).toEqual(notFound);
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
+  });
+});

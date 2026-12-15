@@ -2,6 +2,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 const state = vi.hoisted(() => ({ loading: false, loadingMore: false, hasMore: true, fetchError: '', loadMore: vi.fn() }));
+vi.mock('next/router', () => ({
+  useRouter: () => ({
+    pathname: '/recipes',
+    asPath: '/recipes',
+    isReady: false,
+    query: {},
+    push: vi.fn().mockResolvedValue(true),
+    replace: vi.fn().mockResolvedValue(true),
+    events: { on() {}, off() {} },
+  }),
+}));
 vi.mock('next/head', () => ({ default: () => null }));
 vi.mock('@/components', () => ({ Layout: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock('@/components/RecipeList', () => ({ default: () => <div data-testid="cards">24 cards</div> }));

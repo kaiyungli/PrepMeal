@@ -3,6 +3,17 @@ import { cleanup, fireEvent, render, renderHook, screen, act } from '@testing-li
 import type { ReactNode } from 'react';
 
 const state = vi.hoisted(() => ({ loading: false, fetchError: '' }));
+vi.mock('next/router', () => ({
+  useRouter: () => ({
+    pathname: '/recipes',
+    asPath: '/recipes',
+    isReady: false,
+    query: {},
+    push: vi.fn().mockResolvedValue(true),
+    replace: vi.fn().mockResolvedValue(true),
+    events: { on() {}, off() {} },
+  }),
+}));
 // Render head tags inline so the page's SEO metadata can be asserted.
 vi.mock('next/head', () => ({ default: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock('@/components', () => ({ Layout: ({ children }: { children: ReactNode }) => <>{children}</> }));

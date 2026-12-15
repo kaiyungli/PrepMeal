@@ -1,8 +1,6 @@
 import { loadHeroCandidates } from './homeHero.server';
 import { createSampleLoader, loadSampleCandidates, type HomePlanLoader } from './homeSamples.server';
 import { usableHero, HOME_HERO_SERVINGS } from './homeHero';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import { supabaseServer } from '@/lib/supabaseServer';
 import { HOME_EXAMPLES, featuredCandidates, hasUsablePhoto, resolveHomeExample, type HomeRecipe } from './homeRotation';
 
@@ -55,10 +53,9 @@ export async function loadHomeContent(requested: number, dependencies: Dependenc
     const independentHeroes = await (dependencies.hero ?? loadHeroCandidates)(catalogue, image);
     const fallbackHeroes = samplePlan.days.map(day => ({ ...day.dishes[0], servings: HOME_HERO_SERVINGS })).filter(usableHero);
     const heroCandidates = independentHeroes.length ? independentHeroes : fallbackHeroes;
-    const featuredBootstrap = await readFile(path.join(process.cwd(), 'src/features/home/featuredBootstrap.js'), 'utf8');
     return {
       samplePlan, sampleCandidates, heroCandidates, homeExampleId: example.id,
-      requestedExampleId: HOME_EXAMPLES[requested].id, featuredRecipes, featuredBootstrap,
+      requestedExampleId: HOME_EXAMPLES[requested].id, featuredRecipes,
     };
   }
   // ISR retains the existing complete page on error. Do not cache a partial menu.
