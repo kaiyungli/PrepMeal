@@ -82,6 +82,13 @@ interface PayloadEntry {
   }>;
 }
 
+interface BatchFourEntry {
+  after: {
+    id: string;
+    ingredients: SnapshotRecipe['ingredients'];
+  };
+}
+
 const batchPatches = JSON.parse(
   readFileSync(resolve(process.cwd(), 'docs/qa/flagship-recipes-batch1-20261215/patch.json'), 'utf8'),
 ) as PatchEntry[];
@@ -91,6 +98,10 @@ const snapshotCatalogue = JSON.parse(
 const payloadEntries = JSON.parse(
   readFileSync(resolve(process.cwd(), 'docs/qa/editorial-guidance-20261113/payload.json'), 'utf8'),
 ) as PayloadEntry[];
+const batchFourEntries = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'docs/qa/recipe-review-batch-four/data-patch.json'), 'utf8'),
+) as BatchFourEntry[];
+const batchFourById = new Map(batchFourEntries.map((entry) => [entry.after.id, entry]));
 
 describe('Batch 1 flagship recipes SSR fixture rendering', () => {
   it.each(batchPatches.map((entry) => [entry.slug, entry] as const))(
@@ -98,14 +109,18 @@ describe('Batch 1 flagship recipes SSR fixture rendering', () => {
     (_slug, patch) => {
       const snap = snapshotCatalogue.find((item) => item.id === patch.id)!;
       const basePayload = payloadEntries.find((item) => item.id === patch.id)!;
+      const batchFour = batchFourById.get(patch.id);
 
-      const ingredients = snap.ingredients.map((item) => ({ ...item }));
+      let ingredients = snap.ingredients.map((item) => ({ ...item }));
       for (const change of basePayload.ingredient_changes ?? []) {
         if (change.old === null && change.new) ingredients.push({ ...change.new });
         else if (change.old && change.new) {
           const idx = ingredients.findIndex((i) => i.id === change.old!.id);
           if (idx >= 0) ingredients[idx] = { ...change.new };
         }
+      }
+      if (batchFour) {
+        ingredients = batchFour.after.ingredients.map((item) => ({ ...item }));
       }
 
       const steps = patch.step_changes.map((s) => ({
@@ -171,6 +186,11 @@ describe('Batch 1 flagship recipes SSR fixture rendering', () => {
       }
       for (const tip of patch.new_guidance.cooking_tips) {
         expect(html).toContain(tip);
+      }
+      if (patch.slug === 'poached-baby-napa') {
+        expect(html).toContain('洗淨切半');
+        expect(html).toContain('縱切半');
+        expect(html).not.toMatch(/切四份|四等份/);
       }
       expect(html).toContain('營養資料（每人份）');
       expect(html).toContain('營養數值為估算，僅供參考。');

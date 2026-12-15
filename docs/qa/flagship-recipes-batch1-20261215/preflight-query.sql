@@ -18,10 +18,10 @@ SELECT
       jsonb_build_object(
         'id', i.id,
         'name', i.name,
-        'quantity', ri.quantity,
+        'quantity', trim_scale(ri.quantity),
         'unit', u.code,
-        'is_optional', ri.is_optional,
-        'prep_note', ri.prep_note
+        'note', ri.prep_note,
+        'optional', ri.is_optional
       )
       ORDER BY i.id
     )

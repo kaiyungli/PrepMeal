@@ -39,6 +39,7 @@ interface PatchEntry {
   selection_reason: string;
   old_description: string;
   new_description: string;
+  expected_ingredients: SnapshotIngredient[];
   step_changes: PatchStepChange[];
   old_fingerprint: string;
   new_fingerprint: string;
@@ -96,6 +97,17 @@ interface PayloadEntry {
   }>;
 }
 
+interface BatchFourEntry {
+  after: {
+    id: string;
+    description: string | null;
+    method: string;
+    steps: SnapshotStep[];
+    ingredients: SnapshotIngredient[];
+  };
+  guidanceAfter: GuidancePayload;
+}
+
 interface PreflightRow {
   id: string;
   slug: string;
@@ -105,6 +117,8 @@ interface PreflightRow {
   description: string | null;
   editorial_fingerprint: string | null;
   editorial_guidance: GuidancePayload | null;
+  steps: SnapshotStep[] | null;
+  ingredients: SnapshotIngredient[] | null;
 }
 
 const PR199_RECIPE_IDS = new Set([
@@ -133,6 +147,7 @@ const PR193_RECIPE_IDS = new Set([
 
 const BATCH_DIR = resolve(process.cwd(), 'docs/qa/flagship-recipes-batch1-20261215');
 const EDITORIAL_DIR = resolve(process.cwd(), 'docs/qa/editorial-guidance-20261113');
+const BATCH_FOUR_PATH = resolve(process.cwd(), 'docs/qa/recipe-review-batch-four/data-patch.json');
 const SLUG_RENAME_PATH = resolve(process.cwd(), 'docs/qa/slug-rename-20261114/preflight.json');
 
 const patchEntries = JSON.parse(readFileSync(resolve(BATCH_DIR, 'patch.json'), 'utf8')) as PatchEntry[];
@@ -146,6 +161,9 @@ const snapshotRecipes = JSON.parse(
 const payloadEntries = JSON.parse(
   readFileSync(resolve(EDITORIAL_DIR, 'payload.json'), 'utf8'),
 ) as PayloadEntry[];
+const batchFourEntries = JSON.parse(
+  readFileSync(BATCH_FOUR_PATH, 'utf8'),
+) as BatchFourEntry[];
 const slugRenameReport = JSON.parse(readFileSync(SLUG_RENAME_PATH, 'utf8')) as {
   rows: Array<{ id: string }>;
 };
@@ -158,8 +176,9 @@ function unitMetadata(code: string): { code: string; unit_type: 'mass' | 'volume
   return { code, unit_type: 'count', to_base: 1, name: code };
 }
 
-function buildCommitted20261113Fixtures() {
+function buildCommittedProductionFixtures() {
   const payloadById = new Map(payloadEntries.map((entry) => [entry.id, entry]));
+  const batchFourById = new Map(batchFourEntries.map((entry) => [entry.after.id, entry]));
   const unitMap = new Map<string, ReturnType<typeof unitMetadata>>();
   const ingredientMap = new Map<string, { id: string; name: string; slug: string }>();
 
@@ -194,7 +213,7 @@ function buildCommitted20261113Fixtures() {
       throw new Error(`Missing 2026-11-13 payload entry for ${recipe.slug}`);
     }
 
-    const mergedSteps = recipe.steps.map((step) => ({ ...step }));
+    let mergedSteps = recipe.steps.map((step) => ({ ...step }));
     for (const changed of payload.changed_steps ?? []) {
       const targetStep = mergedSteps.find((step) => step.step_no === changed.step_no);
       if (!targetStep || targetStep.text !== changed.old) {
@@ -203,7 +222,7 @@ function buildCommitted20261113Fixtures() {
       targetStep.text = changed.text;
     }
 
-    const mergedIngredients = recipe.ingredients.map((item) => ({ ...item }));
+    let mergedIngredients = recipe.ingredients.map((item) => ({ ...item }));
     for (const change of payload.ingredient_changes ?? []) {
       if (change.old === null && change.new) {
         mergedIngredients.push({ ...change.new });
@@ -219,19 +238,32 @@ function buildCommitted20261113Fixtures() {
       }
     }
 
+    let description = payload.recipe_updates?.description ?? recipe.description;
+    let method = payload.recipe_updates?.method ?? recipe.method;
+    let guidance = payload.guidance;
+
+    const batchFour = batchFourById.get(recipe.id);
+    if (batchFour) {
+      description = batchFour.after.description;
+      method = batchFour.after.method;
+      mergedSteps = batchFour.after.steps.map((step) => ({ ...step }));
+      mergedIngredients = batchFour.after.ingredients.map((item) => ({ ...item }));
+      guidance = batchFour.guidanceAfter;
+    }
+
     recipes.push({
       id: recipe.id,
       slug: recipe.slug,
       name: recipe.name,
-      description: payload.recipe_updates?.description ?? recipe.description,
-      method: payload.recipe_updates?.method ?? recipe.method,
+      description,
+      method,
       meal_role: recipe.meal_role,
       is_complete_meal: recipe.is_complete_meal,
       primary_protein: recipe.primary_protein,
       base_servings: recipe.base_servings,
       total_time_minutes: recipe.total_time_minutes,
       diet: recipe.diet ?? [],
-      source_data: { internal_ledger: 'preserve', editorial_guidance: payload.guidance },
+      source_data: { internal_ledger: 'preserve', editorial_guidance: guidance },
     });
 
     for (const step of mergedSteps) {
@@ -269,7 +301,7 @@ function buildCommitted20261113Fixtures() {
   };
 }
 
-const seededFixtures = buildCommitted20261113Fixtures();
+const seededFixtures = buildCommittedProductionFixtures();
 
 async function createSeededDatabase(): Promise<PGlite> {
   const db = new PGlite();
@@ -596,7 +628,7 @@ async function captureDatabaseSnapshot(db: PGlite) {
 }
 
 describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
-  it('selects 10 disjoint recipes with non-templated tips and zero prohibited test-cook claims', () => {
+  it('selects 10 disjoint recipes with non-templated tips, aligned poached-baby-napa production baseline, and zero prohibited test-cook claims', () => {
     expect(patchEntries).toHaveLength(10);
     expect(new Set(patchEntries.map((entry) => entry.id)).size).toBe(10);
     const renameIds = new Set(slugRenameReport.rows.map((row) => row.id));
@@ -609,6 +641,7 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
       expect(Object.keys(METHOD_MAP)).toContain(entry.method);
       expect(entry.selection_reason.trim().length).toBeGreaterThan(10);
       expect(entry.new_description.length).toBeGreaterThan(entry.old_description.length);
+      expect(entry.expected_ingredients.length).toBeGreaterThan(0);
       expect(entry.new_guidance.cooking_tips.length).toBeGreaterThanOrEqual(3);
       expect(entry.new_guidance.cooking_tips.length).toBeLessThanOrEqual(5);
       expect(entry.old_fingerprint).not.toBe(entry.new_fingerprint);
@@ -625,9 +658,27 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
         expect(step.text).not.toMatch(/試煮過|實煮過|未經試煮|未試煮/);
       }
     }
+
+    const napa = patchEntries.find((entry) => entry.slug === 'poached-baby-napa');
+    expect(napa).toBeDefined();
+    expect(napa?.id).toBe('30aaa4c4-48d3-4e2b-8d43-82e48087965b');
+    expect(napa?.old_guidance.reviewed_on).toBe('2026-11-15');
+    expect(napa?.old_fingerprint).toBe('bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264');
+    expect(napa?.new_fingerprint).toBe('991448f3fef14d872995e4fbd521cabf6e168df7c096e0b45137431ec60351e2');
+    expect(napa?.expected_ingredients.find((ing) => ing.name === '娃娃菜')?.note).toBe('洗淨切半');
+    expect(napa?.expected_ingredients.find((ing) => ing.name === '鹽')?.optional).toBe(true);
+    expect(napa?.new_description).toContain('洗淨縱切半');
+    expect(napa?.new_description).not.toMatch(/切四份|四等份/);
+    expect(napa?.step_changes.find((s) => s.step_no === 1)?.text).toContain('縱切半');
+    for (const step of napa?.step_changes ?? []) {
+      expect(step.text).not.toMatch(/切四份|四等份/);
+    }
+    for (const tip of napa?.new_guidance.cooking_tips ?? []) {
+      expect(tip).not.toMatch(/切四份|四等份/);
+    }
   });
 
-  it('passes preflight, guarded apply, fingerprint preservation, zero collateral mutation, and atomic rollback in PGlite', async () => {
+  it('passes preflight, guarded apply, fingerprint preservation, zero collateral mutation, and atomic rollback to production baseline in PGlite', async () => {
     const db = await createSeededDatabase();
 
     try {
@@ -639,6 +690,8 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
         expect(preflightRow).toBeDefined();
         expect(preflightRow?.description).toBe(entry.old_description);
         expect(preflightRow?.editorial_fingerprint).toBe(entry.old_fingerprint);
+        expect(preflightRow?.editorial_guidance).toEqual(entry.old_guidance);
+        expect(preflightRow?.ingredients).toEqual(entry.expected_ingredients);
 
         const detailBefore = await loadRecipeDetailRow(db, entry.id);
         expect(editorialRecipeFingerprint(detailBefore)).toBe(entry.old_fingerprint);
@@ -687,6 +740,11 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
         }
       }
 
+      const napaAfter = await loadRecipeDetailRow(db, '30aaa4c4-48d3-4e2b-8d43-82e48087965b');
+      expect(napaAfter.ingredients.find((ing) => ing.name === '娃娃菜')?.prep_note).toBe('洗淨切半');
+      expect(napaAfter.ingredients.find((ing) => ing.name === '鹽')?.is_optional).toBe(true);
+      expect(napaAfter.steps.find((s) => s.step_no === 1)?.text).toContain('縱切半');
+
       await expect(db.exec(applySql)).rejects.toThrow(/precondition changed/i);
       await db.exec('ROLLBACK');
 
@@ -695,6 +753,17 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
       const rolledBackSnapshot = await captureDatabaseSnapshot(db);
       expect(rolledBackSnapshot).toEqual(beforeSnapshot);
 
+      const napaRolledBack = await loadRecipeDetailRow(db, '30aaa4c4-48d3-4e2b-8d43-82e48087965b');
+      const napaRolledBackGuidance = (napaRolledBack.source_data as { editorial_guidance: GuidancePayload })
+        .editorial_guidance;
+      expect(napaRolledBackGuidance.reviewed_on).toBe('2026-11-15');
+      expect(napaRolledBackGuidance.source_fingerprint).toBe(
+        'bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264',
+      );
+      expect(editorialRecipeFingerprint(napaRolledBack)).toBe(
+        'bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264',
+      );
+
       await expect(db.exec(rollbackSql)).rejects.toThrow(/Rollback precondition changed/i);
       await db.exec('ROLLBACK');
     } finally {
@@ -702,7 +771,7 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
     }
   }, 30000);
 
-  it('aborts atomically with zero partial writes when a recipe precondition fails', async () => {
+  it('aborts atomically with zero partial writes when a step precondition fails', async () => {
     const db = await createSeededDatabase();
 
     try {
@@ -714,6 +783,53 @@ describe('Flagship HK home-cooking recipes batch 1 (10 dishes)', () => {
       const beforeSnapshot = await captureDatabaseSnapshot(db);
 
       await expect(db.exec(applySql)).rejects.toThrow(/Step precondition changed: mapo-tofu step 1/);
+      await db.exec('ROLLBACK');
+
+      const afterFailedSnapshot = await captureDatabaseSnapshot(db);
+      expect(afterFailedSnapshot).toEqual(beforeSnapshot);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it('aborts atomically with zero partial writes when poached-baby-napa has stale 2026-11-13 guidance', async () => {
+    const db = await createSeededDatabase();
+
+    try {
+      await db.query(
+        `UPDATE public.recipes
+         SET source_data = jsonb_set(
+           jsonb_set(source_data, '{editorial_guidance,reviewed_on}', '"2026-11-13"'::jsonb),
+           '{editorial_guidance,source_fingerprint}',
+           '"8867e526e34bd04828f07a7a83a06238d87e6da0419f9bf924b61dd965190cf4"'::jsonb
+         )
+         WHERE id = '30aaa4c4-48d3-4e2b-8d43-82e48087965b'`,
+      );
+      const beforeSnapshot = await captureDatabaseSnapshot(db);
+
+      await expect(db.exec(applySql)).rejects.toThrow(/Recipe precondition changed: poached-baby-napa/);
+      await db.exec('ROLLBACK');
+
+      const afterFailedSnapshot = await captureDatabaseSnapshot(db);
+      expect(afterFailedSnapshot).toEqual(beforeSnapshot);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it('aborts atomically with zero partial writes when a guarded ingredient changes', async () => {
+    const db = await createSeededDatabase();
+
+    try {
+      await db.query(
+        `UPDATE public.recipe_ingredients
+         SET is_optional = false
+         WHERE recipe_id = '30aaa4c4-48d3-4e2b-8d43-82e48087965b'
+           AND ingredient_id = '92a6a27a-ad0b-4375-b166-935d7455c9ff'`,
+      );
+      const beforeSnapshot = await captureDatabaseSnapshot(db);
+
+      await expect(db.exec(applySql)).rejects.toThrow(/Ingredient precondition changed: poached-baby-napa/);
       await db.exec('ROLLBACK');
 
       const afterFailedSnapshot = await captureDatabaseSnapshot(db);

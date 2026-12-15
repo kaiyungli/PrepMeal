@@ -5,7 +5,7 @@
 - **選菜標準（8–12 道內精選 10 道）**：優先揀選首頁首日／高頻一週示範（[`src/features/home/homeExamples.json`](../../../src/features/home/homeExamples.json)）、`/meal-plan-example` 兩次買餸示範（[`src/features/guides/samplePlan.ts`](../../../src/features/guides/samplePlan.ts)）以及全站晚餐配搭最高頻的家常菜，並確保與 PR #199（6 道菜）、PR #193（12 道菜）、[`docs/qa/slug-rename-20261114/`](../slug-rename-20261114/preflight.json) 及 `recipeReaderText.ts` 個別覆寫完全零重疊。
 - **內容編寫原則**：按每道菜現有食材清單、份量與烹調方法，加入真正有用的備料細節、火候與熟度判斷、常見失手點、合適代替變化或同餐主菜／配菜開爐次序；每道精選最實用的細節，不套統一模板亦不重複相同貼士，使用自然繁體香港中文。
 - **聲明與結構守則**：沿用既有 `description`、`recipe_steps.text` 與 `source_data.editorial_guidance`（`cooking_tips`、`pairing_suggestions`、`references`）結構；營養維持簡短每人份估算；沒有實際試煮證據不聲稱試煮過，讀者頁亦不逐道加上未試煮聲明。
-- **嚴格界線**：本輪僅提交 Draft PR、文件、[`patch.json`](./patch.json)、[`preflight-query.sql`](./preflight-query.sql)、[`apply.sql`](./apply.sql)、[`rollback.sql`](./rollback.sql) 及回歸測試，**未對線上正式資料庫作任何寫入**。因此 Vercel Preview 目前仍讀取正式庫現有內容；修補後的實際資料庫寫入、回滾及完整網頁 HTML 輸出由 [`tests/flagshipRecipesBatch1.test.ts`](../../../tests/flagshipRecipesBatch1.test.ts)（`PGlite`）及 [`tests/flagshipRecipesBatch1Ssr.runtime.test.tsx`](../../../tests/flagshipRecipesBatch1Ssr.runtime.test.tsx)（SSR fixture）全面驗證。
+- **嚴格界線與正式基準**：本輪僅提交 Draft PR、文件、[`patch.json`](./patch.json)、[`preflight-query.sql`](./preflight-query.sql)、[`apply.sql`](./apply.sql)、[`rollback.sql`](./rollback.sql) 及回歸測試，**未對線上正式資料庫作任何寫入**。基準已按線上實際已執行版本對齊：包含 `2026-11-13` 編輯指引基準及 `2026-11-19` 已上線之 [`docs/qa/recipe-review-batch-four/`](../recipe-review-batch-four/README.md)（其中 `poached-baby-napa` 正式現值為 `鹽` `is_optional = true`、`娃娃菜 180 g` 保留 `prep_note = '洗淨切半'`、`reviewed_on = 2026-11-15`、`source_fingerprint = bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264`）。Vercel Preview 目前仍讀取正式庫現有內容；修補後的實際資料庫寫入、食材守衛、原子回滾及完整網頁 HTML 輸出由 [`tests/flagshipRecipesBatch1.test.ts`](../../../tests/flagshipRecipesBatch1.test.ts)（`PGlite`）及 [`tests/flagshipRecipesBatch1Ssr.runtime.test.tsx`](../../../tests/flagshipRecipesBatch1Ssr.runtime.test.tsx)（SSR fixture）全面驗證。
 
 ## 入選 10 道主力食譜與原因
 
@@ -20,7 +20,7 @@
 | 7 | `garlic-steamed-shrimp`<br>(`90d23ff8-7a4b-403b-b82b-35541302db7c`) | 蒜蓉蒸蝦 | `steamed` / `protein_main` | 首頁第一組第 5 日主菜，與本批「上湯娃娃菜」同組配搭。 | `410e042b691e72dac7b46423addf5e11d34e16cf5fa41f21416456ada3c73200` → `43a1ba60dc05ca84f9e34cde859fba1bc74a982619290afeaa0be2438e09a017` |
 | 8 | `stir-fried-choy-sum`<br>(`b5402590-4c59-41b6-9a2d-69ccabb3b991`) | 清炒菜心 | `stir_fry` / `veg_side` | 全站配搭建議引用達 58 次，並見於首頁第 2 及第 5 組示範。 | `01611afe7ff17ae07850ca87dd0364cb0adb742f992538c178d0726188dfd946` → `c0666bda6f0c890ab1d1c7dd5a91fec93080b185e91b26d84ac8b718e3fc45fd` |
 | 9 | `stir-fried-cabbage`<br>(`2aaec965-feb8-4b14-a62a-5633ab8ceb19`) | 清炒椰菜 | `stir_fry` / `veg_side` | 入選首頁 3 組週示範（`example-1`、`2`、`6`）兼獲 57 道配搭引用，屬週中後段耐放主蔬菜。 | `fb9c1eb5780030087b4e9f1dcb9b57d9af71683f1da60ea3a94365ecc53e6dee` → `5449696eec8b7643a37d2a869cab1662bb80f6a6b33835c9741476d3793dc661` |
-| 10 | `poached-baby-napa`<br>(`30aaa4c4-48d3-4e2b-8d43-82e48087965b`) | 上湯娃娃菜 | `boiled` / `veg_side` | 入選首頁 2 組週示範（`example-1` 第 5 日配蒜蓉蒸蝦、`example-6` 第 5 日），亦為 `/50-classic-hk-recipes` 雙菜對照範例。 | `8867e526e34bd04828f07a7a83a06238d87e6da0419f9bf924b61dd965190cf4` → `06a8bc85825323a2a005d5cb715d431929c274d49dd6b61888fd1bc2f3225fe8` |
+| 10 | `poached-baby-napa`<br>(`30aaa4c4-48d3-4e2b-8d43-82e48087965b`) | 上湯娃娃菜 | `boiled` / `veg_side` | 入選首頁 2 組週示範（`example-1` 第 5 日配蒜蓉蒸蝦、`example-6` 第 5 日），亦為 `/50-classic-hk-recipes` 雙菜對照範例。 | `bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264` → `991448f3fef14d872995e4fbd521cabf6e168df7c096e0b45137431ec60351e2` |
 
 ## 抽樣原文／新版全文對照（4 道代表菜式）
 
@@ -106,7 +106,7 @@
 
 ### 4. `poached-baby-napa`（上湯娃娃菜）
 - **簡介原文**：以高湯煮至娃娃菜菜梗軟身，配蒜蓉及少量鹽調味，連湯上碟的家常蔬菜配菜。
-- **簡介新版**：180克娃娃菜縱切半或條狀保留菜梗完整甜味，先用少量蒜蓉起鍋再倒雞湯煮滾，厚梗朝下加蓋煮至軟透，連清甜菜湯一同上碟，煮飯洗鑊亦更輕鬆。
+- **簡介新版**：180克娃娃菜洗淨縱切半，保留菜梗相連與自然甜味，先用少量蒜蓉起鍋再倒雞湯煮滾，厚梗朝下加蓋煮至軟透，連清甜菜湯一同上碟，煮飯洗鑊亦更輕鬆。
 - **步驟原文**：
   1. 娃娃菜洗淨後切半或切長條，蒜頭切碎。
   2. 鍋中加入食油，炒香蒜頭，再加入高湯150毫升煮滾。
@@ -115,23 +115,23 @@
   5. 試味後按需要加入鹽約1/8茶匙。
   6. 連湯上碟即可。
 - **步驟新版**：
-  1. 娃娃菜180克切去最底老根後縱切成四份長條（保留梗葉相連不易散開），掰洗菜葉根部夾縫的泥沙並瀝乾；蒜頭1瓣拍鬆切碎。
+  1. 娃娃菜180克洗淨並沖淨菜葉根部夾縫的泥沙，切去最底老根後縱切半（保留梗葉相連不易散開），充分瀝乾；蒜頭1瓣拍鬆切碎。
   2. 小湯鍋或深鑊加入食油1茶匙以中小火輕爆蒜頭約20秒至微微金香（不要炒燶免令湯變苦或浮黑粒），倒入雞湯150毫升大火煮滾。
   3. 放入娃娃菜時將較粗厚的菜梗部分朝下浸入湯汁中，較薄菜葉留在上方藉蒸氣熟透。
   4. 加蓋以中火煮約3至4分鐘，途中輕輕壓一壓菜身使各面浸熟，至菜梗用筷子能輕鬆刺入並轉半透明軟身。
-  5. 關火前先用湯匙試一試湯底鹹度：各款盒裝雞湯鹹度差異甚大，若本身夠鹹可減少甚至略過材料表的鹽1/8茶匙，不夠鹹才逐少加入。
+  5. 關火前先用湯匙試一試湯底鹹度：各款盒裝雞湯鹹度差異甚大，若本身夠鹹可減少甚至略過材料表的選配鹽1/8茶匙，不夠鹹才逐少加入。
   6. 連菜帶湯一同上深碟；與蒸蝦或蒸肉餅配搭一餐時，用小湯鍋煮上湯娃娃菜可錯開蒸鍋爐頭，亦無須同時爭用同一個大炒鑊。
 - **烹飪貼士原文**：
   - 娃娃菜厚梗向下接觸湯汁，讓菜梗與較薄菜葉較接近同時煮軟。
   - 先試煮好的湯再決定是否加鹽，盒裝雞湯的鹹度會因品牌而異。
 - **烹飪貼士新版**：
   - 入鍋擺位記得「梗向下、葉向上」：厚梗浸在滾雞湯裡受熱快，上面薄葉靠蒸氣燜熟，不會未煮軟菜梗就把菜葉煮爛。
-  - 不同品牌清雞湯的鈉含量差距頗大，加上娃娃菜煮熟會釋出甜味，一定要試過煮好的湯先決定是否補落1/8茶匙鹽。
+  - 不同品牌清雞湯的鈉含量差距頗大，加上娃娃菜煮熟會釋出甜味，一定要試過煮好的湯先決定是否補落選配的1/8茶匙鹽。
   - 爆香蒜蓉只須中小火輕兜出香即下雞湯；只要蒜蓉炒焦，整鍋清亮的上湯會變得濁黑帶苦。
   - 若家中沒有現成雞湯，可臨時改用150毫升清水配合材料表蒜頭清煮，但無高湯鹹鮮底時須自行重新評估用鹽與調味。
 
 ## 上線次序與批核前檢查（未獲批核前切勿寫入正式庫）
 
-1. 本批 10 道菜與 PR #193（12 道菜）、PR #199（6 道菜）及 `docs/qa/slug-rename-20261114/`（100 道改名）**完全無重複 ID**，可於批核後獨立上線。
-2. 執行前須先以唯讀帳號執行 [`preflight-query.sql`](./preflight-query.sql) 比對線上現值與 [`patch.json`](./patch.json)。
-3. 獲批核後於單一交易內執行 [`apply.sql`](./apply.sql)（含 `FOR UPDATE`、前置驗證及受保護欄位驗證），再驗證上述 10 個食譜頁面顯示及視需要重整 ISR；如有異常即以 [`rollback.sql`](./rollback.sql) 還原。
+1. 本批 10 道菜與已合併之 PR #193（12 道菜）、已通過正式庫唯讀預檢之 PR #199（6 道菜）及 `docs/qa/slug-rename-20261114/`（100 道改名）**完全無重複 ID**，可於批核後獨立上線。
+2. 執行前須先以唯讀帳號執行 [`preflight-query.sql`](./preflight-query.sql) 比對線上現值（含 `editorial_guidance`、`steps` 與 `ingredients`）與 [`patch.json`](./patch.json)。
+3. 獲批核後於單一交易內執行 [`apply.sql`](./apply.sql)（含 `FOR UPDATE`、食譜／步驟／編輯指引與完整 `expected_ingredients` 前置守衛及受保護欄位驗證），再驗證上述 10 個食譜頁面顯示及視需要重整 ISR；如有異常即以 [`rollback.sql`](./rollback.sql) 還原回線上實際基準（包含 `poached-baby-napa` 的 `2026-11-15` 正式指引）。

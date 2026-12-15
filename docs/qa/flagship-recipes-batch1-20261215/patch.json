@@ -8,6 +8,64 @@
     "selection_reason": "首頁第一組（蒸煮家常）Hero 及第 1 日主菜，同時是 /meal-plan-example 兩次買餸示範第 1 晚主菜（與第 3 晚麻婆豆腐共用豬肉碎）。",
     "old_description": "經典港式蒸肉餅，簡單易做，配飯一流。",
     "new_description": "家常蒸肉餅按豬肉碎、生粉及分次拌入的少量清水調出鬆軟肉餡，鋪成約1.5厘米厚以中火隔水蒸熟，保留肉汁之餘容易拌飯。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "1339d636-b7d2-4d77-b32d-bf6a8f2a5fec",
+        "name": "蔥",
+        "quantity": 0.5,
+        "unit": "stick",
+        "note": "切碎",
+        "optional": true
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 15,
+        "unit": "ml",
+        "note": "拌勻提升嫩滑度",
+        "optional": false
+      },
+      {
+        "id": "7bafeabe-e5c3-473c-870b-45af706697d6",
+        "name": "生粉",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "9b5439a0-9093-490a-b5e3-c82dfd604f2c",
+        "name": "麻油",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "note": null,
+        "optional": true
+      },
+      {
+        "id": "cccf2c3e-519a-4a44-a364-f92d5874e010",
+        "name": "豬肉碎",
+        "quantity": 140,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -92,6 +150,48 @@
     "selection_reason": "首頁第一組第 2 日主菜及 /meal-plan-example 第 2 晚主菜（示範急凍魚柳提早放保鮮格解凍流程）。",
     "old_description": "經典廣東蒸魚做法，豉汁鹹香，魚肉嫩滑。",
     "new_description": "急凍或冰鮮無骨魚柳先徹底解凍印乾，鋪上輕拍的豆豉、薑絲與蒜蓉蒸熟，最後襯以蔥花增香；適合放工快速煮一碟有鹹鮮魚汁的蒸主菜。",
+    "expected_ingredients": [
+      {
+        "id": "1339d636-b7d2-4d77-b32d-bf6a8f2a5fec",
+        "name": "蔥",
+        "quantity": 1,
+        "unit": "stick",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 2,
+        "unit": "clove",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "7fe3e559-8406-40f2-ad76-3efa5d9a1b1c",
+        "name": "豆豉",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "97bfe128-a7b7-4b58-89fb-caa68463405a",
+        "name": "薑",
+        "quantity": 2,
+        "unit": "slice",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "e4a95906-8f8d-48fb-b53b-afb96422deee",
+        "name": "魚柳",
+        "quantity": 180,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -171,6 +271,48 @@
     "selection_reason": "首頁第一組第 7 日主菜及 /meal-plan-example 第 5 晚主菜（常用帶骨雞翼家庭主菜）。",
     "old_description": "雞翼以蒜頭調味煮熟，蒜香濃郁，鹹鮮惹味。",
     "new_description": "雞中翼先抹乾並以蒜蓉、鹽與黑胡椒醃透，先煎上色後轉中小火加蓋逼熟近骨中心，最後開蓋收乾水氣，做出皮香肉熟、少油的香蒜雞翼。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1.5,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "c8ab2483-73dd-488c-b2ca-75ef594b0136",
+        "name": "黑胡椒",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "f68ccf7a-6f55-4f5a-abb3-6f533b944504",
+        "name": "雞中翼",
+        "quantity": 4,
+        "unit": "piece",
+        "note": "生雞中翼，連骨",
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -260,6 +402,64 @@
     "selection_reason": "/meal-plan-example 第 4 晚主菜（第二次買餸後登場的經典一鑊炆煮家常菜）。",
     "old_description": "濃郁咖哩雞配薯仔，適合配飯。",
     "new_description": "家常港式咖哩雞以洋蔥甜味配現成咖哩醬同煮雞件與薯仔，過程中以中細火讓薯仔釋出微澱粉勾自然濃稠度，毋須另加生粉勾芡亦好送飯。",
+    "expected_ingredients": [
+      {
+        "id": "0ce0032e-144b-45d7-9d6e-4b218c34dd1c",
+        "name": "雞肉",
+        "quantity": 150,
+        "unit": "g",
+        "note": "切件",
+        "optional": false
+      },
+      {
+        "id": "0f1b69fe-8b1a-4177-a591-2ff35edea075",
+        "name": "洋蔥",
+        "quantity": 80,
+        "unit": "g",
+        "note": "切件",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 180,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "8faece45-472c-4aaf-86fb-555fea558290",
+        "name": "薯仔",
+        "quantity": 120,
+        "unit": "g",
+        "note": "切件",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": "按口味調整",
+        "optional": true
+      },
+      {
+        "id": "b20245c4-d62f-4489-944e-504e1fbc076b",
+        "name": "咖哩醬",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -339,6 +539,80 @@
     "selection_reason": "/meal-plan-example 第 3 晚主菜（示範與第 1 晚蒸肉餅共用豬肉碎採購並分裝的做法），同時高頻見於首頁搜尋與卡片測試。",
     "old_description": "麻婆豆腐香辣濃味，十分送飯。",
     "new_description": "板豆腐或硬實豆腐先用清水短暫汆水去豆腥兼定形，再用豆瓣醬炒香豬肉碎後輕推燒煮並分步勾薄芡，減少碎爛、令辣香肉汁均勻掛在豆腐表面。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "切蓉",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 75,
+        "unit": "ml",
+        "note": "煮食用水總量；15毫升開生粉水，60毫升煮豆腐，不含倒走的汆水",
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "7bafeabe-e5c3-473c-870b-45af706697d6",
+        "name": "生粉",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": "開生粉水",
+        "optional": false
+      },
+      {
+        "id": "cccf2c3e-519a-4a44-a364-f92d5874e010",
+        "name": "豬肉碎",
+        "quantity": 50,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "e1e7092a-1363-4e6b-b60c-fb332c7d0c82",
+        "name": "豆腐",
+        "quantity": 200,
+        "unit": "g",
+        "note": "切粒",
+        "optional": false
+      },
+      {
+        "id": "feea993f-ce20-4596-b9a1-bba8cd537108",
+        "name": "豆瓣醬",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -423,6 +697,80 @@
     "selection_reason": "首頁第一組第 3 日主菜（常見放工快手炒雞扒菜式）。",
     "old_description": "洋蔥炒雞扒香甜惹味，材料簡單，適合平日晚餐。",
     "new_description": "去骨雞腿肉切均勻件後先以豉油蠔油醃入味，採分段煎炒方式：先兩面煎香雞件盛起，原鑊炒軟洋蔥出甜再回鑊加水炆熟，保留雞腿嫩滑多汁。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "0f1b69fe-8b1a-4177-a591-2ff35edea075",
+        "name": "洋蔥",
+        "quantity": 80,
+        "unit": "g",
+        "note": "切絲",
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "切蓉",
+        "optional": false
+      },
+      {
+        "id": "2f6d0c92-bdd7-4a24-b5ac-81f856a681e8",
+        "name": "蠔油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 30,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "7bafeabe-e5c3-473c-870b-45af706697d6",
+        "name": "生粉",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "d974e1bb-f334-40dd-bc47-0e9b6f7e0cca",
+        "name": "去骨雞腿肉",
+        "quantity": 160,
+        "unit": "g",
+        "note": "切件；去骨連皮可食生重",
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -502,6 +850,48 @@
     "selection_reason": "首頁第一組第 5 日主菜（與同一批第 10 道上湯娃娃菜組成一餐海鮮蔬菜搭配）。",
     "old_description": "蒜蓉蒸蝦鮮味十足，做法簡單。",
     "new_description": "開背去腸後的鮮蝦或解凍海蝦鋪上蒜蓉調味，水滾後大火蒸6至8分鐘至剛剛熟透；並明確控制拌蒜與最後淋面合共只用選配1茶匙油的清爽做法。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "1339d636-b7d2-4d77-b32d-bf6a8f2a5fec",
+        "name": "蔥",
+        "quantity": 0.5,
+        "unit": "stick",
+        "note": "切碎",
+        "optional": true
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 2,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "45fb9a79-6135-4bdc-899b-69f97c791e36",
+        "name": "蝦",
+        "quantity": 140,
+        "unit": "g",
+        "note": "洗淨去腸",
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": "可在蒸好後淋上",
+        "optional": true
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -576,6 +966,48 @@
     "selection_reason": "全站配搭建議出現 58 次（最高頻之一）並入選首頁第 2、5 組一週示範的經典家常青菜。",
     "old_description": "菜心清炒至剛熟，菜味清甜，口感爽嫩。",
     "new_description": "180克鮮菜心將較厚莖部斜切並與菜葉分開先後落鑊，用1茶匙油大火快炒並按需要點少許水氣逼熟菜梗，留住翠綠與清甜口感。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 30,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "d656ddef-1262-4177-92d2-9f3ea39aba81",
+        "name": "菜心",
+        "quantity": 180,
+        "unit": "g",
+        "note": "切段",
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -650,6 +1082,48 @@
     "selection_reason": "橫跨首頁 3 組週示範（example-1、example-2、example-6）兼被 57 道配搭引用，是耐放易配的主力蔬菜配菜。",
     "old_description": "椰菜清炒至剛熟，清甜爽脆，適合作家常配菜。",
     "new_description": "家常清炒椰菜手撕或切勻粗絲後徹底瀝乾，先爆蒜蓉再以大火快速兜炒逼出自然蔬菜甜味，鹽量恰當且少油爽口，耐放度高適合一週買菜中後段使用。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 20,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "5ad02932-bde7-4bb1-b46e-e0827d312d83",
+        "name": "椰菜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "切粗絲",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
@@ -721,14 +1195,56 @@
     "name": "上湯娃娃菜",
     "method": "boiled",
     "meal_role": "veg_side",
-    "selection_reason": "橫跨首頁第 1 組第 5 日（與蒜蓉蒸蝦同餐）及第 6 組第 5 日，並為 /50-classic-hk-recipes 雙菜對照範例之一。",
+    "selection_reason": "橫跨首頁第 1 組第 5 日（與蒜蓉蒸蝦同餐）及第 6 組第 5 日，並為 /50-classic-hk-recipes 雙菜對照範例。",
     "old_description": "以高湯煮至娃娃菜菜梗軟身，配蒜蓉及少量鹽調味，連湯上碟的家常蔬菜配菜。",
-    "new_description": "180克娃娃菜縱切半或條狀保留菜梗完整甜味，先用少量蒜蓉起鍋再倒雞湯煮滾，厚梗朝下加蓋煮至軟透，連清甜菜湯一同上碟，煮飯洗鑊亦更輕鬆。",
+    "new_description": "180克娃娃菜洗淨縱切半，保留菜梗相連與自然甜味，先用少量蒜蓉起鍋再倒雞湯煮滾，厚梗朝下加蓋煮至軟透，連清甜菜湯一同上碟，煮飯洗鑊亦更輕鬆。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "切碎",
+        "optional": false
+      },
+      {
+        "id": "759f9450-3786-4169-ad71-67d121665d1b",
+        "name": "娃娃菜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "洗淨切半",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": true
+      },
+      {
+        "id": "a10b07f2-5c59-4f75-bc2d-ed79af879da9",
+        "name": "雞湯",
+        "quantity": 150,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
     "step_changes": [
       {
         "step_no": 1,
         "old": "娃娃菜洗淨後切半或切長條，蒜頭切碎。",
-        "text": "娃娃菜180克切去最底老根後縱切成四份長條（保留梗葉相連不易散開），掰洗菜葉根部夾縫的泥沙並瀝乾；蒜頭1瓣拍鬆切碎。"
+        "text": "娃娃菜180克洗淨並沖淨菜葉根部夾縫的泥沙，切去最底老根後縱切半（保留梗葉相連不易散開），充分瀝乾；蒜頭1瓣拍鬆切碎。"
       },
       {
         "step_no": 2,
@@ -748,7 +1264,7 @@
       {
         "step_no": 5,
         "old": "試味後按需要加入鹽約1/8茶匙。",
-        "text": "關火前先用湯匙試一試湯底鹹度：各款盒裝雞湯鹹度差異甚大，若本身夠鹹可減少甚至略過材料表的鹽1/8茶匙，不夠鹹才逐少加入。"
+        "text": "關火前先用湯匙試一試湯底鹹度：各款盒裝雞湯鹹度差異甚大，若本身夠鹹可減少甚至略過材料表的選配鹽1/8茶匙，不夠鹹才逐少加入。"
       },
       {
         "step_no": 6,
@@ -756,13 +1272,13 @@
         "text": "連菜帶湯一同上深碟；與蒸蝦或蒸肉餅配搭一餐時，用小湯鍋煮上湯娃娃菜可錯開蒸鍋爐頭，亦無須同時爭用同一個大炒鑊。"
       }
     ],
-    "old_fingerprint": "8867e526e34bd04828f07a7a83a06238d87e6da0419f9bf924b61dd965190cf4",
-    "new_fingerprint": "06a8bc85825323a2a005d5cb715d431929c274d49dd6b61888fd1bc2f3225fe8",
+    "old_fingerprint": "bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264",
+    "new_fingerprint": "991448f3fef14d872995e4fbd521cabf6e168df7c096e0b45137431ec60351e2",
     "old_guidance": {
       "version": 1,
-      "reviewed_on": "2026-11-13",
+      "reviewed_on": "2026-11-15",
       "review_method": "desk_review_not_test_cooked",
-      "source_fingerprint": "8867e526e34bd04828f07a7a83a06238d87e6da0419f9bf924b61dd965190cf4",
+      "source_fingerprint": "bf5223256df96f4cb685bc8617ee07ff4c06fc9baffd12cf3c039588e53a0264",
       "cooking_tips": [
         "娃娃菜厚梗向下接觸湯汁，讓菜梗與較薄菜葉較接近同時煮軟。",
         "先試煮好的湯再決定是否加鹽，盒裝雞湯的鹹度會因品牌而異。"
@@ -776,10 +1292,10 @@
       "version": 1,
       "reviewed_on": "2026-12-15",
       "review_method": "desk_review_not_test_cooked",
-      "source_fingerprint": "06a8bc85825323a2a005d5cb715d431929c274d49dd6b61888fd1bc2f3225fe8",
+      "source_fingerprint": "991448f3fef14d872995e4fbd521cabf6e168df7c096e0b45137431ec60351e2",
       "cooking_tips": [
         "入鍋擺位記得「梗向下、葉向上」：厚梗浸在滾雞湯裡受熱快，上面薄葉靠蒸氣燜熟，不會未煮軟菜梗就把菜葉煮爛。",
-        "不同品牌清雞湯的鈉含量差距頗大，加上娃娃菜煮熟會釋出甜味，一定要試過煮好的湯先決定是否補落1/8茶匙鹽。",
+        "不同品牌清雞湯的鈉含量差距頗大，加上娃娃菜煮熟會釋出甜味，一定要試過煮好的湯先決定是否補落選配的1/8茶匙鹽。",
         "爆香蒜蓉只須中小火輕兜出香即下雞湯；只要蒜蓉炒焦，整鍋清亮的上湯會變得濁黑帶苦。",
         "若家中沒有現成雞湯，可臨時改用150毫升清水配合材料表蒜頭清煮，但無高湯鹹鮮底時須自行重新評估用鹽與調味。"
       ],
