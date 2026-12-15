@@ -12,7 +12,7 @@ PrepMeal is a smart meal planning tool that generates weekly meal plans based on
 
 ### Weekly Meal Planner
 
-Automatically generates weekly meal plan using rule-based scoring.
+Automatically generates a weekly meal plan using rule-based scoring.
 
 **Considers:**
 - protein rotation
