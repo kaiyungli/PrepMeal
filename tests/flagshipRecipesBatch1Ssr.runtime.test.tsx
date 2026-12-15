@@ -140,7 +140,7 @@ describe('Batch 1 flagship recipes SSR fixture rendering', () => {
         source_data: {
           internal_ledger: 'private',
           editorial_guidance: patch.new_guidance,
-          nutrition: { is_estimate: true },
+          nutrition: { status: 'estimated' },
         },
         ingredients: ingredients.map((ing) => ({
           id: ing.id,
