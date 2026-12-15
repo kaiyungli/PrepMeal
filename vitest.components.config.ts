@@ -77,6 +77,7 @@ export default defineConfig({
       'tests/appNoIndex.runtime.test.tsx',
       'tests/seoTitle.runtime.test.tsx',
       'tests/recipeCardLinks.runtime.test.tsx',
+      'tests/homeSingleRenderSsr.runtime.test.tsx',
     ],
   },
 });
