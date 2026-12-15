@@ -1,16 +1,16 @@
 'use client';
 import { useState, useCallback, useEffect, useRef } from 'react';
+import { useRouter } from 'next/router';
 import SEO from '@/components/seo/SEO';
 import { Layout } from '@/components';
 import RecipeList from '@/components/RecipeList';
-import RecipeModalController from '@/components/RecipeModalController';
 import RecipeFilters from '@/components/recipes/RecipeFilters';
 import { RecipeIndex } from '@/components/recipes/RecipeLinkSections';
 import { useRecipeFilters } from '@/hooks/useRecipeFilters';
 import { useUserState } from '@/hooks/useUserState';
 import Toast, { useToast } from '@/components/ui/Toast';
 import { useFilteredRecipes } from '@/features/recipes/hooks/useFilteredRecipes';
-import { useRecipeDetailPrefetch } from '@/features/recipes/hooks/useRecipeDetailPrefetch';
+import { parseRecipesQuery, serializeRecipesQuery } from '@/features/recipes/recipesUrlState';
 import { perfNow, perfLog, measurePageLoadMetrics } from '@/utils/perf';
 import { useNavigationDataReady } from '@/features/performance/useNavigationDataReady';
 
@@ -25,6 +25,25 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
   const firstLoadStartRef = useRef(perfNow());
   const dataReadyLogged = useRef(false);
   const listEndRef = useRef(null);
+  const router = useRouter();
+  const [initialUrlState] = useState(() =>
+    typeof window !== 'undefined' && router?.isReady ? parseRecipesQuery(router.query) : null
+  );
+  const initialUrlKey = initialUrlState ? JSON.stringify(serializeRecipesQuery(initialUrlState)) : null;
+  const prevRouterKeyRef = useRef(initialUrlKey);
+  const lastSyncedKeyRef = useRef(initialUrlKey);
+  const pendingUrlSyncRef = useRef(null);
+  const inFlightWritesRef = useRef(new Map());
+  const committedEchoesRef = useRef(new Map());
+  const writeSeqRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   
   const { 
     isAuthenticated,
@@ -37,7 +56,6 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
   } = useUserState();
   
   const { toast, showToast } = useToast();
-  const [selectedRecipe, setSelectedRecipe] = useState(null);
   useEffect(() => {
     if (favoritesMutationError) showToast(favoritesMutationError, 'error');
   }, [favoritesMutationError, showToast]);
@@ -52,41 +70,6 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     }
     return toggleFavorite(recipeId);
   }, [isAuthenticated, favoritesLoading, toggleFavorite, showToast]);
-  
-  const handleRecipeClick = useCallback((recipe) => {
-    const start = perfNow();
-    setSelectedRecipe({ ...recipe });
-    requestAnimationFrame(() => {
-      perfLog({
-        event: 'interaction',
-        stage: 'recipes_modal_open',
-        label: 'recipes.modal.open',
-        start,
-        end: perfNow(),
-        meta: { recipeId: recipe.id }
-      });
-    });
-  }, []);
-
-  const handleCloseModal = useCallback(() => {
-    setSelectedRecipe(null);
-  }, []);
-
-  const modalIsFavorite = selectedRecipe ? isFavorite(selectedRecipe.id) : false;
-  const modalIsPending = selectedRecipe ? isPending(selectedRecipe.id) : false;
-  const handleModalFavoriteClick = useCallback(() => {
-    if (!isAuthenticated) {
-      showToast('請先登入以收藏食譜', 'info');
-      return;
-    }
-    if (favoritesLoading) {
-      showToast('收藏仍在載入，請稍後再試', 'info');
-      return;
-    }
-    if (selectedRecipe?.id) {
-      toggleFavorite(selectedRecipe.id);
-    }
-  }, [isAuthenticated, favoritesLoading, selectedRecipe, toggleFavorite, showToast]);
 
   const {
     searchQuery,
@@ -100,7 +83,106 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     activeFilterCount,
     clearFilters,
     filters,
-  } = useRecipeFilters();
+    setFilters,
+  } = useRecipeFilters(
+    initialUrlState
+      ? {
+          initialFilters: initialUrlState.filters,
+          initialSearchQuery: initialUrlState.searchQuery,
+          initialSortBy: initialUrlState.sortBy,
+        }
+      : undefined
+  );
+
+  const routerReady = Boolean(router?.isReady);
+  const routerKey = routerReady ? JSON.stringify(serializeRecipesQuery(parseRecipesQuery(router.query))) : null;
+  const stateKey = JSON.stringify(serializeRecipesQuery({ searchQuery, sortBy, filters }));
+
+  useEffect(() => {
+    if (!routerReady || routerKey === null) return;
+    if (routerKey === prevRouterKeyRef.current) return;
+    prevRouterKeyRef.current = routerKey;
+
+    let matchedSeq = null;
+    for (const [seq, key] of inFlightWritesRef.current.entries()) {
+      if (key === routerKey && (matchedSeq === null || seq > matchedSeq)) {
+        matchedSeq = seq;
+      }
+    }
+    const committedSeq = committedEchoesRef.current.get(routerKey);
+    if (committedSeq !== undefined && (matchedSeq === null || committedSeq > matchedSeq)) {
+      matchedSeq = committedSeq;
+    }
+
+    if (matchedSeq !== null) {
+      for (const [key, seq] of committedEchoesRef.current.entries()) {
+        if (seq <= matchedSeq) committedEchoesRef.current.delete(key);
+      }
+      if (routerKey === stateKey) {
+        committedEchoesRef.current.clear();
+      }
+      return;
+    }
+
+    committedEchoesRef.current.clear();
+    if (routerKey === lastSyncedKeyRef.current) return;
+    lastSyncedKeyRef.current = routerKey;
+    if (routerKey !== stateKey) {
+      const parsed = parseRecipesQuery(JSON.parse(routerKey));
+      pendingUrlSyncRef.current = routerKey;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Sync filter/search/sort state from router query once static router readies or on history navigation.
+      setSearchQuery(parsed.searchQuery);
+      setSortBy(parsed.sortBy);
+      setFilters(parsed.filters);
+    }
+  }, [routerReady, routerKey, stateKey, setSearchQuery, setSortBy, setFilters]);
+
+  useEffect(() => {
+    if (!routerReady || lastSyncedKeyRef.current === null) return;
+    if (pendingUrlSyncRef.current !== null) {
+      if (stateKey === pendingUrlSyncRef.current) {
+        pendingUrlSyncRef.current = null;
+      } else {
+        return;
+      }
+    }
+    if (stateKey === lastSyncedKeyRef.current) return;
+    lastSyncedKeyRef.current = stateKey;
+
+    const seq = ++writeSeqRef.current;
+    const targetKey = stateKey;
+    inFlightWritesRef.current.set(seq, targetKey);
+
+    const finishWrite = (succeeded) => {
+      inFlightWritesRef.current.delete(seq);
+      if (!mountedRef.current) return;
+      if (succeeded) {
+        if (prevRouterKeyRef.current !== targetKey) {
+          committedEchoesRef.current.set(targetKey, seq);
+        }
+      } else if (lastSyncedKeyRef.current === targetKey && inFlightWritesRef.current.size === 0) {
+        lastSyncedKeyRef.current = prevRouterKeyRef.current;
+      }
+    };
+
+    try {
+      const result = router?.replace?.(
+        { pathname: '/recipes', query: JSON.parse(targetKey) },
+        undefined,
+        { shallow: true, scroll: false }
+      );
+      if (result && typeof result.then === 'function') {
+        result.then(
+          (ok) => finishWrite(ok !== false),
+          () => finishWrite(false)
+        );
+      } else {
+        finishWrite(result !== false);
+      }
+    } catch {
+      finishWrite(false);
+    }
+  }, [router, routerReady, stateKey]);
 
   const { recipes, totalCount, loading, fetchError, loadMore, hasMore, loadingMore, isListSettled } = useFilteredRecipes(
     initialRecipes || [],
@@ -119,7 +201,6 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
     });
     return measurePageLoadMetrics();
   }, []);
-  useRecipeDetailPrefetch(recipes);
   
   // Log data ready
   useEffect(() => {
@@ -219,7 +300,6 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
               </div>
               <RecipeList
                 recipes={recipes}
-                onRecipeClick={handleRecipeClick}
                 isFavorite={isFavorite}
                 isPending={isPending}
                 onFavoriteClick={handleFavoriteToggle}
@@ -241,14 +321,6 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
           <RecipeIndex groups={recipeIndex} />
         </div>
       </div>
-
-      <RecipeModalController
-        selectedRecipe={selectedRecipe}
-        onClose={handleCloseModal}
-        isFavorite={modalIsFavorite}
-        favoriteLoading={modalIsPending}
-        onFavoriteClick={handleModalFavoriteClick}
-      />
 
       {toast && <Toast toast={toast} />}
     </Layout>

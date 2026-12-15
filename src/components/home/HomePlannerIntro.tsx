@@ -1,18 +1,24 @@
 import { useLayoutEffect, useState } from 'react';
-import '@/features/home/featuredBootstrap';
-import { homeSelectionScript, usableHero, type HomeHeroRecipe } from '@/features/home/homeHero';
+import { getInitialHomeSelection, sameSelection, selectHomeChannel } from '@/features/home/homeSelection';
+import { usableHero, type HomeHeroRecipe } from '@/features/home/homeHero';
 import HomeRecipeImage from './HomeRecipeImage';
 
 /** Native form submits directly to the existing generator, even before hydration. */
-export default function HomePlannerIntro({ recipes = [], bootstrap }: { recipes?: HomeHeroRecipe[]; bootstrap?: string }) {
+export default function HomePlannerIntro({ recipes = [] }: { recipes?: HomeHeroRecipe[] }) {
   const candidates = recipes.filter(usableHero);
+  const candidateSlugs = candidates.map(recipe => recipe.slug);
+  const signature = JSON.stringify(candidateSlugs);
   const [unavailable, setUnavailable] = useState<string[]>([]);
-  const signature = JSON.stringify(candidates.map(recipe => recipe.slug));
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() => getInitialHomeSelection('hero', candidateSlugs));
+
   const usable = candidates.filter(recipe => !unavailable.includes(recipe.slug));
+  const activeHero = usable.find(recipe => selectedSlugs.includes(recipe.slug)) ?? usable[0] ?? null;
+
   useLayoutEffect(() => {
-    window.__prepmealHomeFeatured?.mount(JSON.parse(signature), false, 'hero', unavailable);
+    const next = selectHomeChannel('hero', JSON.parse(signature) as string[], { excluded: unavailable });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize rotated hero selection after SSR hydration and on image failover.
+    setSelectedSlugs(previous => sameSelection(previous, next) ? previous : next);
   }, [signature, unavailable]);
-  const boot = homeSelectionScript(bootstrap, candidates.map(recipe => recipe.slug), 'hero');
 
   return (
     <section className={`pm-wrap pm-hero ${usable.length ? '' : 'pm-hero-text-only'}`} aria-labelledby="home-title">
@@ -45,19 +51,18 @@ export default function HomePlannerIntro({ recipes = [], bootstrap }: { recipes?
           <button type="submit" form="home-plan-form" name="intent" value="preferences" className="pm-textlink">加入口味偏好 →</button>
         </div>
       </div>
-      {boot && <script dangerouslySetInnerHTML={{ __html: boot }} />}
       {candidates.length > 0 && <div id="home-hero-list" hidden={!usable.length}>
-        {candidates.map(hero => <div className="pm-hero-photo pm-hero-item" data-hero-slug={hero.slug} key={hero.slug}>
-          <HomeRecipeImage src={hero.image_url} alt={hero.name} width={640} height={480} sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1200px) 44vw, 500px" className="pm-main-photo" onUnavailable={() => setUnavailable(previous => [...new Set([...previous, hero.slug])])} />
+        {activeHero && <div className="pm-hero-photo pm-hero-item" data-hero-slug={activeHero.slug} key={activeHero.slug}>
+          <HomeRecipeImage src={activeHero.image_url} alt={activeHero.name} width={640} height={480} sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1200px) 44vw, 500px" className="pm-main-photo" onUnavailable={() => setUnavailable(previous => [...new Set([...previous, activeHero.slug])])} />
           <span className="pm-image-label">有飯氣嘅家常晚餐</span>
           <div className="pm-mini-list">
             <p className="pm-mini-head">呢道菜嘅材料節錄</p>
-            <p className="pm-mini-dish">{hero.name}（{hero.servings}人份）</p>
-            <ul className="pm-mini-items">{hero.ingredientExcerpt!.map(item => <li className="pm-mini-line" key={item.name}>
+            <p className="pm-mini-dish">{activeHero.name}（{activeHero.servings}人份）</p>
+            <ul className="pm-mini-items">{activeHero.ingredientExcerpt!.map(item => <li className="pm-mini-line" key={item.name}>
               <span className="pm-mini-name">{item.name}</span><strong>{item.quantityText}</strong>
             </li>)}</ul>
           </div>
-        </div>)}
+        </div>}
       </div>}
     </section>
   );

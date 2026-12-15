@@ -70,6 +70,7 @@ export default defineConfig({
       'tests/homeShoppingPreview.runtime.test.tsx',
       'tests/recipesEmptyState.runtime.test.tsx',
       'tests/recipesListEnd.runtime.test.tsx',
+      'tests/recipesNavigationAndState.runtime.test.tsx',
       'tests/recipeDetailSsr.runtime.test.tsx',
       'tests/dinnerIngredients.runtime.test.tsx',
       'tests/recipeSlugRedirect.runtime.test.tsx',
@@ -77,6 +78,7 @@ export default defineConfig({
       'tests/appNoIndex.runtime.test.tsx',
       'tests/seoTitle.runtime.test.tsx',
       'tests/recipeCardLinks.runtime.test.tsx',
+      'tests/homeSingleRenderSsr.runtime.test.tsx',
     ],
   },
 });

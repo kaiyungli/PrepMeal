@@ -27,10 +27,12 @@ export default function RecipeDetailModal({
   const router = useRouter()
   
   const handleViewFullRecipe = () => {
-    if (recipe?.id) {
-      router.push(`/recipes/${recipe.id}`)
+    const slug = typeof recipe?.slug === 'string' ? recipe.slug.trim() : '';
+    const target = slug || (recipe?.id != null ? String(recipe.id).trim() : '');
+    if (target) {
+      router.push(`/recipes/${encodeURIComponent(target)}`);
     }
-  }
+  };
   
   // Custom header with preview badge
   const modalHeader = (
