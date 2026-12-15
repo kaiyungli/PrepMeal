@@ -79,6 +79,7 @@ export default defineConfig({
       'tests/seoTitle.runtime.test.tsx',
       'tests/recipeCardLinks.runtime.test.tsx',
       'tests/homeSingleRenderSsr.runtime.test.tsx',
+      'tests/flagshipRecipesBatch1Ssr.runtime.test.tsx',
     ],
   },
 });
