@@ -3,22 +3,52 @@ import { useState, useMemo, useCallback } from 'react';
 import { recipeMatchesFilters } from '@/constants/filters';
 import { RECIPE_FILTER_GROUPS, buildFilterSections } from '@/constants/filterGroups';
 
-export function useRecipeFilters(options = {}) {
-  const { initialShowFilters = true } = options;
-  const [filters, setFilters] = useState({
-    cuisine: [],
-    dish_type: [],
-    protein: [],
-    method: [],
-    speed: [],
-    difficulty: [],
-    diet: [],
-    flavor: [],
-  });
+/**
+ * @param {Partial<Record<string, string[]>> | undefined} source
+ * @returns {{
+ *   cuisine: string[],
+ *   dish_type: string[],
+ *   protein: string[],
+ *   method: string[],
+ *   speed: string[],
+ *   difficulty: string[],
+ *   diet: string[],
+ *   flavor: string[],
+ * }}
+ */
+function buildInitialFilters(source) {
+  return {
+    cuisine: Array.isArray(source?.cuisine) ? [...source.cuisine] : [],
+    dish_type: Array.isArray(source?.dish_type) ? [...source.dish_type] : [],
+    protein: Array.isArray(source?.protein) ? [...source.protein] : [],
+    method: Array.isArray(source?.method) ? [...source.method] : [],
+    speed: Array.isArray(source?.speed) ? [...source.speed] : [],
+    difficulty: Array.isArray(source?.difficulty) ? [...source.difficulty] : [],
+    diet: Array.isArray(source?.diet) ? [...source.diet] : [],
+    flavor: Array.isArray(source?.flavor) ? [...source.flavor] : [],
+  };
+}
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('newest');
-  const [showFilters, setShowFilters] = useState(initialShowFilters);
+/**
+ * @param {{
+ *   initialShowFilters?: boolean,
+ *   initialFilters?: Partial<Record<string, string[]>>,
+ *   initialSearchQuery?: string,
+ *   initialSortBy?: string,
+ * }} [options]
+ */
+export function useRecipeFilters(options = {}) {
+  const {
+    initialShowFilters = true,
+    initialFilters,
+    initialSearchQuery = '',
+    initialSortBy = 'newest',
+  } = options;
+  const [filters, setFilters] = useState(() => buildInitialFilters(initialFilters));
+
+  const [searchQuery, setSearchQuery] = useState(String(initialSearchQuery));
+  const [sortBy, setSortBy] = useState(String(initialSortBy));
+  const [showFilters, setShowFilters] = useState(Boolean(initialShowFilters));
 
   // Build filter sections using centralized config - memoized
   const recipeFilterSections = useMemo(() => buildFilterSections(

@@ -26,6 +26,7 @@ export interface RecipeDetailContentProps {
     base_servings?: number | null
     dietary_notes?: string[]
     id: string | number
+    slug?: string | null
     name?: string | null
     image_url?: string | null
     description?: string | null
