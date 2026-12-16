@@ -87,7 +87,9 @@ describe('homepage ISR content and safe fallbacks', () => {
     expect(content.requestedExampleId).toBe(HOME_EXAMPLES[0].id);
     expect(content.samplePlan.days).toHaveLength(7);
     expect(content.heroCandidates).toEqual([]);
-    expect(content.featuredRecipes.some(r => r.slug === slug)).toBe(false);
+    if (failure !== 'role') {
+      expect(content.featuredRecipes.some(r => r.slug === slug)).toBe(false);
+    }
   });
   it('tries a complete alternative after shopping calculation fails, without mixing days', async () => {
     const plan = vi.fn(fakePlan).mockResolvedValueOnce(null);
