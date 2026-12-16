@@ -1,0 +1,1264 @@
+[
+  {
+    "id": "19ccf93b-df76-400a-b8a5-9fc4f9ccd25e",
+    "slug": "stir-fried-gai-lan-xhs",
+    "name": "清炒芥蘭",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "首頁 2 組週示範（`example-3`、`7`）兼獲全站 25 次配搭建議引用，屬港人最常炒的粗梗菜心類蔬菜之一。",
+    "old_description": "芥蘭清炒至剛熟，爽脆清香，適合作家常配菜。",
+    "new_description": "160克芥蘭將粗莖刨去老皮斜切薄片並與嫩葉分開下鑊，先用蒜蓉大火炒透莖部再加少量清水燜軟菜葉，配選配微糖中和甘苦，爽脆翠綠不生硬。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1.5,
+        "unit": "clove",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 15,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "note": "可選，平衡芥蘭微苦味",
+        "optional": true
+      },
+      {
+        "id": "776c0f1f-2648-4ea7-9113-2ddc2bf95a49",
+        "name": "芥蘭",
+        "quantity": 160,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 2,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "芥蘭洗淨，較粗的莖部可斜切成薄片，葉和莖分開放。",
+        "text": "芥蘭160克洗淨，較粗硬的莖部削去外層老纖維後斜切成約3毫米薄片，將莖片與葉部徹底分開擺放瀝水。"
+      },
+      {
+        "step_no": 2,
+        "old": "蒜頭切碎，準備鹽約1/8茶匙。",
+        "text": "蒜頭1瓣半切碎，並預先量好鹽1/8茶匙與清水15毫升（及選配糖1/4茶匙），避免下鑊後手忙腳亂。"
+      },
+      {
+        "step_no": 3,
+        "old": "鑊中加入食油2茶匙，中火爆香蒜蓉。",
+        "text": "炒鑊下食油2茶匙以中火爆香蒜蓉約20秒，見蒜香散出而未變啡即可準備下梗。"
+      },
+      {
+        "step_no": 4,
+        "old": "先加入芥蘭莖部大火炒 1 分鐘。",
+        "text": "先倒入芥蘭莖片轉大火快炒約1分鐘，讓較硬莖部先受熱轉亮綠、去除生青氣。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入葉部和 15毫升水，繼續快炒至顏色轉深綠。",
+        "text": "加入芥蘭葉部並沿鑊邊灒入清水15毫升，保持大火快炒約45至60秒至菜葉轉深綠、水氣收近。"
+      },
+      {
+        "step_no": 6,
+        "old": "加入鹽1/8茶匙調味；如選用糖，加入1/4茶匙拌勻，炒至菜熟即可。",
+        "text": "下鹽1/8茶匙兜勻；如怕芥蘭帶微苦可加入選配糖1/4茶匙中和提鮮，夾起一片最厚莖片試咬確認無生硬感即上碟。"
+      }
+    ],
+    "old_fingerprint": "57242ebe963855003e5f48cefbaedabe9d627e22329d4e363c99c4c9aa18a331",
+    "new_fingerprint": "c8cd235232af3b011f72cec2cc48fdacdb501b03bf0f8bac0e4b77c5394b4447",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "57242ebe963855003e5f48cefbaedabe9d627e22329d4e363c99c4c9aa18a331",
+      "cooking_tips": [
+        "粗芥蘭莖斜切薄片，梗與葉分段下鑊，較容易同時煮熟。",
+        "糖是選配，不為去苦而無限加糖；鹽與水仍按材料表總量。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "c8cd235232af3b011f72cec2cc48fdacdb501b03bf0f8bac0e4b77c5394b4447",
+      "cooking_tips": [
+        "芥蘭最常見失手是「葉熟梗生」：將粗莖削去白筋老皮並斜切薄片、比葉部早1分鐘入鑊，受熱才會同步。",
+        "芥蘭本身帶微微天然甘苦味，若不習慣苦韻可加材料表內的1/4茶匙選配糖吊甜，但毋須為蓋苦味而過量放糖。",
+        "灒入15毫升清水是借高溫水蒸氣快速逼熟粗梗，記得沿鑊邊落並保持大火快兜，避免變成淡口水煮菜。",
+        "與需長時間蒸煮或紅燒的主菜配搭時，芥蘭莖可提前削皮切好放雪櫃，開飯前最後5分鐘起鑊快炒最脆嫩。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "793ba258-c35b-4c26-a7cc-e08b64541dcf",
+    "slug": "poached-spinach-broth",
+    "name": "上湯浸菠菜",
+    "method": "boiled",
+    "meal_role": "veg_side",
+    "selection_reason": "首頁 `example-3` 第 4 日配菜與實用指南雙菜對照範例，同時對齊正式庫 `batch-four`（`鹽` 選配、`reviewed_on: 2026-11-15`）。",
+    "old_description": "將菠菜放入煮滾的高湯中浸煮至剛熟軟身，簡單調味後連湯上碟。",
+    "new_description": "160克洗淨菠菜免大火爆炒，先以1茶匙油輕爆蒜蓉再滾150毫升雞湯，把菠菜輕壓浸煮1至2分鐘至剛熟軟滑，清甜少油煙且連湯送飯。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "切碎",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": true
+      },
+      {
+        "id": "a10b07f2-5c59-4f75-bc2d-ed79af879da9",
+        "name": "雞湯",
+        "quantity": 150,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "ee18904d-df59-496e-9894-4d82f32f1f47",
+        "name": "菠菜",
+        "quantity": 160,
+        "unit": "g",
+        "note": "洗淨",
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "菠菜洗淨，切去較硬根部，瀝乾；蒜頭切碎。",
+        "text": "菠菜160克切去最底紅根，逐棵沖洗葉柄夾縫泥沙並充分瀝乾；蒜頭1瓣拍鬆切碎。"
+      },
+      {
+        "step_no": 2,
+        "old": "鍋中加入食油，炒香蒜頭，再加入高湯150毫升煮滾。",
+        "text": "小湯鍋或深鑊下食油1茶匙以中小火輕爆蒜蓉約20秒出香（切忌炒焦免湯色濁苦），倒入雞湯150毫升大火煮滾。"
+      },
+      {
+        "step_no": 3,
+        "old": "如高湯味淡，可先加入鹽約1/8茶匙調味。",
+        "text": "雞湯滾起後先用湯匙試味：不同盒裝雞湯鹹度懸殊，若湯底偏淡才酌量加入材料表的選配鹽（上限1/8茶匙），本身夠鹹則直接略過。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入菠菜，用筷子輕輕壓入湯中。",
+        "text": "放入瀝乾的菠菜，用筷子將菜葉輕輕壓入滾湯中，使整份菜均勻受熱浸煮。"
+      },
+      {
+        "step_no": 5,
+        "old": "煮 1 至 2 分鐘至菠菜剛熟變軟。",
+        "text": "保持中火浸煮約1至2分鐘，見菜葉轉深綠柔軟、菜梗折彎即準備關火，切忌久滾令葉片軟爛發黃。"
+      },
+      {
+        "step_no": 6,
+        "old": "試味後連湯上碟即可。",
+        "text": "關火前再次試一試湯底味道，連菜帶清甜上湯一同盛入深碟享用。"
+      }
+    ],
+    "old_fingerprint": "d0811169cdfecafca2bceab1b6cad72e893a16f3c82960b3f4ed540ae440554a",
+    "new_fingerprint": "1d588879f2b1f0059c514fbb3def8ca1a9963dcea48d0963dd86fc0e863d8c3f",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-15",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "d0811169cdfecafca2bceab1b6cad72e893a16f3c82960b3f4ed540ae440554a",
+      "cooking_tips": [
+        "菠菜入湯後輕壓浸入熱湯，菜葉軟化便檢查，避免一直煮到葉爛。",
+        "洗菠菜時把葉柄間的泥沙沖淨並瀝水，才不會把多餘洗菜水帶入湯內。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "1d588879f2b1f0059c514fbb3def8ca1a9963dcea48d0963dd86fc0e863d8c3f",
+      "cooking_tips": [
+        "洗菠菜切記把葉柄根部張開沖走幼沙並充分瀝水，否則殘留洗菜水會沖淡150毫升雞湯鮮味，沙粒亦會沉在湯底。",
+        "盒裝清雞湯各品牌鈉含量落差甚大，鹽1/8茶匙已標為選配，必須滾起後先試湯底鹹度才決定是否補落。",
+        "想同時吃得更嫩滑又少油煙，用小湯鍋煮上湯浸菠菜只須10分鐘，亦可避開同時使用炒鑊炒主菜（如滑蛋牛肉）。",
+        "菠菜遇熱極快變軟，1至2分鐘內只要厚梗熟軟便要離火上碟，餘溫已足夠令餘下嫩葉熟透。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "13a6c777-fce5-4f8a-93d0-1dca46eb9caa",
+    "slug": "garlic-napa-xhs",
+    "name": "蒜蓉娃娃菜",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "首頁 2 組週示範（`example-2`、`7`），與第一批「上湯娃娃菜」對照出免高湯、少水收乾的蒜蓉快炒做法。",
+    "old_description": "娃娃菜以蒜蓉煮至軟嫩，清甜帶蒜香。",
+    "new_description": "160克娃娃菜切條先用2茶匙食油爆香蒜蓉炒出菜香，再灒15毫升清水加蓋燜軟菜梗並開蓋收乾，沒有雞湯亦能做出清甜爽滑的家常炒菜。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1.5,
+        "unit": "clove",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 15,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "759f9450-3786-4169-ad71-67d121665d1b",
+        "name": "娃娃菜",
+        "quantity": 160,
+        "unit": "g",
+        "note": "娃娃菜可食淨重",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 2,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "娃娃菜切半或切成長條，沖洗乾淨後瀝乾。",
+        "text": "娃娃菜160克（可食淨重）切去底端硬根後縱切半或寬條，掰開菜葉縫隙沖洗乾淨並徹底瀝乾。"
+      },
+      {
+        "step_no": 2,
+        "old": "蒜頭切碎，準備鹽少許。",
+        "text": "蒜頭1瓣半拍碎切蓉，同時準備食油2茶匙、清水15毫升與鹽1/8茶匙在爐邊備用。"
+      },
+      {
+        "step_no": 3,
+        "old": "鑊中加入食油2茶匙，中火爆香蒜蓉。",
+        "text": "炒鑊加入食油2茶匙以中火輕爆蒜蓉約20秒，趁蒜香出來且未變深啡即準備落菜。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入娃娃菜，先炒 1 分鐘讓表面沾上蒜香。",
+        "text": "放入娃娃菜轉中大火翻炒約1分鐘，讓厚菜梗與葉面均勻裹上蒜油、邊緣開始微軟。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入水15毫升，加蓋煮2至3分鐘至菜身變軟。",
+        "text": "沿鑊邊倒入清水15毫升，隨即加蓋轉中火燜煮2至3分鐘，藉鍋內蒸氣把厚梗燜至半透明軟甜。"
+      },
+      {
+        "step_no": 6,
+        "old": "開蓋加鹽調味，炒至水份略收即可。",
+        "text": "開蓋加入鹽1/8茶匙拌勻，轉大火快兜約20秒略收多餘水分即可上碟，保持菜身帶光澤不水汪汪。"
+      }
+    ],
+    "old_fingerprint": "e45fd246298c88a1a0a0889a6c3462b0aa7c6f9e92b30b556911778dd7ba3d81",
+    "new_fingerprint": "fcdef4e9342178e2e94b5a9ea72966455cb3b59094a5f09179e7d0aed68544c9",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "e45fd246298c88a1a0a0889a6c3462b0aa7c6f9e92b30b556911778dd7ba3d81",
+      "cooking_tips": [
+        "娃娃菜切成相若厚度，厚菜梗也接觸到15毫升煮水，蒸氣才較易把梗煮軟。",
+        "開蓋後略收汁便可，蒜蓉不要一開始炒至深啡，避免整碟菜帶苦味。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "fcdef4e9342178e2e94b5a9ea72966455cb3b59094a5f09179e7d0aed68544c9",
+      "cooking_tips": [
+        "娃娃菜梗厚葉薄，縱切條時盡量切成相若寬度並將厚梗鋪貼鑊底接觸15毫升水，加蓋2至3分鐘便能同步軟熟。",
+        "與連湯上碟的「上湯娃娃菜」不同，這道不靠雞湯而靠先用蒜油炒香再少量水燜熟，開蓋略收乾才最突出蒜香與菜甜。",
+        "蒜蓉若在開頭便大火炒至深啡，加蓋燜煮後苦味會滲進整盤菜汁，起鑊時保持中火見香即下菜最穩妥。",
+        "娃娃菜比葉菜耐放得多，週末買返屋企可留待週中後期配照燒雞扒或青椒牛肉，減少中途補買蔬菜次數。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "52f80de1-87df-4e5d-9c12-184449419847",
+    "slug": "cold-tomato-xhs",
+    "name": "涼拌番茄",
+    "method": "no_cook",
+    "meal_role": "veg_side",
+    "selection_reason": "首頁 2 組週示範（`example-4`、`7`），免開火 7 分鐘涼拌配菜，並保留 `served_cold: true` 標記。",
+    "old_description": "番茄拌成清爽涼菜，酸甜多汁，適合作開胃配菜。",
+    "new_description": "180克鮮番茄切件以糖與少許鹽輕拌出天然番茄汁，冷藏10至15分鐘即成酸甜冰涼的免開火小菜，最適合配搭煎炸或濃味主菜解膩。",
+    "expected_ingredients": [
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "9b5439a0-9093-490a-b5e3-c82dfd604f2c",
+        "name": "麻油",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "note": "可選",
+        "optional": true
+      },
+      {
+        "id": "9f0a4273-9e3e-4ddf-86f9-7d039acbee58",
+        "name": "番茄",
+        "quantity": 180,
+        "unit": "g",
+        "note": "切件",
+        "optional": false
+      },
+      {
+        "id": "b31b5151-f673-4cc1-8776-d9ad31be0bd8",
+        "name": "檸檬汁",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": "可選，提升清爽酸味",
+        "optional": true
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "番茄洗淨，切片或切件。",
+        "text": "番茄180克以可飲用流動清水洗淨印乾，去掉蒂部後切成適口滾刀件或厚片（切太薄易出水散爛）。"
+      },
+      {
+        "step_no": 2,
+        "old": "將番茄放入碗中，加入糖1茶匙和鹽1/8茶匙。",
+        "text": "將番茄件放入乾淨大碗，撒入糖1茶匙及鹽1/8茶匙；微量鹽可把番茄本身甜酸味吊得更立體。"
+      },
+      {
+        "step_no": 3,
+        "old": "輕輕拌勻，避免把番茄壓爛。",
+        "text": "用乾淨湯匙從碗底輕輕翻拌數下至糖鹽均勻沾附，切忌用力攪壓弄爛番茄果肉。"
+      },
+      {
+        "step_no": 4,
+        "old": "靜置 5 分鐘，讓番茄出少少汁。",
+        "text": "加蓋先靜置約5分鐘，讓糖鹽藉滲透壓逼出少量清甜番茄汁並自然融化顆粒。"
+      },
+      {
+        "step_no": 5,
+        "old": "放入雪櫃冷藏 10 至 15 分鐘，食之前再拌一下即可。",
+        "text": "連碗加蓋放進雪櫃保鮮格冷藏10至15分鐘至冰涼入味，避免長時間置於室溫。"
+      },
+      {
+        "step_no": 6,
+        "old": "上碟前試味；如選用檸檬汁或麻油，可按材料表所列份量加入拌勻。",
+        "text": "上碟前再輕兜一圈讓果肉沾滿碗底汁液；如選用材料表的檸檬汁半茶匙或麻油1/4茶匙，臨吃前拌入即成。"
+      }
+    ],
+    "old_fingerprint": "dcc28d04f5ba5468701139c95219c6f2f1a4ac478d61edfb3d861b129ec92806",
+    "new_fingerprint": "e83ba73a9c7953fd80f0d5683605808f69fdac744be4d5f99f0f315898e45f1d",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "dcc28d04f5ba5468701139c95219c6f2f1a4ac478d61edfb3d861b129ec92806",
+      "cooking_tips": [
+        "番茄切件後只輕拌，保留原來形狀，不用大力壓至出水。",
+        "糖鹽拌好後在雪櫃入味，檸檬汁或麻油只在選用時按材料表加入。"
+      ],
+      "pairing_suggestions": [
+        "可配「孜然香辣烤豆腐」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": [],
+      "served_cold": true
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "e83ba73a9c7953fd80f0d5683605808f69fdac744be4d5f99f0f315898e45f1d",
+      "cooking_tips": [
+        "選用熟度適中、摸上去結實帶沉手感的紅番茄最理想；過熟軟身的番茄切件後一拌就會出糊失去口感。",
+        "處理即食涼拌番茄必須使用專切熟食／水果的乾淨砧板與刀具，徹底與處理生雞或生牛肉的器具分開。",
+        "糖拌番茄靠微量1/8茶匙鹽提甜，但冷藏超過半小時會持續出水變軟，建議開飯前15分鐘才切拌入雪櫃。",
+        "這道免開火冷菜正好在你專心煎雞胸或炒牛肉時放雪櫃待機，完全不佔爐頭又能替濃味主菜清爽解膩。"
+      ],
+      "pairing_suggestions": [
+        "可配「孜然香辣烤豆腐」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": [],
+      "served_cold": true
+    }
+  },
+  {
+    "id": "8d7d22fe-8c9b-4511-a29b-19170cf6eb07",
+    "slug": "cold-cucumber-salad",
+    "name": "涼拌青瓜",
+    "method": "no_cook",
+    "meal_role": "veg_side",
+    "selection_reason": "首頁 `example-2` 第 3 日涼拌配菜，保留 `served_cold: true` 與食物安全中心參考，屬 9 分鐘零開火開胃菜。",
+    "old_description": "青瓜拌上涼拌醬汁，爽脆清新，適合作開胃小菜。",
+    "new_description": "180克青瓜洗淨拍裂切段增加粗糙吸汁面，先調勻生抽、檸檬汁、麻油與糖再拌合冷藏10分鐘，爽脆酸香開胃且全程毋須開火。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 2,
+        "unit": "clove",
+        "note": "切碎",
+        "optional": false
+      },
+      {
+        "id": "3d4305c7-79fa-47f1-8203-13a80a472194",
+        "name": "青瓜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "拍碎切段",
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "9b5439a0-9093-490a-b5e3-c82dfd604f2c",
+        "name": "麻油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "b31b5151-f673-4cc1-8776-d9ad31be0bd8",
+        "name": "檸檬汁",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "青瓜洗淨後拍裂，再切成一口大小。",
+        "text": "青瓜180克用清水刷洗乾淨並印乾，去頭尾後以乾淨熟食刀背平拍至微裂（保留爽脆塊狀，勿拍成稀碎），切一口大小段。"
+      },
+      {
+        "step_no": 2,
+        "old": "蒜頭切碎，放入碗中。",
+        "text": "蒜頭2瓣拍鬆切幼蓉，放入乾淨大碗備用。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入生抽1湯匙、檸檬汁1湯匙、麻油1茶匙和糖1茶匙拌勻。",
+        "text": "碗內加入生抽1湯匙、檸檬汁1湯匙、麻油1茶匙及糖1茶匙，先徹底攪拌至糖粒完全溶化成為均勻涼拌汁。"
+      },
+      {
+        "step_no": 4,
+        "old": "將青瓜加入調味汁中拌勻。",
+        "text": "倒入拍好的青瓜段，用乾淨筷子輕快拌勻，讓凹凸裂面充分掛滿蒜香酸甜汁。"
+      },
+      {
+        "step_no": 5,
+        "old": "試味後如不夠鹹可加少量生抽。",
+        "text": "先夾一塊試味：生抽與檸檬汁已有足夠鹹鮮與酸度，避免隨意再倒大量生抽令涼菜過鹹掩蓋青瓜清香。"
+      },
+      {
+        "step_no": 6,
+        "old": "冷藏 10 分鐘後食用會更爽脆。",
+        "text": "加蓋放入雪櫃冷藏約10分鐘至冰涼入味即盛碟食用，切忌置於室溫長時間醃放。"
+      }
+    ],
+    "old_fingerprint": "99882c3397b98a8d4499f1e442b13ea70480a5b9822b29d4c33d69667b0a3a44",
+    "new_fingerprint": "7f7dd1cf71f6d2863e8171302bbd54bc83b6023302a919690843649f85c6d82e",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "99882c3397b98a8d4499f1e442b13ea70480a5b9822b29d4c33d69667b0a3a44",
+      "cooking_tips": [
+        "青瓜拍裂後切成一口大小，凹裂面較易拌到醬汁，不需先敲成碎蓉。",
+        "蒜、檸檬汁與生抽先拌勻再加青瓜；冷藏入味，避免在室溫長時間醃放。"
+      ],
+      "pairing_suggestions": [
+        "可配「孜然香辣烤豆腐」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": [
+        {
+          "title": "食物安全中心：烹煮及翻熱",
+          "url": "https://www.cfs.gov.hk/tc_chi/trade_zone/safe_kitchen/Cooking_and_reheating.html"
+        }
+      ],
+      "served_cold": true
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "7f7dd1cf71f6d2863e8171302bbd54bc83b6023302a919690843649f85c6d82e",
+      "cooking_tips": [
+        "青瓜用刀背輕拍微裂比用刀平切更易「掛汁」，因為凹凸紋理能鎖住蒜蓉與麻油，又不會像切薄片般一醃就軟塌。",
+        "先在碗底把糖徹底溶於生抽與檸檬汁才下青瓜，既避免糖粒黏在局部過甜，也能減少大力攪拌把青瓜弄出水。",
+        "冷菜不會經過加熱殺菌，務必用即食專用乾淨砧板與刀具處理青瓜及蒜頭，拌好後放雪櫃冷藏並當餐食完。",
+        "配搭香煎雞胸或煎魚等需要顧鑊的主菜時，可趁醃肉空檔先拌好青瓜入雪櫃，免佔爐頭又令整餐冷熱有層次。"
+      ],
+      "pairing_suggestions": [
+        "可配「孜然香辣烤豆腐」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": [
+        {
+          "title": "食物安全中心：烹煮及翻熱",
+          "url": "https://www.cfs.gov.hk/tc_chi/trade_zone/safe_kitchen/Cooking_and_reheating.html"
+        }
+      ],
+      "served_cold": true
+    }
+  },
+  {
+    "id": "2efb4c55-8fd2-466a-9135-eadd27af16b7",
+    "slug": "braised-eggplant",
+    "name": "蒜香炆茄子",
+    "method": "braised",
+    "meal_role": "veg_side",
+    "selection_reason": "首頁 `example-5` 第 3 日配菜，示範只用 2 茶匙食油炆出軟滑茄子（並標註近重複頁 `garlic-eggplant` 為合併候選）。",
+    "old_description": "茄子炆至軟身，拌上蒜蓉豉油汁。",
+    "new_description": "180克茄子切條以僅2茶匙食油先中火炒軟再下蒜蓉與生抽，藉少量選配清水加蓋中小火燜透收汁，毋須走油過炸亦能做到軟嫩入味不油膩。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "160c2f53-570b-4264-ac1a-781b5b04fc90",
+        "name": "茄子",
+        "quantity": 180,
+        "unit": "g",
+        "note": "切條",
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 40,
+        "unit": "ml",
+        "note": "炆煮時加入",
+        "optional": true
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": "平衡味道",
+        "optional": true
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 2,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "茄子切條，蒜頭切碎。",
+        "text": "茄子180克洗淨去蒂切成約手指粗長條（切後盡快下鑊減少氧化變黑）；蒜頭1瓣拍碎切蓉。"
+      },
+      {
+        "step_no": 2,
+        "old": "鑊中加入食油2茶匙，中火將茄子炒至略軟。",
+        "text": "炒鑊加入食油2茶匙以中火加熱，倒入茄子條耐心翻炒約2至3分鐘至表面微軟、略見焦邊。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入蒜蓉炒香。",
+        "text": "見茄子開始轉軟後才下蒜蓉同炒約20秒出香，避免蒜蓉從頭跟茄子乾炒至發苦。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入生抽1茶匙；如選用糖，加入半茶匙；如選用清水，可按需要加入最多40毫升。",
+        "text": "淋入生抽1茶匙，如想味道更圓潤可加選配糖半茶匙，再視鑊內乾濕倒入選配清水（最多40毫升）助蒸氣均勻透芯。"
+      },
+      {
+        "step_no": 5,
+        "old": "加蓋中小火炆 3 至 4 分鐘至茄子完全軟身。",
+        "text": "隨即加蓋轉中小火燜煮約3至4分鐘，途中輕推一次防黏底，至茄子條用筷子輕夾即變軟透心。"
+      },
+      {
+        "step_no": 6,
+        "old": "開蓋收汁，炒勻後即可上碟。",
+        "text": "打開鑊蓋轉中大火兜炒約30秒將餘汁收至微亮掛身即可上碟，不必額外補油追求酒樓油亮感。"
+      }
+    ],
+    "old_fingerprint": "bac286fead9e112a3ce6f78630ad356322285f3b5246189600d9bed2900cab72",
+    "new_fingerprint": "4ed25673a301cfee9765e3f02bf83e911ab00a7431ef975f0e28216ab9dd65a9",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "bac286fead9e112a3ce6f78630ad356322285f3b5246189600d9bed2900cab72",
+      "cooking_tips": [
+        "茄子先炒略軟再下蒜，避免蒜蓉跟整段炆煮一起先炒焦。",
+        "選配糖與最多40毫升清水按需要用，茄子軟後略收汁，不額外淋油去追求油亮。"
+      ],
+      "pairing_suggestions": [
+        "可配「豆腐雞蛋白菜卷」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "4ed25673a301cfee9765e3f02bf83e911ab00a7431ef975f0e28216ab9dd65a9",
+      "cooking_tips": [
+        "家常煮茄子只用2茶匙油的關鍵是「靠蒸氣燜軟」而非猛加油：先中火乾炒逼走部分水氣，再灒少量選配水加蓋燜3至4分鐘就會非常軟滑。",
+        "蒜蓉一定要等茄子略軟後才落鑊，如果一開始就爆香蒜蓉再炒茄子數分鐘，蒜粒很容易燒焦變黑。",
+        "茄子切條粗幼要相若，過粗的長條中間難以在4分鐘內軟透，過細又易燜糊成泥。",
+        "若想在茄子煮好後帶少許紫亮色澤，加蓋燜煮時盡量不要頻頻揭蓋降溫，讓蒸氣一次過把茄子燜透。"
+      ],
+      "pairing_suggestions": [
+        "可配「豆腐雞蛋白菜卷」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "ff2d0784-7319-443f-b455-15768b76df4d",
+    "slug": "tomato-braised-fish-fillet",
+    "name": "茄汁煮魚柳",
+    "method": "braised",
+    "meal_role": "protein_main",
+    "selection_reason": "首頁 `example-7` 第 2 日主菜，主打鮮番茄加洋蔥煮嫩滑急凍魚柳，酸甜開胃適合大人小朋友撈飯。",
+    "old_description": "番茄酸甜開胃，魚肉吸滿醬汁。",
+    "new_description": "先用1茶匙油把洋蔥絲與120克鮮番茄炒至軟爛出汁，再調入番茄醬與清水煮成酸甜濃汁，輕放150克抹乾魚柳件中小火浸熟，魚肉完整嫩滑不散碎。",
+    "expected_ingredients": [
+      {
+        "id": "0f1b69fe-8b1a-4177-a591-2ff35edea075",
+        "name": "洋蔥",
+        "quantity": 50,
+        "unit": "g",
+        "note": "切絲",
+        "optional": false
+      },
+      {
+        "id": "465f630f-96f1-4f3a-9dc8-c2d10aa8f40b",
+        "name": "番茄醬",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 30,
+        "unit": "ml",
+        "note": "步驟已使用的煮食水；按材料表總量分配，不另計浸洗或倒走的汆水",
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "9f0a4273-9e3e-4ddf-86f9-7d039acbee58",
+        "name": "番茄",
+        "quantity": 120,
+        "unit": "g",
+        "note": "切件",
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "e4a95906-8f8d-48fb-b53b-afb96422deee",
+        "name": "魚柳",
+        "quantity": 150,
+        "unit": "g",
+        "note": "切件",
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "魚柳切件並抹乾，番茄切件，洋蔥切絲。",
+        "text": "急凍魚柳150克提前於雪櫃保鮮格徹底解凍，用廚房紙完全吸乾表面水分後切成約3厘米均勻厚件；番茄120克切角，洋蔥50克切絲。"
+      },
+      {
+        "step_no": 2,
+        "old": "平底鑊加入 1 茶匙油，中火炒香洋蔥。",
+        "text": "平底鑊下食油1茶匙以中火加熱，先炒洋蔥絲約2分鐘至轉半透明帶甜香。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入番茄炒 2 至 3 分鐘至出汁。",
+        "text": "加入鮮番茄件中火翻炒約2至3分鐘，用鑊鏟輕壓番茄果肉幫助釋出天然茄汁。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入番茄醬約 1 湯匙、糖少許和 2 湯匙水拌勻。",
+        "text": "調入番茄醬1湯匙、糖1茶匙及清水30毫升（2湯匙）拌勻煮滾，調成微稠酸甜茄底。"
+      },
+      {
+        "step_no": 5,
+        "old": "放入魚柳，轉中小火煮 5 至 6 分鐘。",
+        "text": "轉中小火後單層平鋪放入魚柳件，輕輕將茄汁舀淋在魚面（避免用鑊鏟來回大力翻炒弄碎魚肉），加蓋煮約5至6分鐘。"
+      },
+      {
+        "step_no": 6,
+        "old": "魚柳熟透、醬汁微稠後即可上碟。",
+        "text": "用筷子或叉輕撥最厚魚塊確認中心已轉全白不透明、容易分瓣熟透，待醬汁微稠掛身即連汁輕托上碟。"
+      }
+    ],
+    "old_fingerprint": "d48051e7743255ef55c5c38e27a346b8ad61e21d5a117a09d91151127d952f40",
+    "new_fingerprint": "a6e3e99b2e8d953c9a56d885561ae92d1b18c36521b5b62f6ad6620cfa36457d",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "d48051e7743255ef55c5c38e27a346b8ad61e21d5a117a09d91151127d952f40",
+      "cooking_tips": [
+        "番茄先炒出汁再放魚，魚柳切成相若厚度，避免薄片散爛而厚件仍生。",
+        "魚柳入汁後輕推並煮至中心熟透，不因茄汁變濃就提早關火。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒菜心」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "a6e3e99b2e8d953c9a56d885561ae92d1b18c36521b5b62f6ad6620cfa36457d",
+      "cooking_tips": [
+        "魚柳切件必須保持厚度相若且入汁後切忌大力翻炒：單層排進微滾茄汁中加蓋燜煮，最後輕托上碟就能保留完整魚塊。",
+        "鮮番茄必須先炒至出汁並略微壓軟才下番茄醬與水，這樣做出來的茄汁才有自然果香，不會只剩生硬茄膏酸味。",
+        "如果買到的魚柳本身帶較多水分，解凍後一定要徹底印乾才入鍋，否則魚水滲進茄汁會令醬汁變稀且帶腥氣。",
+        "切忌只見鍋邊茄汁收稠就提早關火：厚身魚柳中心仍可能半生，必須撥開最厚處確認魚肉全白熟透才起鍋。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒菜心」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "0084b56c-e61d-46fb-9e5d-5482b3ca56e6",
+    "slug": "poached-shrimp",
+    "name": "白灼蝦",
+    "method": "boiled",
+    "meal_role": "protein_main",
+    "selection_reason": "首頁 `example-4` 第 5 日主菜，經典粵式零油煙海產主菜，補充去腥、熟度判別與冰水衛生細節。",
+    "old_description": "白灼蝦鮮甜清爽，做法簡單快捷。",
+    "new_description": "180克鮮蝦以薑片、蔥段及少許鹽滾出清香灼水，水大滾落蝦煮至捲曲變紅再多煮約30秒確保中心熟透，彈牙鮮甜且13分鐘即成零油煙主菜。",
+    "expected_ingredients": [
+      {
+        "id": "1339d636-b7d2-4d77-b32d-bf6a8f2a5fec",
+        "name": "蔥",
+        "quantity": 0.5,
+        "unit": "stick",
+        "note": "切段",
+        "optional": false
+      },
+      {
+        "id": "45fb9a79-6135-4bdc-899b-69f97c791e36",
+        "name": "蝦",
+        "quantity": 180,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 500,
+        "unit": "ml",
+        "note": "白灼用",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "97bfe128-a7b7-4b58-89fb-caa68463405a",
+        "name": "薑",
+        "quantity": 2,
+        "unit": "slice",
+        "note": "切片",
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "鮮蝦沖洗乾淨，如有蝦腸可先挑走。",
+        "text": "鮮蝦180克以流動清水沖洗乾淨，可剪去長鬚並從蝦背第二節輕挑出泥腸（保留蝦殼能鎖住鮮甜與水分）。"
+      },
+      {
+        "step_no": 2,
+        "old": "煲中加入足夠清水，放入薑片、蔥段和鹽少許。",
+        "text": "湯鍋倒入白灼用清水500毫升，放入薑2片、蔥半條切段及鹽半茶匙，開大火煮至水面大滾並飄出薑蔥清香。"
+      },
+      {
+        "step_no": 3,
+        "old": "水滾後加入蝦，保持中大火煮至蝦身轉紅。",
+        "text": "保持中大火一次倒入鮮蝦，輕推一下讓每隻蝦均勻浸入滾水並迅速重新滾起。"
+      },
+      {
+        "step_no": 4,
+        "old": "蝦捲曲並完全轉色後再煮約 30 秒即可撈起。",
+        "text": "待蝦身全數轉紅並自然捲成弧形後，繼續滾約30秒至厚肉處（蝦頭後方第一節）中心轉完全不透明白色，隨即撈起免過熟變老。"
+      },
+      {
+        "step_no": 5,
+        "old": "瀝乾後上碟，可配生抽或少量豉油作蘸汁。",
+        "text": "用隔篩徹底瀝乾蝦身熱水後盛碟；如另配生抽或薑蔥熟油作蘸汁，須留意額外蘸料不計入基本材料與營養。"
+      },
+      {
+        "step_no": 6,
+        "old": "如想口感更爽，可撈起後快速過冰水 10 秒再瀝乾。",
+        "text": "若偏愛更彈牙爽口口感，可於確認全熟撈起後，放入乾淨容器的可飲用冰水中急凍降溫約10秒即瀝乾上碟。"
+      }
+    ],
+    "old_fingerprint": "c913be636961dbe3407de9f308cb57270389af6c950a5f05d8d1441bf81de175",
+    "new_fingerprint": "d403c3476a50a1e5ee1dbce2701079bba9440eb2c6c33896ab559a915708d09e",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "c913be636961dbe3407de9f308cb57270389af6c950a5f05d8d1441bf81de175",
+      "cooking_tips": [
+        "蝦放入滾水後仍要煮至中心熟透，轉紅或捲曲不單獨作為安全終點。",
+        "若選冰水降溫，使用可飲用水及乾淨器具；另配豉油蘸汁不屬基本材料與營養。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒菜心」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "d403c3476a50a1e5ee1dbce2701079bba9440eb2c6c33896ab559a915708d09e",
+      "cooking_tips": [
+        "白灼蝦要「大滾水落蝦」才不會令鮮味流失變粉，同時必須先讓薑片、蔥段與鹽在水中滾出味再放蝦，去腥效果明顯得多。",
+        "切忌一見蝦殼剛變紅便馬上熄火：大隻蝦的厚背肉中心可能仍呈半透明生肉，須多煮約30秒並確認最厚肉位完全不透明才算熟透。",
+        "若採用撈起過冰水10秒令蝦肉更爽脆，務必使用可飲用冷開水及食安潔淨冰塊與容器，切勿用生自來水沖熟蝦。",
+        "白灼蝦只需13分鐘且零油煙，與炒菜或涼拌菜搭配時，可先炒好或備好配菜，最後才灼蝦，熱食或微涼食都鮮甜。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒菜心」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "558fef74-be29-4855-bccb-93acc122c593",
+    "slug": "minced-pork-vermicelli-pot",
+    "name": "肉碎粉絲煲",
+    "method": "braised",
+    "meal_role": "protein_main",
+    "selection_reason": "首頁 `example-4` 第 6 日主菜，深受歡迎的下飯煲仔家常菜，重點補齊粉絲浸軟與吸汁防黐底比例。",
+    "old_description": "肉碎粉絲煲粉絲吸滿肉汁，非常惹味下飯。",
+    "new_description": "100克豬肉碎與蒜蓉炒香後以生抽、蠔油、糖及180毫升清水煮成濃香肉汁，加入浸軟的40克綠豆粉絲中小火吸汁燜透，粉絲爽滑惹味、濕潤不糊底。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "1339d636-b7d2-4d77-b32d-bf6a8f2a5fec",
+        "name": "蔥",
+        "quantity": 0.5,
+        "unit": "stick",
+        "note": "切粒",
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "切蓉",
+        "optional": false
+      },
+      {
+        "id": "2f4d5e84-54d2-463c-ab9c-5dba3c256d32",
+        "name": "乾綠豆粉絲",
+        "quantity": 40,
+        "unit": "g",
+        "note": "浸軟；重量為未浸泡乾粉絲",
+        "optional": false
+      },
+      {
+        "id": "2f6d0c92-bdd7-4a24-b5ac-81f856a681e8",
+        "name": "蠔油",
+        "quantity": 1,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 180,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "9b5439a0-9093-490a-b5e3-c82dfd604f2c",
+        "name": "麻油",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "cccf2c3e-519a-4a44-a364-f92d5874e010",
+        "name": "豬肉碎",
+        "quantity": 100,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "粉絲用水浸軟後剪短；蒜頭切蓉，蔥切粒。",
+        "text": "乾綠豆粉絲40克（未浸泡乾重）以室溫水浸軟約10至15分鐘，瀝乾後用乾淨剪刀剪成約10至12厘米段（方便夾取及均勻吸汁）；蒜頭1瓣切蓉，蔥半條切粒。"
+      },
+      {
+        "step_no": 2,
+        "old": "鑊中加入食油，中火爆香蒜蓉。",
+        "text": "深炒鑊或煲仔加入食油1茶匙，中火慢爆蒜蓉約20秒出香。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入豬肉碎炒散，炒至完全轉色。",
+        "text": "加入豬肉碎100克轉中大火快速撥散翻炒至粒粒分開、表面完全轉白定形（勿留成大塊生肉團）。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入生抽、蠔油、糖和水，煮滾成肉汁。",
+        "text": "調入生抽1湯匙、蠔油1湯匙、糖半茶匙及清水180毫升拌勻煮滾，試一下肉汁味道使其成為均勻鹹鮮汁底。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入粉絲，中小火煮 5 至 6 分鐘至粉絲吸汁變軟。",
+        "text": "投入瀝乾的粉絲，轉中小火加蓋或半蓋煮約5至6分鐘，最後2分鐘要勤用筷子輕輕挑翻鍋底，讓粉絲均勻吸汁且防黏底。"
+      },
+      {
+        "step_no": 6,
+        "old": "加入麻油和蔥粒拌勻，粉絲濕潤但不水汪汪即可。",
+        "text": "確認豬肉碎全熟、粉絲軟滑透心且鍋內仍保留少許濕潤肉汁時，拌入麻油半茶匙與蔥粒兜勻立即上碟。"
+      }
+    ],
+    "old_fingerprint": "663f2740edb5940411c966397c34cf0f61eeb1cc3606624594faa16fe6d9e2e3",
+    "new_fingerprint": "04d9f8a734d80fa9978820aa9972c7340ee320542f4e5d144fe26cc17364c542",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "663f2740edb5940411c966397c34cf0f61eeb1cc3606624594faa16fe6d9e2e3",
+      "cooking_tips": [
+        "粉絲浸軟後仍要在肉汁內煮透，吸到汁便開始留意鍋底，避免一下收乾黏底。",
+        "肉碎先炒散並繼續煮熟；粉絲保持濕潤便可，不用追求完全乾身。"
+      ],
+      "pairing_suggestions": [
+        "這道菜已有乾綠豆粉絲，可配「蒜蓉西蘭花」；其他主食按整餐份量安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "04d9f8a734d80fa9978820aa9972c7340ee320542f4e5d144fe26cc17364c542",
+      "cooking_tips": [
+        "粉絲吸汁速度非常快而且離火後還會繼續吸水：見到鍋內尚留少許肉汁、粉絲微濕潤便要馬上關火起鍋，否則上枱數分鐘就變乾結成一團。",
+        "浸軟的粉絲務必先用剪刀剪兩三刀，不但下鑊後較易與肉碎炒勻，吃的時候亦不會整團拉起拉不開。",
+        "40克是指未浸泡的乾粉絲重量；若用熱水急浸太久容易爛身，改用室溫水浸至可折彎但仍帶少許彈性，再入肉汁煮5至6分鐘最爽彈。",
+        "粉絲本身已有澱粉飽肚感，配餐時可相應減少白飯份量，並配一道清淡炒蔬菜（如香煎杏鮑菇或清炒菜心）平衡蠔油鹹香。"
+      ],
+      "pairing_suggestions": [
+        "這道菜已有乾綠豆粉絲，可配「蒜蓉西蘭花」；其他主食按整餐份量安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "e383cfeb-cba5-46c0-a82d-4d9960433ad7",
+    "slug": "garlic-chicken-pasta",
+    "name": "蒜香雞肉意粉",
+    "method": "boiled",
+    "meal_role": "complete_meal",
+    "selection_reason": "實用指南（`practicalExamples.ts`）主打一人完整主食範例，補齊煮粉水乳化、分次用油與蒜片控火技巧。",
+    "old_description": "雞肉與意粉拌炒，蒜香突出，簡單飽肚。",
+    "new_description": "100克乾意粉煮至微帶咬口並留起煮麵水，120克雞胸片先以一半橄欖油煎熟盛起，再用餘油小火慢爆蒜片並藉煮麵水乳化拌勻，簡單卻蒜香濃郁不乾結。",
+    "expected_ingredients": [
+      {
+        "id": "00edb920-239a-44d1-84bc-d182a230d6c9",
+        "name": "橄欖油",
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 3,
+        "unit": "clove",
+        "note": "切片",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "c45aba2b-3e66-4697-a6e4-869636b2a759",
+        "name": "意粉",
+        "quantity": 100,
+        "unit": "g",
+        "note": "重量為未煮乾意粉",
+        "optional": false
+      },
+      {
+        "id": "c8ab2483-73dd-488c-b2ca-75ef594b0136",
+        "name": "黑胡椒",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd41a640-0806-4003-8a40-9a25a3a8dc9d",
+        "name": "雞胸肉",
+        "quantity": 120,
+        "unit": "g",
+        "note": "切片",
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "煲滾水後加少量鹽，放入意粉按包裝時間煮熟，保留 2 湯匙煮麵水。",
+        "text": "深鍋煲滾充足清水（可從材料表的鹽半茶匙中撥取一小撮落煮麵水），放入乾意粉100克按包裝建議時間少1分鐘煮至微彈牙，撈起前務必留起2湯匙煮麵水備用。"
+      },
+      {
+        "step_no": 2,
+        "old": "雞肉切片，用鹽少許和黑椒少許調味。",
+        "text": "煮意粉同時將雞胸肉120克逆紋切約5毫米均勻薄片，抹乾表面水分後拌入部分鹽及黑胡椒略醃（所有鹽與黑椒按全份量分配，切勿重複加倍）。"
+      },
+      {
+        "step_no": 3,
+        "old": "平底鑊加入一半橄欖油，中火煎熟雞肉，先盛起。",
+        "text": "平底鑊下第一半橄欖油（約3/4湯匙），中火燒熱後單層放入雞片每面煎約1.5至2分鐘至完全熟透、中心無粉紅色，先盛起備用免回鑊炒老。"
+      },
+      {
+        "step_no": 4,
+        "old": "同鑊加入餘下橄欖油和蒜片，小火炒香30秒。",
+        "text": "原鑊調至細火加入餘下一半橄欖油及3瓣蒜片，慢慢爆香約30至45秒至蒜片邊緣剛呈微金黃即停火或落粉（大火極易令蒜片焦苦）。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入意粉和少量煮麵水拌勻。",
+        "text": "立即倒入煮熟意粉與留起的2湯匙煮麵水，轉中小火快速兜勻約30至60秒，讓橄欖油與含澱粉的煮麵水乳化成微亮薄汁包住每條意粉。"
+      },
+      {
+        "step_no": 6,
+        "old": "放回雞肉，加入黑椒少許，拌勻即可。",
+        "text": "放回已煎熟雞胸片及餘下鹽與黑胡椒兜勻翻熱至熱透，試味後趁熱上碟。"
+      }
+    ],
+    "old_fingerprint": "8cd6df878f0a143072bd406170804611402e727b6ee8e55b778eb9272eb990ba",
+    "new_fingerprint": "f44cc027a707298e806aa07611effa2ded01ff5c0ee61c8b6a7c355eab65dd1b",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "8cd6df878f0a143072bd406170804611402e727b6ee8e55b778eb9272eb990ba",
+      "cooking_tips": [
+        "雞胸先煎熟盛起，蒜片用原鑊餘下油以小火炒香，不陪雞肉全程大火煎。",
+        "煮粉水預留兩湯匙按需要調汁，所有鹽與黑胡椒按全份量分配，不在每段重複加。"
+      ],
+      "pairing_suggestions": [
+        "本餐已包含主食，可配「清炒菜心」；飯麵不必重複加一份。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "f44cc027a707298e806aa07611effa2ded01ff5c0ee61c8b6a7c355eab65dd1b",
+      "cooking_tips": [
+        "煮意粉留下的2湯匙煮麵水含天然澱粉，是免忌廉蒜香意粉不乾柴的靈魂：與橄欖油在鑊中快速兜勻，就能形成順滑掛麵的蒜油乳化汁。",
+        "雞胸肉切片要先用一半橄欖油煎熟盛起，再調細火落餘油爆蒜片；若把蒜片與雞肉同煎，雞肉剛熟時蒜片早已變黑發苦。",
+        "意粉比包裝時間早約1分鐘撈出再入鑊與煮麵水同兜，既不易煮成軟糊，又能令意粉芯吸進蒜油香氣。",
+        "這道已含100克意粉與120克雞胸肉屬完整一人餐，只須配一道快手蔬菜或涼拌番茄即可成餐，不必再另加澱粉主食。"
+      ],
+      "pairing_suggestions": [
+        "本餐已包含主食，可配「清炒菜心」；飯麵不必重複加一份。"
+      ],
+      "references": []
+    }
+  }
+]
