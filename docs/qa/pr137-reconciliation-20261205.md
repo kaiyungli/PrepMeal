@@ -1,0 +1,20 @@
+# PR #137 reconciliation — 2026-12-05
+
+Base reviewed: main `a9ecec51010a26bc48dc524f98885c5378919a7e`. Source PR #137 (38 files) and original branch stay intact; no merge, production deployment or database writes.
+
+| Original feature / file family | Current main review and disposition |
+|---|---|
+| Local calendar date (#111): normalizePlanForSave, saveGeneratedPlan, localCalendarDate, tests | Superseded: both save paths call existing localDateISO in dateUtils.js; current midnight regression exists. Do not add duplicate helper. |
+| Per-recipe shopping amount, shared progress: ShoppingListV2, mappers/types, recipeQuantities | Current main shows per-recipe demand and uses shared master purchased state. Retain newer UI and stricter identity matching; fix only known identity/measurement mismatch (volume and spoons share safe conversion family in actual shared calculator). |
+| Saved-plan byRecipe identity | Current hook still discards recipeId. Preserve real ID when present; legacy payload without ID retains prior behavior. |
+| Per-occurrence saved portions and API | Current shopping-list API accepts recipeServings and existing saved-plan path passes actual portions with tests. Do not replay old monolithic API or weaken visibility/ownership logic. |
+| Plain water, fixed-ratio labels | Superseded by calculateShoppingList.server.ts, with current tests. Keep existing conversion semantics. |
+| Optional ingredient selections (#111) | Current retained callbacks merge stale render snapshots. Port only latest-snapshot merge, preserving account-scoped local storage and memory fallback. Add consecutive-write and storage-failure regressions. |
+| Legacy URLs (#110) | Still missing. Read-only live check: all 11 targets exist and are public; no source slug exists. Keep these mappings separate from the 100 deployed rename transaction entries. Use existing runtime 308 guard only after old slug is absent and verified target is public; do not add unconditional Next config redirects. Existing dynamic guides preserved; mismatched baby-bok-choy-soup not mapped. |
+| Ribeye ingredient category | Already applied: live read-only check returns shopping_category=meat_seafood, category=meat_seafood. No migration/replay. |
+| Food storage/cooked rice guidance | Current published guide and meal-plan example provide buying/storage guidance; no stale storage-specific shopping modal port. Existing recipe storage instructions preserved. |
+| Lunchbox mode: workweek.ts, preference/draft/controller/filter/settings/save/shopping service | Missing as live feature. Original hard-coded 11-slug list includes renamed recipe(s), and applies one global filter to every day/slot while only the first n-1 dinners need next-day portions. Existing current generation semantics, lock/replacement, draft transfer and home-entry interactions materially changed. Do not restore old branch blindly. Requires separately agreed modern eligibility and UI design with explicit per-day/per-dish quantities, valid locked slots and save/shopping parity. |
+| Two-trip planner: batchQuantities / UI / preferences | Missing as interactive feature. Existing five-day sample calculates two trips as a public guide but is not a user planner. Original client code apportions grouped recipe amounts using shares and old unit families; current shared server calculator is stronger. Rebuild against actual per-occurrence IDs and quantities, ideally run same calculator separately per trip, not proportional arithmetic of already-merged display rows or package-leftover guesses. |
+| Old docs/SQL/tests/config | Preserve original branch as historical evidence. Port only live compatible regressions; no database write, no original branch rewrite, no reverted layout. Remaining lunch and shopping-trip features are not claimed shipped. |
+
+This replacement is deliberately narrower than #137. Keep original #137 open/on hold until the user decides whether to commission a new lunch/two-trip implementation or archive the old work. No new functionality is represented as complete without testing.

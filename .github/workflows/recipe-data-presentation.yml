@@ -3,6 +3,14 @@ on:
   pull_request:
     paths:
       - 'src/features/recipes/**'
+      - 'src/pages/recipes/**'
+      - 'src/features/shopping-list/**'
+      - 'src/features/plans/hooks/useSavedPlanShoppingList.ts'
+      - 'src/constants/legacyRecipeRedirects.ts'
+      - 'tests/recipeSlugRedirect.runtime.test.tsx'
+      - 'tests/recipeQuantities.test.ts'
+      - 'tests/optionalShoppingChoices.test.ts'
+      - 'tests/legacyRecipeRedirects.test.ts'
       - 'src/components/RecipeDetail*'
       - 'src/components/RecipeProvenance.tsx'
       - 'src/lib/recipeServings.ts'

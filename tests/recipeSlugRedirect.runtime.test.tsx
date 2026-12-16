@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getRedirectStatus } from 'next/dist/lib/redirect-status';
+import { LEGACY_RECIPE_REDIRECTS } from '@/constants/legacyRecipeRedirects';
 import { RECIPE_SLUG_RENAMES } from '@/constants/recipeSlugRenames';
 
 const loadRecipeDetailMock = vi.hoisted(() => vi.fn());
@@ -32,6 +33,27 @@ describe('recipe page for an old slug', () => {
       expect(getRedirectStatus(result.redirect!)).toBe(308);
       expect(loadRecipeDetailMock.mock.calls.map(([slug]) => slug)).toEqual([from, to]);
     }
+  });
+
+  it('redirects all 11 retired recipe URLs via the guarded public target lookup', async () => {
+    for (const [from,to] of Object.entries(LEGACY_RECIPE_REDIRECTS)) {
+      loadRecipeDetailMock.mockReset().mockResolvedValueOnce(missing)
+        .mockResolvedValueOnce({recipe:{id:'r',slug:to},error:null});
+      const result=await getStaticProps({params:{id:from}});
+      expect(result).toEqual({redirect:{destination:`/recipes/${encodeURIComponent(to)}`,permanent:true},revalidate:300});
+      expect(getRedirectStatus(result.redirect!)).toBe(308);
+      expect(loadRecipeDetailMock.mock.calls.map(([slug])=>slug)).toEqual([from,to]);
+    }
+  });
+  it('does not override a currently public retired-source slug or redirect to a missing target', async () => {
+    loadRecipeDetailMock.mockResolvedValueOnce({recipe:{id:'r',slug:'wood-ear-salad'},error:null});
+    expect(await getStaticProps({params:{id:'wood-ear-salad'}})).toMatchObject({props:{recipe:{slug:'wood-ear-salad'}}});
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
+    loadRecipeDetailMock.mockReset().mockResolvedValueOnce(missing).mockResolvedValueOnce(missing);
+    expect(await getStaticProps({params:{id:'wood-ear-salad'}})).toEqual(notFound);
+    loadRecipeDetailMock.mockReset().mockResolvedValueOnce(missing);
+    expect(await getStaticProps({params:{id:'baby-bok-choy-soup'}})).toEqual(notFound);
+    expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
   });
 
   it('serves the old slug unchanged before the database rename, without a target query', async () => {

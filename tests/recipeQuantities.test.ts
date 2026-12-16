@@ -4,6 +4,9 @@ const row = (ingredientId: string | null, unit: string, name = '蒜頭') => ({ i
 it('matches fixed-ratio units but keeps density and count conversions separate', () => {
   expect(sameGrocery(row('a', 'g'), row('a', 'kg'))).toBe(true);
   expect(sameGrocery(row('a', 'tbsp'), row('a', 'tsp'))).toBe(true);
+  expect(sameGrocery(row('a', 'ml'), row('a', '茶匙'))).toBe(true);
+  expect(sameGrocery(row('a', 'l'), row('a', 'tbsp'))).toBe(true);
+  expect(sameGrocery(row('a', 'ml'), row('a', 'g'))).toBe(false);
   expect(sameGrocery(row('a', 'g'), row('a', 'clove'))).toBe(false);
   expect(sameGrocery(row('a', 'g'), row('b', 'g'))).toBe(false);
   expect(sameGrocery(row(null, 'g'), row('a', 'g'))).toBe(false);
