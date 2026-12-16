@@ -9,10 +9,10 @@ export default function MarketGuide({ recipes, examples = [] }: { recipes: Guide
     <GuideSection title="先訂餐單，再寫一張唔會買多嘅清單">
       <p className="mb-4">行街市同超市最易失手嘅位，係見到特價菜肉就買返屋企，結果放滿雪櫃諗唔到點夾。用<Link className="underline" href="/7-day-dinner-plan">一週晚餐計劃</Link>或<Link className="underline" href="/meal-plan-example">兩人五晚清單示例</Link>先排好菜式，再按下方方式合併重複食材同扣減屋企存貨，買返嚟幾乎件件用到清。</p>
       <GuideTable caption="兩人份材料合併核對示例" headers={['材料與跨晚用途', '兩人合計食譜用量', '出門前點樣對照買包裝']} rows={[
-        [<span key="onion"><ExampleLink examples={examples} slug="tomato-tofu-rice" />＋<ExampleLink examples={examples} slug="prepmeal-batch2-04" />＋<ExampleLink examples={examples} slug="vegetable-egg-fried-rice" />嘅洋蔥</span>, '100g＋80g＋80g＝260g', '一個中型洋蔥去皮淨重約 140 至 170g；買兩個細至中型已足夠，屋企已有一個就補買一個。'],
+        [<span key="onion"><ExampleLink examples={examples} slug="tomato-tofu-rice" />＋<ExampleLink examples={examples} slug="beef-onion-stir-fry" />＋<ExampleLink examples={examples} slug="vegetable-egg-fried-rice" />嘅洋蔥</span>, '100g＋200g＋80g＝380g', '一個中型洋蔥去皮淨重約 140 至 170g；買三個細至中型已足夠，屋企已有一個就補買兩個。'],
         [<span key="pasta"><ExampleLink examples={examples} slug="garlic-chicken-pasta" />＋<ExampleLink examples={examples} slug="garlic-butter-shrimp-pasta" />嘅意粉</span>, '200g＋180g＝380g 乾重', '超市常見包裝多為 450g 或 500g，買一包足以煮晒兩晚，唔使擔心剩太多開咗口嘅意粉。'],
-        ['三晚飯類所需白飯', '360g＋500g＋360g＝1,220g 熟飯', '清單顯示為熟飯參考重量，煮生米時約等於 500 至 550g 乾米（加水吸水後膨脹）。'],
-        ['肉類與海產（按晚次分購）', '星期一雞胸 240g；星期四蝦 240g', '分清鮮肉與急凍包：週初煮用冰鮮／鮮貨，週中後段煮揀急凍包返嚟直接入冰格，煮前解凍。'],
+        ['兩晚含飯食譜所需熟飯', '360g＋360g＝720g 熟飯（星期三牛肉炒洋蔥白飯另計）', '清單顯示為熟飯參考重量，兩晚約等於 300 至 330g 乾米；連同星期三白飯一併計，三晚合共約需 450 至 500g 乾米。'],
+        ['肉類與海產（按晚次分購）', '星期一雞胸 240g；星期三牛肉 240g；星期四蝦 240g', '分清鮮肉與急凍包：週初煮用冰鮮／鮮貨，週中後段煮揀急凍包返嚟直接入冰格，煮前喺雪櫃保鮮格解凍。'],
       ]} />
       <p className="mt-3">站內全部食譜都以 1 人份作基準（公式：1 人份用量 × 用膳人數）。網站購物清單會自動合併同單位食材；若同一食材涉及「隻／瓣」同「克」等不同計法，會分開行數顯示，避免錯誤估重。</p>
     </GuideSection>

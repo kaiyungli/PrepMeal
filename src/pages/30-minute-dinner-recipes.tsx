@@ -11,7 +11,7 @@ export default function QuickDinnerRecipes({ recipes, examples = [] }: { recipes
       <GuideTable caption="三款晚餐嘅時間前提" headers={['食譜', '原配方時間', '容易漏計嘅部分']} rows={[
         [<ExampleLink key="chicken" examples={examples} slug="garlic-chicken-pasta" />, <ExampleTiming key="ct" examples={examples} slug="garlic-chicken-pasta" />, '乾意粉煮熟需約 8 至 10 分鐘；雙爐可同時煮麵及煎雞，單爐則建議先煮麵留麵水再煎肉。'],
         [<ExampleLink key="tofu" examples={examples} slug="tomato-tofu-rice" />, <ExampleTiming key="tt" examples={examples} slug="tomato-tofu-rice" />, '材料寫熟白飯；若由生米開始煮起，須先計電飯煲約 25 至 35 分鐘煮飯時間。'],
-        [<ExampleLink key="beef" examples={examples} slug="prepmeal-batch2-04" />, <ExampleTiming key="bt" examples={examples} slug="prepmeal-batch2-04" />, '原配方為 1 人份，兩人用膳時將材料乘 2（牛肉約 170g、熟飯 500g）；薄切牛肉要提前喺雪櫃保鮮格解凍。'],
+        [<ExampleLink key="beef" examples={examples} slug="beef-onion-stir-fry" />, <ExampleTiming key="bt" examples={examples} slug="beef-onion-stir-fry" />, '原配方為 1 人份且不含飯，兩人用膳將材料乘 2（牛肉 240g、洋蔥 200g），白飯另計；薄切牛肉建議提前一晚喺雪櫃保鮮格解凍。'],
       ]} />
     </GuideSection>
     <GuideSection title="實際次序：兩人蒜香雞肉意粉">

@@ -26,9 +26,9 @@ export default function FrozenDefrostingGuide() {
               '務必放在有邊緣或有蓋的玻璃盒內，並擺於雪櫃最下層，防止解凍血水滴落下方蔬果或即食熟食。',
             ],
             [
-              '流動冷水解凍（放工應急）',
-              '將密封不漏水食物袋浸入流動冷水（約每 30 分鐘換凍水），薄片肉碎約 30 至 45 分鐘。',
-              '切勿用溫水或熱水浸泡；一定要確保包裝完全密封不進水，否則魚肉及肉碎吸水變淡且容易滋生細菌。',
+              '流動自來水解凍（放工應急）',
+              '將食材放入密封容器或完全密封不漏水食物袋，置於持續流動嘅自來水下解凍（唔好用靜止浸水或每半小時換水方式）；解凍後必須立即烹煮，切勿放回雪櫃留待翌日。',
+              '切勿用溫水或熱水，亦不建議用於供生吃或無須再煮嘅冷藏食物；解凍前後須徹底清潔鋅盆，確保包裝嚴密唔入水。',
             ],
             [
               '微波爐解凍功能（即時開煮）',
@@ -52,7 +52,7 @@ export default function FrozenDefrostingGuide() {
             <Link className="underline text-[#9B6035]" href="/recipes/garlic-chicken-wings">蒜香雞翼</Link>時皮面貼鑊先煎至金黃，逼出雞油更香口。
           </li>
           <li>
-            <strong>急凍豬肉碎</strong>：肉碎買返嚟最忌整大舊一嚿冷凍，中間解凍極慢。用保鮮袋裝起用筷子或手掌壓成約一厘米厚扁平片再凍，食前一晚放保鮮格或當晚隔袋冷水浸 20 分鐘已經全軟。蒸{' '}
+            <strong>急凍豬肉碎</strong>：肉碎買返嚟最忌整大舊一嚿冷凍，中間解凍極慢。用保鮮袋裝起用筷子或手掌壓成約一厘米厚扁平片再凍，食前一晚放保鮮格解凍，或當晚放入完全密封容器／保鮮袋置於持續流動自來水下解凍後立即下鍋烹煮。蒸{' '}
             <Link className="underline text-[#9B6035]" href="/recipes/steamed-pork-patty">蒸肉餅</Link>時，加入少許生粉同按順時針方向攪打至微微起膠吸足水分，唔單止去雪味，蒸好仲嫩滑；配豆瓣醬煮{' '}
             <Link className="underline text-[#9B6035]" href="/recipes/mapo-tofu">麻婆豆腐</Link>則可先白鑊或少油炒鬆逼乾多餘水氣再落醬炒香。
           </li>
@@ -62,7 +62,7 @@ export default function FrozenDefrostingGuide() {
       <GuideSection title="將解凍流程接落每週餐單：唔好等到肚餓先開雪櫃">
         <ul className="list-disc pl-5 space-y-2">
           <li><strong>「食完今晚就移下一晚」習慣</strong>：每日收碗後，順手將聽晚主菜從冰格移去雪櫃保鮮格盒內，完全唔使記住幾點鐘開工。</li>
-          <li><strong>未煮過切忌重新急凍</strong>：已完全解凍嘅生肉或魚柳若當晚臨時唔煮，一般可喺保鮮格保存 1 至 2 日（視包裝標示及衛生狀況），唔應放回冰格二次急凍令肉質纖維破損及增加衛生風險；若已徹底煮熟則可冷藏或分裝保留。</li>
+          <li><strong>非雪櫃解凍須立即煮，未煮過切忌重新急凍</strong>：按食安中心指引，凡使用流動自來水或微波爐等非雪櫃方式解凍嘅食材，解凍後應立即徹底煮熟食用，不應再放回雪櫃留待改日；只有全程喺 4°C 或以下雪櫃保鮮格內解凍嘅生肉或魚柳，若當晚臨時未煮方可一直留在雪櫃保鮮格按包裝指示短暫保存（一般約 1 至 2 日），且未煮前切勿放回冰格二次急凍；已徹底煮熟則可按食安建議冷藏保存。</li>
         </ul>
         <p className="mt-4 text-sm">可以參考<Link className="underline" href="/meal-plan-example">兩人五晚清單示例</Link>入面示範嘅跨晚解凍接力安排，同埋<Link className="underline" href="/hong-kong-market-shopping-guide">香港買餸與採購攻略</Link>點樣分袋放好雪櫃。</p>
       </GuideSection>

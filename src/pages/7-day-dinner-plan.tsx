@@ -7,8 +7,8 @@ import { ExampleLink, ExampleTiming, GuideTable } from '@/components/guides/Prac
 export default function SevenDayPlan({ recipes, examples = [] }: { recipes: GuideRecipe[]; examples?: PracticalRecipe[] }) {
   const days = [
     ['星期一', 'garlic-chicken-pasta', '乾意粉可即開即煮，唔需要提前預備熟飯；忙碌嘅星期一由熟悉快手菜起步最順手。'],
-    ['星期二', 'tomato-tofu-rice', '豆腐盒裝耐存幾日；洋蔥可一次買夠星期二、三所需重量，減少出門補貨。'],
-    ['星期三', 'prepmeal-batch2-04', '用薄切牛肉同小鍋煮，預早一晚將牛肉放保鮮格解凍，再核對味醂及清酒用量。'],
+    ['星期二', 'tomato-tofu-rice', '豆腐盒裝耐存幾日；洋蔥可一次買夠星期二、三、五所需重量，減少出門補貨。'],
+    ['星期三', 'beef-onion-stir-fry', '薄切牛肉快炒（兩人份牛肉 240g、洋蔥 200g，白飯另計）；預早一晚將牛肉放雪櫃保鮮格解凍。'],
     ['星期四', 'garlic-butter-shrimp-pasta', '沿用星期一買嘅乾意粉，口味轉海鮮牛油；急凍蝦前晚移到雪櫃解凍。'],
     ['星期五', 'vegetable-egg-fried-rice', '平日收尾菜式，用妥善冷藏保存嘅熟飯、蛋同耐放雜菜即可上碟。'],
     ['星期六', 'black-bean-steamed-pork-ribs', '週末時間充裕啲，電飯煲煮飯同時清蒸排骨，配清淡上湯娃娃菜就夠豐富。'],
@@ -44,7 +44,7 @@ export default function SevenDayPlan({ recipes, examples = [] }: { recipes: Guid
     </GuideSection>
     <GuideSection title="平日順手預留翌日帶飯份量">
       <p>星期日嘅炆煮菜（例如薯仔炆雞翼）或星期六嘅蒸菜特別適合做翌日午餐便當。如果想兩人晚餐順手多煮一人翌午份量，建議喺開飯前先用乾淨玻璃盒分裝預留份量並盡快放雪櫃冷藏，唔好等食剩先收起。</p>
-      <p className="mt-3">帶返公司要留意保冷與翻熱溫度：食物須於四小時內安全處理，運送過程保持 4°C 或以下，進食前徹底翻熱至中心溫度至少 75°C，並只翻熱一次。詳細安排見<Link className="underline" href="/workweek-lunchbox-prep-guide">上班族帶飯攻略</Link>。</p>
+      <p className="mt-3">帶返公司要留意「2 小時／4 小時法則」、保冷及翻熱溫度：熟食置於室溫（4°C 至 60°C）少於 2 小時可放雪櫃備用；置於室溫 2 至 4 小時只宜即時食用（不應再冷藏）；超過 4 小時應立即棄掉。已冷藏便當運送全程須保持 4°C 或以下（使用保溫袋配合至少兩個冷源），進食前徹底翻熱至中心溫度至少 75°C，並只翻熱一次。詳細安排見<Link className="underline" href="/workweek-lunchbox-prep-guide">上班族帶飯攻略</Link>。</p>
       <p className="mt-3 text-sm">參考：<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html">食安中心：處理剩餘食物</a>、<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/packed_meals.html">自備餐盒安全貼士</a>及<Link className="underline" href="/hong-kong-market-shopping-guide">香港買餸攻略</Link>。</p>
     </GuideSection>
     <GuideSection title="想加配「一鍋搞掂」嘅完整飯麵？">
