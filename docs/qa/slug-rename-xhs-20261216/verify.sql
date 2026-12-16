@@ -1,0 +1,42 @@
+-- Read-only. Covers public and private rows; run with a role that can see both.
+WITH expected(id,name,old_slug,new_slug) AS (VALUES
+('6d9a3e2d-31d9-4621-aef0-856038c1373b'::uuid,'黑椒牛肉片','black-pepper-beef-xhs','black-pepper-beef'),
+('b3d03435-db93-4196-bbdb-b93b73c14587'::uuid,'涼拌木耳','cold-black-fungus-xhs','cold-black-fungus'),
+('4bc7a1af-dce3-4ef5-9990-24d55a295d9c'::uuid,'涼拌秋葵','cold-okra-xhs','cold-okra'),
+('a9e4a872-b2b5-43b5-a267-538e9a798b62'::uuid,'涼拌海帶絲','cold-seaweed-xhs','cold-seaweed'),
+('52f80de1-87df-4e5d-9c12-184449419847'::uuid,'涼拌番茄','cold-tomato-xhs','cold-tomato'),
+('37560d69-a723-4bb3-91b4-0ded9a53eaac'::uuid,'粟米蛋花湯','corn-egg-drop-soup-xhs','corn-egg-drop-soup'),
+('7986fa4d-f3eb-4450-9e35-1f9a8ede379f'::uuid,'節瓜鹹蛋湯','fuzzy-melon-salted-egg-soup-xhs','fuzzy-melon-salted-egg-soup'),
+('feb53292-415f-4e28-ae83-2f21d6fcbddb'::uuid,'蒜香雞胸','garlic-chicken-xhs','garlic-chicken'),
+('34eabb40-e270-4f05-b2d1-2a045f4cd948'::uuid,'蒜蓉金針菇','garlic-enoki-xhs','garlic-enoki'),
+('13a6c777-fce5-4f8a-93d0-1dca46eb9caa'::uuid,'蒜蓉娃娃菜','garlic-napa-xhs','garlic-napa'),
+('68f1c838-ef2e-4b0b-8232-5df00bf84b81'::uuid,'蒜蓉豆苗','garlic-pea-shoots-xhs','garlic-pea-shoots'),
+('f7415cac-3de3-4217-8754-9fa36bfbb4ff'::uuid,'蒜香蝦仁','garlic-shrimp-xhs','garlic-shrimp'),
+('4b437b93-e3ec-4399-8f76-de6dac058eb7'::uuid,'海帶豆腐湯','kelp-tofu-soup-xhs','kelp-tofu-soup'),
+('5b4f8238-1df2-4521-878f-bb9ed73b19fa'::uuid,'韓式泡菜豆腐湯','kimchi-tofu-soup-xhs','kimchi-tofu-soup'),
+('9b57f597-db0f-4876-a085-d8c05f054ff7'::uuid,'味噌豆腐湯','miso-tofu-soup-xhs','miso-tofu-soup'),
+('86dd6cd9-46c7-431e-a671-5516b0558286'::uuid,'蠔油生菜','oyster-lettuce-xhs','oyster-lettuce'),
+('6570b737-3fbc-4670-956f-d0e52559fe11'::uuid,'香煎雞胸（簡易版）','pan-fried-chicken-breast-xhs','pan-fried-chicken-breast'),
+('eb7fb246-3225-4947-9710-a7f4cc47271d'::uuid,'香煎杏鮑菇','pan-fried-king-oyster-xhs','pan-fried-king-oyster'),
+('f6620034-a8ac-4cde-a116-c1ccfd3bfd15'::uuid,'蔥花煎蛋','scallion-omelette-xhs','scallion-omelette'),
+('bb378af9-9522-4588-b776-4bd3a9f246cc'::uuid,'紫菜蛋花湯','seaweed-egg-drop-soup-xhs','seaweed-egg-drop-soup'),
+('c5ba657e-15c2-4d48-9d33-bfc70ead04e9'::uuid,'菠菜豆腐湯','spinach-tofu-soup-xhs','spinach-tofu-soup'),
+('19ccf93b-df76-400a-b8a5-9fc4f9ccd25e'::uuid,'清炒芥蘭','stir-fried-gai-lan-xhs','stir-fried-gai-lan'),
+('083e9e5b-824b-4f63-acd9-7ac2fcdba8e2'::uuid,'照燒雞粒','teriyaki-chicken-cubes-xhs','teriyaki-chicken-cubes'),
+('03e3a194-18bc-41f3-bd5a-828e14114f09'::uuid,'番茄蛋花湯','tomato-egg-soup-xhs','tomato-egg-soup'),
+('116a305a-d4ad-48a8-8862-a5a467d0b914'::uuid,'番茄魚片湯','tomato-fish-fillet-soup-xhs','tomato-fish-fillet-soup'),
+('c09336c5-4868-4d6a-88e4-32313529d11d'::uuid,'酸辣薯仔絲','vinegar-potato-xhs','vinegar-potato'),
+('173c40bd-9160-4f28-a0bd-fce17bdb1058'::uuid,'白蘿蔔牛肉湯','white-radish-beef-soup-xhs','white-radish-beef-soup'),
+('8f02080a-b2a9-4700-b00b-d0f486ae0c29'::uuid,'冬瓜蝦米湯','winter-melon-dried-shrimp-soup-xhs','winter-melon-dried-shrimp-soup')
+)
+SELECT jsonb_build_object(
+  'checked_at',now(),
+  'bypasses_rls',(SELECT rolbypassrls OR rolsuper FROM pg_roles WHERE rolname=current_user),
+  'total_recipes',(SELECT count(*) FROM public.recipes),
+  'public_recipes',(SELECT count(*) FROM public.recipes WHERE is_public),
+  'old_rows',(SELECT count(*) FROM public.recipes r JOIN expected e ON r.id=e.id AND r.slug=e.old_slug),
+  'new_rows',(SELECT count(*) FROM public.recipes r JOIN expected e ON r.id=e.id AND r.slug=e.new_slug),
+  'missing_ids',(SELECT count(*) FROM expected e LEFT JOIN public.recipes r ON r.id=e.id WHERE r.id IS NULL),
+  'identity_or_visibility_mismatch',(SELECT count(*) FROM public.recipes r JOIN expected e ON r.id=e.id WHERE NOT r.is_public OR r.name IS DISTINCT FROM e.name),
+  'collisions',(SELECT count(*) FROM public.recipes r JOIN expected e ON r.slug=e.new_slug WHERE r.id<>e.id)
+) AS rename_state;

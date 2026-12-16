@@ -1,7 +1,7 @@
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { RECIPE_SLUG_RENAMES } from '@/constants/recipeSlugRenames';
+import { BATCH_SLUG_RENAMES } from '@/constants/recipeSlugRenames';
 
 const source = readFileSync('docs/qa/slug-rename-20261114/rename.sql', 'utf8');
 const report = JSON.parse(readFileSync('docs/qa/slug-rename-20261114/preflight.json', 'utf8'));
@@ -40,7 +40,7 @@ async function rejectsUnchanged(pattern: RegExp) {
 }
 
 it('uses the exact 100 deployed mappings and IDs, renames atomically, preserves other fields and safely reruns', async () => {
-  expect(Object.fromEntries(rows.map(r => [r.old_slug, r.new_slug]))).toEqual(RECIPE_SLUG_RENAMES);
+  expect(Object.fromEntries(rows.map(r => [r.old_slug, r.new_slug]))).toEqual(BATCH_SLUG_RENAMES);
   expect(new Set(rows.map(r => r.id)).size).toBe(100);
   const before = await state();
   const preflight = (await db.query<{ rename_state: Record<string, number> }>(verifySql)).rows[0].rename_state;

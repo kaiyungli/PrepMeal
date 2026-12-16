@@ -1,14 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { RECIPE_SLUG_RENAMES, canonicalRecipeSlug, findRecipeBySlug, slugAliases } from '@/constants/recipeSlugRenames';
+import {
+  BATCH_SLUG_RENAMES,
+  RECIPE_SLUG_RENAMES,
+  XHS_SLUG_RENAMES,
+  canonicalRecipeSlug,
+  findRecipeBySlug,
+  slugAliases,
+} from '@/constants/recipeSlugRenames';
 import { exampleSlugs, selectPracticalExamples } from '@/features/guides/practicalExamples';
 import { readFileSync } from 'node:fs';
 
 describe('recipe slug renames', () => {
-  it('maps only internal batch slugs to readable, unique, URL-safe slugs', () => {
+  it('maps only internal batch or -xhs slugs to readable, unique, URL-safe slugs', () => {
+    const batchEntries = Object.entries(BATCH_SLUG_RENAMES);
+    const xhsEntries = Object.entries(XHS_SLUG_RENAMES);
     const entries = Object.entries(RECIPE_SLUG_RENAMES);
-    expect(entries.length).toBe(100);
+    expect(batchEntries).toHaveLength(100);
+    expect(xhsEntries).toHaveLength(28);
+    expect(entries).toHaveLength(128);
+    for (const [from] of batchEntries) expect(from).toMatch(/^prepmeal-(25|batch[234])-/);
+    for (const [from, to] of xhsEntries) {
+      expect(from).toMatch(/-xhs$/);
+      expect(to).toBe(from.replace(/-xhs$/, ''));
+    }
     for (const [from, to] of entries) {
-      expect(from).toMatch(/^prepmeal-(25|batch[234])-/);
+      expect(from).toMatch(/^(prepmeal-(25|batch[234])-|.*-xhs$)/);
       expect(to).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(to).not.toMatch(/prepmeal|batch|xhs/);
       expect(RECIPE_SLUG_RENAMES[to]).toBeUndefined();
@@ -16,8 +32,10 @@ describe('recipe slug renames', () => {
     expect(new Set(entries.map(([, to]) => to)).size).toBe(entries.length);
   });
 
-  it('gives both spellings for renamed slugs and only the slug otherwise', () => {
+  it('gives both spellings for renamed slugs (including -xhs) and only the slug otherwise', () => {
     expect(slugAliases('prepmeal-25-01-nikujaga')).toEqual(['prepmeal-25-01-nikujaga', 'nikujaga']);
+    expect(slugAliases('garlic-napa-xhs')).toEqual(['garlic-napa-xhs', 'garlic-napa']);
+    expect(slugAliases('garlic-napa')).toEqual(['garlic-napa', 'garlic-napa-xhs']);
     expect(slugAliases('mapo-tofu')).toEqual(['mapo-tofu']);
     expect(slugAliases('nikujaga')).toEqual(['nikujaga', 'prepmeal-25-01-nikujaga']);
     for (const value of ['constructor', '__proto__', 'toString']) {

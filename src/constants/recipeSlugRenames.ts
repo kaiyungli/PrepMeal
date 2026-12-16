@@ -2,7 +2,7 @@
 // Used only to redirect old links: a recipe page requested by an old slug that
 // no longer exists answers with a permanent redirect to the new slug. Until the
 // database rename is applied, old slugs still resolve directly.
-export const RECIPE_SLUG_RENAMES: Readonly<Record<string, string>> = {
+export const BATCH_SLUG_RENAMES: Readonly<Record<string, string>> = {
   'prepmeal-25-01-nikujaga': 'nikujaga',
   'prepmeal-25-02-soboro-don': 'soboro-don',
   'prepmeal-25-03-chicken-nanban': 'chicken-nanban',
@@ -103,6 +103,42 @@ export const RECIPE_SLUG_RENAMES: Readonly<Record<string, string>> = {
   'prepmeal-batch4-23': 'seafood-yakisoba',
   'prepmeal-batch4-24': 'japanese-lettuce-pork-rolls',
   'prepmeal-batch4-25': 'garlic-pumpkin-shrimp',
+};
+
+export const XHS_SLUG_RENAMES: Readonly<Record<string, string>> = {
+  'black-pepper-beef-xhs': 'black-pepper-beef',
+  'cold-black-fungus-xhs': 'cold-black-fungus',
+  'cold-okra-xhs': 'cold-okra',
+  'cold-seaweed-xhs': 'cold-seaweed',
+  'cold-tomato-xhs': 'cold-tomato',
+  'corn-egg-drop-soup-xhs': 'corn-egg-drop-soup',
+  'fuzzy-melon-salted-egg-soup-xhs': 'fuzzy-melon-salted-egg-soup',
+  'garlic-chicken-xhs': 'garlic-chicken',
+  'garlic-enoki-xhs': 'garlic-enoki',
+  'garlic-napa-xhs': 'garlic-napa',
+  'garlic-pea-shoots-xhs': 'garlic-pea-shoots',
+  'garlic-shrimp-xhs': 'garlic-shrimp',
+  'kelp-tofu-soup-xhs': 'kelp-tofu-soup',
+  'kimchi-tofu-soup-xhs': 'kimchi-tofu-soup',
+  'miso-tofu-soup-xhs': 'miso-tofu-soup',
+  'oyster-lettuce-xhs': 'oyster-lettuce',
+  'pan-fried-chicken-breast-xhs': 'pan-fried-chicken-breast',
+  'pan-fried-king-oyster-xhs': 'pan-fried-king-oyster',
+  'scallion-omelette-xhs': 'scallion-omelette',
+  'seaweed-egg-drop-soup-xhs': 'seaweed-egg-drop-soup',
+  'spinach-tofu-soup-xhs': 'spinach-tofu-soup',
+  'stir-fried-gai-lan-xhs': 'stir-fried-gai-lan',
+  'teriyaki-chicken-cubes-xhs': 'teriyaki-chicken-cubes',
+  'tomato-egg-soup-xhs': 'tomato-egg-soup',
+  'tomato-fish-fillet-soup-xhs': 'tomato-fish-fillet-soup',
+  'vinegar-potato-xhs': 'vinegar-potato',
+  'white-radish-beef-soup-xhs': 'white-radish-beef-soup',
+  'winter-melon-dried-shrimp-soup-xhs': 'winter-melon-dried-shrimp-soup',
+};
+
+export const RECIPE_SLUG_RENAMES: Readonly<Record<string, string>> = {
+  ...BATCH_SLUG_RENAMES,
+  ...XHS_SLUG_RENAMES,
 };
 
 const LEGACY_RECIPE_SLUGS: Readonly<Record<string, string>> = Object.fromEntries(
