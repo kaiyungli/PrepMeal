@@ -10,11 +10,11 @@
 
 1. **乾淨網址**：有效且非空的 `slug`，不以 `prepmeal-` 開頭、亦不以 `-xhs` 結尾（`!slug.endsWith('-xhs')`）。即使個別 `-xhs` 菜式已先深化，在 PR #208 的 `rename.sql` 未執行前也不會洩漏進 `sitemap.xml` 或精選目錄；一旦資料庫改回乾淨 slug，無須重推程式即可自動納入索引。
 2. **非合併候選重複變體**：不在 `CONSOLIDATION_NOINDEX_SLUGS` 清單（涵蓋 13 道近重複變體的前後拼寫，共 16 個 slug）。
-3. **已完成第二輪或之後的深度編輯指引**：
+3. **已完成第二輪或之後的深度編輯指引，並通過 `source_fingerprint` 雜湊驗證**：
    - `source_data.editorial_guidance.version === 1`
    - `reviewed_on >= '2026-12-15'`
-   - `cooking_tips` 至少包含 3 條非空貼士（Batch 1–6 每道均含 4 條度身訂造貼士；舊批 `2026-11-13`／`2026-11-15` 均只有 2 條）
-   - 在 `/recipes/[id]` 的 `normalizeRecipeDetail` 內，亦會透過 `recipeEditorialGuidance` 額外驗證 `source_fingerprint` 未過時。
+   - `cooking_tips` 至少包含 3 條非空貼士（3–6 條）、`pairing_suggestions` 1–6 條非空文字
+   - 由 `src/features/recipes/mappers/curatedRecipeIndexing.server.ts` 統一在 `/recipes/[id]`、`/sitemap.xml` 及 `/recipes` 精選目錄驗證 `source_fingerprint` 與實際材料／步驟一致；任何材料或步驟變動令指紋過期時，食譜頁仍維持 200 OK 正常瀏覽但輸出 `noindex,follow`，同時即時從 `sitemap.xml` 及 `/recipes` 精選目錄排除，不向公開頁外洩 `source_data` 或內部指紋。
 
 ## 行為對比
 

@@ -385,5 +385,9 @@ describe('Recipe detail server HTML', () => {
     const normalized = normalizeRecipeDetail(row);
     expect(normalized.is_indexable).toBe(false);
     expect(JSON.stringify(normalized)).not.toMatch(/source_fingerprint|reviewed_on|desk_review_not_test_cooked/);
+    const html = renderToString(<RecipeDetail recipe={normalized} error={null} />);
+    expect(html).toContain('拌勻肉餅材料蒸熟');
+    expect(html).toContain('<meta name="robots" content="noindex,follow"/>');
+    expect(html).not.toMatch(/source_fingerprint|source_data|desk_review_not_test_cooked/);
   });
 });

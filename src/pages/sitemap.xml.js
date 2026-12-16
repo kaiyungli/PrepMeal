@@ -1,6 +1,9 @@
 // Dynamic sitemap with recipe URLs
 import { createClient } from '@supabase/supabase-js';
-import { isIndexableRecipeRow } from '@/lib/seoIndexing';
+import {
+  CURATED_SITEMAP_RECIPE_FIELDS,
+  filterVerifiedIndexableRecipes,
+} from '@/features/recipes/mappers/curatedRecipeIndexing.server';
 
 const BASE_URL = 'https://eatwhathk.com';
 const PAGE_SIZE = 1000;
@@ -79,7 +82,7 @@ async function fetchRecipeSlugs() {
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await supabase
         .from('recipes')
-        .select('slug, updated_at, source_data')
+        .select(CURATED_SITEMAP_RECIPE_FIELDS)
         .eq('is_public', true)
         .order('slug', { ascending: true })
         .range(from, from + PAGE_SIZE - 1);
@@ -89,8 +92,15 @@ async function fetchRecipeSlugs() {
         return null;
       }
       rows.push(...data);
-      if (data.length < PAGE_SIZE) return rows;
+      if (data.length < PAGE_SIZE) break;
     }
+
+    const verified = await filterVerifiedIndexableRecipes(supabase, rows);
+    if (!verified) {
+      console.error('[sitemap] curated verification failed');
+      return null;
+    }
+    return verified;
   } catch (err) {
     console.error('[sitemap] exception:', err.message);
     return null;
@@ -112,10 +122,10 @@ export async function getServerSideProps({ res }) {
     return { props: {} };
   }
 
-  // Add curated indexable recipe URLs only
+  // Add curated indexable recipe URLs only (slug + guidance + fingerprint verified)
   if (recipes && recipes.length > 0) {
     for (const recipe of recipes) {
-      if (isIndexableRecipeRow(recipe)) {
+      if (recipe.slug) {
         urls.push({
           loc: `/recipes/${recipe.slug}`,
           lastmod: recipe.updated_at,

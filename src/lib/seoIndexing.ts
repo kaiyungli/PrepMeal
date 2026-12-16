@@ -73,12 +73,26 @@ export function hasDeepenedEditorialGuidance(sourceData: unknown): boolean {
   if (typeof reviewedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(reviewedOn) || reviewedOn < CURATED_EDITORIAL_MIN_DATE) {
     return false;
   }
+  const fingerprint = editorial.source_fingerprint;
+  if (typeof fingerprint !== 'string' || !fingerprint.trim()) {
+    return false;
+  }
   const tips = editorial.cooking_tips;
-  if (!Array.isArray(tips)) return false;
-  const validTips = tips.filter(tip => typeof tip === 'string' && tip.trim().length > 0);
-  return validTips.length >= CURATED_MIN_COOKING_TIPS;
+  if (!Array.isArray(tips) || tips.length < CURATED_MIN_COOKING_TIPS || tips.length > 6) return false;
+  if (tips.some(tip => typeof tip !== 'string' || !tip.trim() || tip.length > 500)) return false;
+
+  const pairing = editorial.pairing_suggestions;
+  if (!Array.isArray(pairing) || pairing.length < 1 || pairing.length > 6) return false;
+  if (pairing.some(line => typeof line !== 'string' || !line.trim() || line.length > 500)) return false;
+
+  return true;
 }
 
+/**
+ * Metadata pre-filter on a recipe row (clean slug + deepened editorial_guidance).
+ * Server index entrypoints (sitemap.xml, /recipes curated index, /recipes/[id])
+ * must also verify source_fingerprint via curatedRecipeIndexing.server.ts.
+ */
 export function isIndexableRecipeRow(
   row: { slug?: string | null; source_data?: unknown } | null | undefined,
 ): boolean {
@@ -86,9 +100,7 @@ export function isIndexableRecipeRow(
 }
 
 export function isIndexableRecipeDetail(
-  recipe: { slug?: string | null; is_indexable?: boolean; source_data?: unknown } | null | undefined,
+  recipe: { slug?: string | null; is_indexable?: boolean } | null | undefined,
 ): boolean {
-  if (!recipe || !isCleanIndexableSlug(recipe.slug)) return false;
-  if (typeof recipe.is_indexable === 'boolean') return recipe.is_indexable;
-  return hasDeepenedEditorialGuidance(recipe.source_data);
+  return Boolean(recipe && isCleanIndexableSlug(recipe.slug) && recipe.is_indexable === true);
 }
