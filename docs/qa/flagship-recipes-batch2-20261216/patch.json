@@ -1,0 +1,1198 @@
+[
+  {
+    "id": "201affc0-a59d-4012-9656-346d4a1d5fff",
+    "slug": "garlic-lettuce",
+    "name": "蒜蓉生菜",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "`/meal-plan-example` 第 4 晚配咖哩雞、首頁 2 組週示範（`example-1`、`6`）兼獲全站 50 次配搭引用。",
+    "old_description": "生菜以蒜蓉煮至剛熟，菜味清甜，適合作家常配菜。",
+    "new_description": "180克唐生菜洗淨切段徹底瀝水，用1茶匙食油爆香蒜蓉後以大火快兜30至45秒，臨熄火才下少許鹽調味，鎖住脆嫩清甜而不煮出一碟菜水。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 20,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "7d17063e-ba89-4dcf-a934-b8c5cc84a8a7",
+        "name": "生菜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "洗淨切段",
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "生菜洗淨切段，瀝乾水份；蒜頭切碎。",
+        "text": "生菜180克逐葉掰開沖洗泥沙並切大段，放入隔篩充分瀝乾或用廚房紙印走表面水分；蒜頭1瓣拍鬆切碎。"
+      },
+      {
+        "step_no": 2,
+        "old": "鑊中加入 1 茶匙食油，中火爆香蒜蓉。",
+        "text": "炒鑊加入食油1茶匙以中火燒熱，下蒜蓉輕兜約15至20秒至出香微亮，切勿炒至深啡發苦。"
+      },
+      {
+        "step_no": 3,
+        "old": "轉大火，加入生菜快速翻炒 30 秒。",
+        "text": "立即轉大火倒入瀝乾的生菜快速翻炒約30秒，讓外層菜葉均勻沾油並開始轉翠綠。"
+      },
+      {
+        "step_no": 4,
+        "old": "如鑊太乾，可按需要加入最多20毫升選配清水，繼續翻炒。",
+        "text": "只於鑊底明顯偏乾或開始黏鑊時，沿鑊邊逐少淋入選配清水（上限20毫升）藉蒸氣催熟，菜身已有水分時無須全倒。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入鹽1/8茶匙調味，快速拌勻。",
+        "text": "見葉身剛轉軟、菜梗仍帶爽脆時才加入鹽1/8茶匙，大火快兜數下令鹹味散勻（避免過早下鹽逼出大量菜水）。"
+      },
+      {
+        "step_no": 6,
+        "old": "生菜剛軟身即上碟，避免過熟出水。",
+        "text": "生菜剛軟身即關火上碟；與咖哩雞等長時炆菜同餐時，待主菜最後3分鐘才開爐炒生菜即可熱食。"
+      }
+    ],
+    "old_fingerprint": "82273dc676af15a3d9c9907ad7c4d7c85153b6e45983a61763384f5e60651d66",
+    "new_fingerprint": "fd4f5e662be8a886de23039da4d520ab7e9842a3bd7b4fbb227b922874521d4d",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "82273dc676af15a3d9c9907ad7c4d7c85153b6e45983a61763384f5e60651d66",
+      "cooking_tips": [
+        "生菜先瀝乾再短炒，葉片熟軟便盛起，避免一直留鑊變成一碟菜水。",
+        "最多20毫升是選配水上限，不是每次必加；鹽按材料表調味，不再加生抽。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "fd4f5e662be8a886de23039da4d520ab7e9842a3bd7b4fbb227b922874521d4d",
+      "cooking_tips": [
+        "生菜含水量極高，洗完未瀝乾或太早下鹽都會在數十秒內逼出半碟菜水，瀝乾後臨起鑊前才落鹽最能保脆。",
+        "整碟生菜由下鑊到上碟只需不足一分鐘；見到葉片剛軟身便要立即熄火，靠餘溫已足夠令餘下菜梗熟透。",
+        "若家中只有平底鑊火力不及明火炒鑊，可改用中大火並分兩轉下生菜，以免葉片悶在鑊內變黃出水。",
+        "與需燜煮15至20分鐘的咖哩雞配成一餐時，先開爐煮主菜，趁最後數分鐘才快手炒生菜，兩道菜剛好同時上枱。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "1007e867-9dc6-44ab-868e-46b297f4710b",
+    "slug": "garlic-broccoli",
+    "name": "蒜蓉西蘭花",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "`/meal-plan-example` 第 2 晚配豉汁蒸魚柳、首頁 2 組週示範（`example-1`、`5`）兼獲全站 57 次配搭引用。",
+    "old_description": "西蘭花先短時間汆水，再與蒜蓉快炒。把花朵切得大小相若，並瀝乾後才下鑊，較容易保留口感。",
+    "new_description": "180克西蘭花切相若小朵並削去粗莖硬皮切薄片，先滾水短汆約1分鐘瀝乾，再以蒜蓉大火快兜，同時兼顧花蕾翠綠與粗莖爽嫩熟透。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "3ecb9d22-2f3f-4496-9503-c1032923e1e1",
+        "name": "西蘭花",
+        "quantity": 180,
+        "unit": "g",
+        "note": "切小朵",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 30,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "西蘭花180克洗淨，切成大小相若的小朵；較粗的莖去掉硬皮後切薄片，蒜頭切碎。",
+        "text": "西蘭花180克洗淨後切成大小相若的小朵，較粗主莖削去外層硬皮再切薄片以求受熱同步；蒜頭1瓣切碎。"
+      },
+      {
+        "step_no": 2,
+        "old": "煲滾汆水用清水，較粗的莖片先下，再放花朵，汆約1分鐘；汆水不加鹽或油，不計入成品用水。",
+        "text": "另煲滾一鍋汆水用清水（不加鹽或油，不計入成品用水），先落莖片煮約20秒再放花朵，合計汆約1分鐘至轉鮮綠。"
+      },
+      {
+        "step_no": 3,
+        "old": "撈起西蘭花並充分瀝水，避免把大量汆水一併倒進炒鑊。",
+        "text": "立即撈起西蘭花於隔篩徹底瀝乾，輕抖去花蕾縫隙積水，避免大量汆水倒進炒鑊令蒜香變淡。"
+      },
+      {
+        "step_no": 4,
+        "old": "鑊中加入1茶匙食油，中火炒香蒜蓉；蒜蓉未變深啡前加入西蘭花，轉大火翻炒。",
+        "text": "炒鑊下食油1茶匙以中火爆香蒜蓉，趁蒜粒未轉深色前倒入西蘭花轉大火快炒約30至45秒。"
+      },
+      {
+        "step_no": 5,
+        "old": "按需要加入材料表的選配水，最多30毫升，加入鹽1/8茶匙拌勻；煮至較厚莖部熟透，仍保留少許咬口。",
+        "text": "若鑊身偏乾才沿鑊邊逐少淋入選配清水（最多30毫升），下鹽1/8茶匙兜勻，試吃一片較厚莖片確認沒有生硬青味。"
+      },
+      {
+        "step_no": 6,
+        "old": "趁熱盛起；如鑊內已有水分，無須為用盡材料表的選配水而全部加入。",
+        "text": "莖部熟透仍保微脆即趁熱上碟；無須為用完30毫升選配水而額外加水，免得花蕾吸滿水分變軟爛。"
+      }
+    ],
+    "old_fingerprint": "159f4d3284f45bf897cf1c134df5a52146697d8af51d5299e60facd8df44f740",
+    "new_fingerprint": "015ec85a2f08b703e7319bd7d034927fe98dd6e913709cec2c63d833be987597",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "159f4d3284f45bf897cf1c134df5a52146697d8af51d5299e60facd8df44f740",
+      "cooking_tips": [
+        "不要只看花朵顏色判斷口感，可試一片較厚的莖，確認沒有生硬感。",
+        "汆過水後立即瀝乾再炒；本版不另加冰水浸泡、鹽水或額外油。"
+      ],
+      "pairing_suggestions": [
+        "可配照燒雞扒及白飯；也可與肉碎豆腐配成一餐。"
+      ],
+      "references": [
+        {
+          "title": "Made With Lau：Broccoli Stir Fry",
+          "url": "https://www.madewithlau.com/recipes/broccoli-stir-fry"
+        }
+      ]
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "015ec85a2f08b703e7319bd7d034927fe98dd6e913709cec2c63d833be987597",
+      "cooking_tips": [
+        "西蘭花花蕾熟得比粗莖快得多，把主莖削皮切薄片並早20秒入滾水，就不會外層花蕾爛掉而莖心仍帶生味。",
+        "花蕾結構像海綿極易藏水，汆水撈起後多抖動十秒瀝透才落鑊，蒜香與鹽味才能均勻掛在菜面。",
+        "判斷熟度應夾起最厚那片菜莖試咬，單看花蕾變綠往往會低估粗莖實際熟度。",
+        "西蘭花在雪櫃保鮮格比綠葉菜更耐放，兩次買餸規劃時可與頭兩晚食譜一同購入，留到第2晚配蒸魚柳依然爽脆。"
+      ],
+      "pairing_suggestions": [
+        "可配照燒雞扒及白飯；也可與肉碎豆腐配成一餐。"
+      ],
+      "references": [
+        {
+          "title": "Made With Lau：Broccoli Stir Fry",
+          "url": "https://www.madewithlau.com/recipes/broccoli-stir-fry"
+        }
+      ]
+    }
+  },
+  {
+    "id": "abe99804-e55c-4db9-a2bf-a1c2eb78bc61",
+    "slug": "garlic-spinach",
+    "name": "蒜蓉菠菜",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "`/meal-plan-example` 第 5 晚配蒜香雞翼，並橫跨首頁 3 組週示範（`example-1`、`5`、`6`）。",
+    "old_description": "菠菜以蒜蓉炒香，口感柔嫩，菜味清甜。",
+    "new_description": "180克菠菜切去硬根徹底沖走葉柄泥沙，經蒜蓉大火短炒至剛轉軟即收火，留住清甜柔嫩口感，避免久炒變黑出水或帶草酸澀味。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 20,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "ee18904d-df59-496e-9894-4d82f32f1f47",
+        "name": "菠菜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "洗淨",
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "菠菜洗淨，切去較硬根部，蒜頭切碎。",
+        "text": "菠菜180克切去最底較硬根部，把葉柄根處掰開在流動清水下徹底沖淨夾縫泥沙，瀝乾備用；蒜頭1瓣切碎。"
+      },
+      {
+        "step_no": 2,
+        "old": "鑊中加入 1 茶匙食油，中火爆香蒜蓉。",
+        "text": "炒鑊加入食油1茶匙，中火慢爆蒜蓉約15至20秒至散出蒜香。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入菠菜，大火快速翻炒。",
+        "text": "轉大火放入菠菜快速翻炒，讓體積龐大的葉片在約30至45秒內均勻受熱塌軟。"
+      },
+      {
+        "step_no": 4,
+        "old": "如鑊太乾，可按需要加入最多20毫升選配清水。",
+        "text": "菠菜本身易出水，僅在鑊底過乾時沿鑊邊補入少量選配清水（上限20毫升）助蒸氣均勻燙熟菜梗。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入鹽1/8茶匙調味。",
+        "text": "菜梗轉軟且葉片呈深綠光澤時加入鹽1/8茶匙，快手兜勻讓鹹味分佈整盤。"
+      },
+      {
+        "step_no": 6,
+        "old": "菠菜剛軟身即上碟。",
+        "text": "菠菜剛軟身即關火盛碟；切忌留在熱鑊內久燜，以免葉色轉暗黃並滲出大量深綠菜汁。"
+      }
+    ],
+    "old_fingerprint": "b3e0f722f4b7a8b4aef8143116b54671c963e52594b5ad7e4afa804a057a5e5e",
+    "new_fingerprint": "19f6690a455f62442800d54f79e92c0f31a9ff8cc47f6b970d517f079c16c696",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "b3e0f722f4b7a8b4aef8143116b54671c963e52594b5ad7e4afa804a057a5e5e",
+      "cooking_tips": [
+        "菠菜葉柄位置容易夾泥沙，洗淨瀝水後再下鑊，避免把洗菜水當煮水。",
+        "葉片軟化便檢查菜梗熟度，選配水按需要加，不為收乾所有水而久炒。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "19f6690a455f62442800d54f79e92c0f31a9ff8cc47f6b970d517f079c16c696",
+      "cooking_tips": [
+        "菠菜根部夾縫最易藏幼沙，切走老根後整束浸水輕搖再沖洗兩遍並瀝透，才不會把泥沙與洗菜水一併帶入炒鑊。",
+        "生菠菜份量看似滿滿一鑊，遇熱十數秒便會縮水逾半，調味須以實際180克成品計，按1/8茶匙鹽落已足夠。",
+        "菠菜炒過頭容易發黑兼加重澀口感；見到菜梗折彎變軟便應熄火，不要為收乾鑊底菜水而繼續大火乾炒。",
+        "綠葉菠菜不耐長放雪櫃，採購後應排在買餸後首一兩晚食用，並與煎雞翼等主菜錯開至最後2分鐘才下鑊。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "884c47af-bb79-435c-a4ec-21151721833a",
+    "slug": "garlic-romaine-lettuce",
+    "name": "蒜蓉油麥菜",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "`/meal-plan-example` 第 1 晚配蒸肉餅，並見於首頁 2 組週示範（`example-1`、`5`）。",
+    "old_description": "蒜蓉油麥菜清爽脆嫩，百搭家常配菜。",
+    "new_description": "180克油麥菜分開切段、瀝透菜水，以蒜蓉起鑊大火快炒至剛熟脆嫩，保留油麥菜獨有微甘清爽口感，配清蒸或濃味主菜皆百搭。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 20,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "d3c470a5-84c7-4651-94b8-975f6df0245f",
+        "name": "油麥菜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "洗淨切段",
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "油麥菜洗淨切段，蒜頭切碎。",
+        "text": "油麥菜180克洗淨去老葉，切成相若長度並大致分開較厚菜梗與嫩葉，徹底瀝水；蒜頭1瓣拍碎切蓉。"
+      },
+      {
+        "step_no": 2,
+        "old": "鑊中加入 1 茶匙食油，中火爆香蒜蓉。",
+        "text": "炒鑊下食油1茶匙以中火加熱，投入蒜蓉兜炒約20秒至香氣釋出但未轉焦。"
+      },
+      {
+        "step_no": 3,
+        "old": "轉大火，加入油麥菜快速翻炒。",
+        "text": "轉大火先下油麥菜梗略炒約20秒，隨即倒入葉段大火快兜，令全份菜身迅速沾油受熱。"
+      },
+      {
+        "step_no": 4,
+        "old": "如鑊太乾，可按需要加入最多20毫升選配清水，繼續翻炒。",
+        "text": "若鑊內偏乾才沿鑊邊逐少淋入選配清水（最多20毫升）；如菜身已自然出水則毋須再加水。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入鹽1/8茶匙調味，快速拌勻。",
+        "text": "加入鹽1/8茶匙快速翻炒約15秒，確保每段油麥菜均勻帶出微鹹提甜。"
+      },
+      {
+        "step_no": 6,
+        "old": "炒至剛軟身即上碟，避免出太多水。",
+        "text": "炒至菜葉剛轉軟、菜梗仍保持脆口即關火上碟；與蒸肉餅同餐時，趁蒸鍋最後3至4分鐘起鑊快炒即可同枱開飯。"
+      }
+    ],
+    "old_fingerprint": "de3de3ae067024a0eb33d33ab48b5ac34c7123c93a35cdfc3c289dfd2ff7f9d7",
+    "new_fingerprint": "b30c144996c7b5036d7fc1dbe9b74eba47b3266ee08d41a20c984e4542f8cd73",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "de3de3ae067024a0eb33d33ab48b5ac34c7123c93a35cdfc3c289dfd2ff7f9d7",
+      "cooking_tips": [
+        "油麥菜洗淨瀝乾、切成相若長度，入鑊後用大火短炒，不在菜已軟後久炒。",
+        "選配水只在鑊乾時少量加入，菜已出水便不再倒足20毫升。"
+      ],
+      "pairing_suggestions": [
+        "可配「薑蔥豉油蒸豆腐（簡易版）」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "b30c144996c7b5036d7fc1dbe9b74eba47b3266ee08d41a20c984e4542f8cd73",
+      "cooking_tips": [
+        "油麥菜菜梗比唐生菜厚身爽脆，切段時把厚梗早20秒落鑊，既可炒透菜梗又不會把尾段嫩葉炒至發軟。",
+        "如想變換港式茶餐廳風味，日後可改配豆豉鯪魚或少量腐乳炒製，但額外醬料含鈉較高且不在本材料表內，須自行省去鹽並另計營養。",
+        "油麥菜一旦過熟會失去招牌爽脆感並轉苦，下鹽兜勻後不要再加蓋久燜。",
+        "配合蒸肉餅晚餐時，蒸肉餅需時約12分鐘，可在蒸至第8分鐘才開另一爐爆蒜炒油麥菜，輕鬆做到兩菜同步熱食。"
+      ],
+      "pairing_suggestions": [
+        "可配「薑蔥豉油蒸豆腐（簡易版）」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "a869d6e3-1079-4dd8-a519-eb601216421c",
+    "slug": "stir-fried-bok-choy",
+    "name": "清炒小白菜",
+    "method": "stir_fry",
+    "meal_role": "veg_side",
+    "selection_reason": "`/meal-plan-example` 第 3 晚配麻婆豆腐，並入選首頁 2 組週示範（`example-1`、`7`）。",
+    "old_description": "小白菜清炒至剛熟，清甜爽嫩，適合作家常配菜。",
+    "new_description": "180克小白菜切段分開厚白梗與綠葉，先用蒜蓉快炒白梗至微透再下嫩葉大火兜勻，少油清炒出爽甜脆嫩、不發黃的日常青菜。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 1,
+        "unit": "clove",
+        "note": "去皮淨重，切碎；本次重新訂定用量",
+        "optional": false
+      },
+      {
+        "id": "3ced88bc-576d-4907-b214-4729b3a2a0d4",
+        "name": "小白菜",
+        "quantity": 180,
+        "unit": "g",
+        "note": "洗淨切段",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 20,
+        "unit": "ml",
+        "note": "炒時可加少量",
+        "optional": true
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "小白菜洗淨切段，蒜頭切碎。",
+        "text": "小白菜180克掰開葉柄沖淨根部泥沙，切段時把較厚白梗與薄綠葉分開擺放並瀝乾；蒜頭1瓣切碎。"
+      },
+      {
+        "step_no": 2,
+        "old": "鑊中加入 1 茶匙食油，中火爆香蒜蓉。",
+        "text": "炒鑊加入食油1茶匙以中火爆香蒜蓉，見蒜粒邊緣微亮即準備下菜。"
+      },
+      {
+        "step_no": 3,
+        "old": "先加入菜梗部分快炒 1 分鐘。",
+        "text": "先投入小白菜白梗，以中大火快炒約1分鐘至白梗表面略轉光亮、邊緣微軟。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入葉部大火翻炒；如鑊太乾，可按需要加入最多20毫升選配清水。",
+        "text": "倒入綠葉部分轉大火快兜約30秒；如鑊底太乾可沿鑊邊補入少量選配清水（上限20毫升）助蒸熟。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入鹽1/8茶匙調味，快速拌勻。",
+        "text": "待葉片全轉翠綠並略為塌軟時下鹽1/8茶匙，快速翻勻調味。"
+      },
+      {
+        "step_no": 6,
+        "old": "炒至剛熟仍翠綠即可。",
+        "text": "見白梗熟透帶微脆、菜葉翠綠未變黃即盛碟；搭配麻婆豆腐時清淡口味剛好解辣平衡。"
+      }
+    ],
+    "old_fingerprint": "e0ad7bfbf41114a4065fb7d313a99a61a9a126baa88fbc37dd19cd8ffb70d6da",
+    "new_fingerprint": "f91f76f8e0578e007f748ee5259a7116a5ff34f2e1200209ee0d207abc160cfb",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "e0ad7bfbf41114a4065fb7d313a99a61a9a126baa88fbc37dd19cd8ffb70d6da",
+      "cooking_tips": [
+        "先炒小白菜的梗，再加葉，避免薄葉煮爛而厚梗仍硬。",
+        "選配清水按鑊內乾濕分次加，不需要用盡20毫升才算完成。"
+      ],
+      "pairing_suggestions": [
+        "可配「豆腐雞蛋白菜卷」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "f91f76f8e0578e007f748ee5259a7116a5ff34f2e1200209ee0d207abc160cfb",
+      "cooking_tips": [
+        "小白菜白梗與薄葉厚度懸殊，一定要先炒白梗約1分鐘才落綠葉，否則綠葉已軟爛發黃時白梗依然生硬。",
+        "如買到體型較大棵的小白菜，可將最粗白梗再縱向對半剖開，縮短炒熟時間而不必多加水久煮。",
+        "清炒小白菜用油量只有1茶匙，炒梗時保持勤翻動並視乾濕沿鑊邊少許灒水，就不會因少油而黏鑊焦邊。",
+        "配濃味下飯菜如麻婆豆腐或洋蔥炒牛肉時，先煮好主菜保溫或用雙爐分工，最後3分鐘快炒小白菜上枱最清爽。"
+      ],
+      "pairing_suggestions": [
+        "可配「豆腐雞蛋白菜卷」及白飯，把這道菜作蔬菜配搭；各道份量另按餐單安排。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "26e8f9ed-c5d9-4b24-930e-fc6045a11f5b",
+    "slug": "salted-fish-steamed-pork-patty",
+    "name": "鹹魚蒸肉餅",
+    "method": "steamed",
+    "meal_role": "protein_main",
+    "selection_reason": "首頁第 6 組（`example-6`）Hero 主菜，與原味蒸肉餅及梅菜蒸肉餅形成三款港式經典蒸肉餅對照。",
+    "old_description": "鹹魚蒸肉餅鹹香下飯，是香港家庭經典蒸餸。",
+    "new_description": "150克豬肉碎以生抽、生粉、糖、麻油及15毫升清水順方向拌至上勁，再均勻拌入去骨切幼的15克鹹魚碎壓成薄餅隔水蒸熟，鹹香惹味極下飯。",
+    "expected_ingredients": [
+      {
+        "id": "06cd90da-5b61-40f0-8d42-159341436399",
+        "name": "生抽",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 15,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "6484e4c2-7029-41a9-afef-a9d3f04800df",
+        "name": "糖",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "7bafeabe-e5c3-473c-870b-45af706697d6",
+        "name": "生粉",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "9b5439a0-9093-490a-b5e3-c82dfd604f2c",
+        "name": "麻油",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "cccf2c3e-519a-4a44-a364-f92d5874e010",
+        "name": "豬肉碎",
+        "quantity": 150,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "fa129a48-80aa-44b6-86a2-dfafb2a911c4",
+        "name": "鹹魚",
+        "quantity": 15,
+        "unit": "g",
+        "note": "切碎",
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "豬肉碎加入生抽、糖、生粉、麻油和水拌勻。",
+        "text": "豬肉碎150克先拌入生抽1茶匙、糖半茶匙、生粉1茶匙及麻油半茶匙，再分次加入清水15毫升初步撈勻。"
+      },
+      {
+        "step_no": 2,
+        "old": "朝同一方向攪拌 1 分鐘至有黏性。",
+        "text": "朝同一方向持續攪拌約1至2分鐘至肉餡吸收水分、產生黏性並略為起膠（肉餅蒸後才鬆軟不散）。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入鹹魚碎拌勻。",
+        "text": "鹹魚15克先檢查並挑走細碎魚骨後切幼粒，拌入肉餡中均勻分布（可預留少許鹹魚碎最後輕鋪肉面增香），避免集中在同一口過鹹。"
+      },
+      {
+        "step_no": 4,
+        "old": "將肉碎壓平成肉餅，放在耐熱碟上。",
+        "text": "把肉餡移至有邊淺耐熱碟，平均壓平至約1.5厘米薄身肉餅，邊緣與中心厚度相若，中間略微壓凹防受熱隆起。"
+      },
+      {
+        "step_no": 5,
+        "old": "水滾後中火蒸 12 分鐘。",
+        "text": "蒸鍋水大滾後才放入肉餅，保持中火及穩定蒸氣加蓋隔水蒸約12分鐘；火過猛易令肉餅外老內生。"
+      },
+      {
+        "step_no": 6,
+        "old": "肉餅中心熟透後即可配飯。",
+        "text": "熄火後輕掀鍋蓋防倒汗水滴落，以乾淨食物溫度計量度肉餅最厚中心達75°C並維持至少30秒，確認鹹魚與豬肉全熟、肉汁清澈才取出配白飯。"
+      }
+    ],
+    "old_fingerprint": "edaa0732ccb8179795c966ced28449d29aa48d995b61b4d164fe1805f169a00d",
+    "new_fingerprint": "ccd0b32c63bb16a628ac440c832cb29c36c752aba493b7b1c33ef5548b09ee2e",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "edaa0732ccb8179795c966ced28449d29aa48d995b61b4d164fe1805f169a00d",
+      "cooking_tips": [
+        "肉餡攪至有黏性後攤薄，鹹魚碎拌勻分布，避免一小口過鹹。",
+        "鹹魚與豬肉都須煮熟，肉餅中心達75°C至少30秒；蒸十二分鐘不適用厚肉團。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒椰菜」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": [
+        {
+          "title": "食物安全中心：烹煮及翻熱",
+          "url": "https://www.cfs.gov.hk/tc_chi/trade_zone/safe_kitchen/Cooking_and_reheating.html"
+        }
+      ]
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "ccd0b32c63bb16a628ac440c832cb29c36c752aba493b7b1c33ef5548b09ee2e",
+      "cooking_tips": [
+        "鹹魚本身鈉含量甚高，本食譜刻意不另加鹽而只用1茶匙生抽加半茶匙糖吊鮮；切記將鹹魚仔細去骨切幼並拌散，免一口死鹹。",
+        "若買到較鹹硬的實肉鹹魚（如馬友實肉），下肉前可先略沖表面鹽粒並印乾；軟身梅香鹹魚則較易切碎並帶出濃香。",
+        "鹹魚與豬肉都必須徹底煮熟，切勿單靠「蒸12分鐘」或表面變色作準——深碗厚疊肉餡受熱會慢得多，必須壓薄並以溫度計確認中心達75°C至少30秒。",
+        "安排雙菜晚餐時先起蒸鍋蒸鹹魚肉餅，趁最後4分鐘才用另一爐快炒清淡青菜（如清炒椰菜或蒜蓉生菜），減低鹹香油煙味串味。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒椰菜」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": [
+        {
+          "title": "食物安全中心：烹煮及翻熱",
+          "url": "https://www.cfs.gov.hk/tc_chi/trade_zone/safe_kitchen/Cooking_and_reheating.html"
+        }
+      ]
+    }
+  },
+  {
+    "id": "42cacc97-ca27-4bbf-8f30-9b284160e223",
+    "slug": "teriyaki-salmon",
+    "name": "照燒三文魚",
+    "method": "fried",
+    "meal_role": "protein_main",
+    "selection_reason": "首頁第 2 組（`example-2`）Hero 主菜，並徹底修正原步驟內未列入材料表的「180 克白飯」描述。",
+    "old_description": "三文魚配照燒汁，鹹甜開胃，適合配飯。",
+    "new_description": "180克三文魚柳抹乾撒黑椒，用少許食油先煎出金黃表皮，再轉中小火倒入照燒汁與少量清水反覆淋面收至微稠光亮，魚肉嫩滑鹹甜下飯。",
+    "expected_ingredients": [
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 15,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "aac76dbc-2cac-4533-90dd-8e97f2407f5f",
+        "name": "三文魚柳",
+        "quantity": 180,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "b4721e7f-9f1d-43d0-8e31-4181c2d280b4",
+        "name": "照燒汁",
+        "quantity": 2,
+        "unit": "tbsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "c8ab2483-73dd-488c-b2ca-75ef594b0136",
+        "name": "黑胡椒",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "dd93c4fd-df93-4017-9fdd-e73c55d09dc4",
+        "name": "食油",
+        "quantity": 1,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "三文魚用廚紙抹乾，兩面灑上材料表所列的黑胡椒，靜置5分鐘。",
+        "text": "三文魚柳180克以廚房紙徹底吸乾表面水分，兩面均勻灑上黑胡椒1/4茶匙，靜置約5分鐘略為入味。"
+      },
+      {
+        "step_no": 2,
+        "old": "平底鑊加入 1 茶匙食油，中火加熱。",
+        "text": "平底鑊加入食油1茶匙以中火燒熱；因三文魚本身油脂豐富，無須額外多油。"
+      },
+      {
+        "step_no": 3,
+        "old": "放入三文魚，每面煎 2 至 3 分鐘至表面微金黃。",
+        "text": "放入三文魚柳（如帶魚皮先將魚皮朝下煎脆定形），每面中火煎約2至3分鐘至表面轉微金黃、魚肉外層定形不易翻散。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入照燒汁2湯匙和水15毫升，轉中小火。",
+        "text": "將火力調低至中小火，倒入照燒汁2湯匙及清水15毫升拌開；避免大火落含糖醬汁導致瞬間焦黑黏鑊。"
+      },
+      {
+        "step_no": 5,
+        "old": "一邊煮一邊將醬汁淋上三文魚，煮至醬汁微稠。",
+        "text": "保持微滾並用湯匙反覆將照燒汁淋在魚柳表面約2至3分鐘，收至醬汁微稠掛身、魚肉色澤油亮。"
+      },
+      {
+        "step_no": 6,
+        "old": "三文魚剛熟後盛起，可配 180 克白飯食用。",
+        "text": "檢查三文魚最厚處中心已轉不透明粉橘色、用叉輕撥能分成片狀確認完全熟透後盛起，淋上鑊中餘汁，按需要另配白飯享用。"
+      }
+    ],
+    "old_fingerprint": "2a5db60190f2094cf7a33f4c2857cdf237e5113c8dc4402e954ddc978afaf9e4",
+    "new_fingerprint": "337fe56277b9cd65c52d8dffa1f427663afb3c2691e1830ce730554f25833526",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "2a5db60190f2094cf7a33f4c2857cdf237e5113c8dc4402e954ddc978afaf9e4",
+      "cooking_tips": [
+        "照燒汁含糖，魚柳兩面略煎後轉中小火煮汁，避免外面先變焦而中心未熟。",
+        "白飯不在這道魚柳材料內，另配須另計；魚肉最厚處也要煮至熟透。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒椰菜」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "337fe56277b9cd65c52d8dffa1f427663afb3c2691e1830ce730554f25833526",
+      "cooking_tips": [
+        "市售照燒汁含糖量高，落汁前一定要先收細至中小火並兌入15毫升清水緩衝，否則醬汁未收濃已經燒焦發苦。",
+        "有魚皮的三文魚柳先煎皮面並輕壓十秒，既可逼出魚油又能令魚皮乾香不易捲曲；翻面時用闊鑊鏟整片托起防魚柳斷裂。",
+        "三文魚厚薄落差大，厚切柳段煎完兩面後中心可能仍帶深橘生肉；轉中小火淋汁時可短暫加蓋1分鐘助中心熟透。",
+        "這道食譜份量只含180克三文魚柳與醬汁，配餐時另計白飯並搭配清炒青菜或冷拌菜（如日式芝麻拌菠菜），可平衡照燒汁的甜濃。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒椰菜」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "0679c8a0-b244-4426-967c-e61fb25fa6bd",
+    "slug": "garlic-beef-cubes",
+    "name": "蒜香牛肉粒",
+    "method": "fried",
+    "meal_role": "protein_main",
+    "selection_reason": "首頁第 4 組（`example-4`）Hero 主菜，西式牛油黑椒牛柳粒代表（清晰區別於中式豉油蠔油版蒜片牛肉粒）。",
+    "old_description": "牛肉粒與蒜頭炒香，蒜香濃郁，鹹鮮惹味。",
+    "new_description": "150克牛柳粒徹底抹乾並以鹽和黑椒調味，牛油分兩段下鑊先大火鎖色再後下蒜片逼香，做出外焦香、蒜香不苦的西式家常牛肉粒。",
+    "expected_ingredients": [
+      {
+        "id": "244b5f26-cb2f-440f-88f9-3adcb7185a97",
+        "name": "蒜頭",
+        "quantity": 3,
+        "unit": "clove",
+        "note": "切片",
+        "optional": false
+      },
+      {
+        "id": "432e19f2-4be5-4b41-a43d-bcfd2acf8e22",
+        "name": "牛油",
+        "quantity": 10,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "6db867d1-73e9-491f-9742-281d02561860",
+        "name": "牛柳粒",
+        "quantity": 150,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "c8ab2483-73dd-488c-b2ca-75ef594b0136",
+        "name": "黑胡椒",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "牛肉粒用廚紙抹乾，加入鹽少許和黑椒少許拌勻。",
+        "text": "牛柳粒150克切成大小相若的約2厘米方粒（熟度較一致），用廚房紙徹底印乾表面血水，拌入鹽半茶匙及黑胡椒半茶匙。"
+      },
+      {
+        "step_no": 2,
+        "old": "蒜頭切片，牛油準備好。",
+        "text": "蒜頭3瓣切約2毫米均勻薄片（太薄極易燒焦），將牛油10克對半分成兩份備用。"
+      },
+      {
+        "step_no": 3,
+        "old": "平底鑊加入一半牛油，中火加熱後放入牛肉粒。",
+        "text": "平底鑊中火燒熱後融化第一半牛油（5克），單層平鋪放入牛柳粒、彼此留少許空隙免互相蒸出水氣。"
+      },
+      {
+        "step_no": 4,
+        "old": "每面煎約 30 至 45 秒，煎至表面焦香。",
+        "text": "每面先煎約30至45秒至表面焦香上色，期間不要急於頻繁翻動，讓美拉德焦香定形。"
+      },
+      {
+        "step_no": 5,
+        "old": "加入餘下牛油和蒜片，拌炒至蒜片出香味。",
+        "text": "轉中小火加入餘下一半牛油（5克）及蒜片，輕快翻炒約1至2分鐘至蒜片轉微金黃並釋出濃郁牛油蒜香（見邊緣變啡即防過火）。"
+      },
+      {
+        "step_no": 6,
+        "old": "確認最厚牛肉粒中心達75°C並維持至少30秒，按大小調整時間後上碟；不能只用每面數十秒或外皮焦香判斷已熟。",
+        "text": "以乾淨食物溫度計量度最厚牛柳粒中心達75°C並維持至少30秒（切勿單憑每面數十秒或外皮焦香判斷熟度），確認全熟即關火連蒜片上碟。"
+      }
+    ],
+    "old_fingerprint": "a52b9ecd8dba7407269618466314a3c5db7d95f71f87150b905092ded167c4d8",
+    "new_fingerprint": "9863753ae2f061e70dba7bd781fa53ed850e05cd9c4552421f79a44b20763fe0",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "a52b9ecd8dba7407269618466314a3c5db7d95f71f87150b905092ded167c4d8",
+      "cooking_tips": [
+        "牛油前後分段用，蒜片後下，避免從一開始就陪牛肉高溫煎至發苦。",
+        "每面三四十秒不能保證厚牛柳粒熟透，應檢查最厚中心，不以微嫩作唯一完成標準。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒菜心」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "9863753ae2f061e70dba7bd781fa53ed850e05cd9c4552421f79a44b20763fe0",
+      "cooking_tips": [
+        "這道屬西式牛油黑椒風味，與中式生抽蠔油版「蒜片牛肉粒」不同；關鍵在於牛油分兩半下且蒜片後放，避免蒜片陪牛肉從頭高溫煎至焦苦。",
+        "牛柳粒下鑊前必須用廚房紙吸乾水並單層排開；若一次堆成一團，肉汁會迅速滲出變成「煮牛肉」而無法煎出焦香表面。",
+        "厚切牛柳粒往往外焦內生，按大小適度延後收火時間並以探針確認最厚一粒中心達75°C維持至少30秒，安全又避免過度乾柴。",
+        "可先用同一個平底鑊快煎或另爐炒好青菜，最後才開鑊煎牛柳粒，出鑊即食最能保留牛油蒜香與肉汁。"
+      ],
+      "pairing_suggestions": [
+        "可配「清炒菜心」及白飯；如要加湯，可選「海帶豆腐湯」，各道份量分開計。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "4b437b93-e3ec-4399-8f76-de6dac058eb7",
+    "slug": "kelp-tofu-soup-xhs",
+    "name": "海帶豆腐湯",
+    "method": "boiled",
+    "meal_role": "soup",
+    "selection_reason": "全站食譜配搭建議引用達 83 次（全站排名第 1 滾湯），屬高頻「兩餸一湯」核心湯品。",
+    "old_description": "海帶與豆腐煮成清湯，味道清鮮，豆腐柔滑。",
+    "new_description": "80克已泡發海帶配薑片先滾出清鮮海味，再輕輕滑入120克切件豆腐煮至內外熱透，只需18分鐘與極少鹽即可完成一碗清淡解膩的家常滾湯。",
+    "expected_ingredients": [
+      {
+        "id": "1f9d9cf1-0053-4ff2-ad75-77ea33c24582",
+        "name": "海帶",
+        "quantity": 80,
+        "unit": "g",
+        "note": "已泡發濕海帶重量，不是乾海帶",
+        "optional": false
+      },
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 350,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "97bfe128-a7b7-4b58-89fb-caa68463405a",
+        "name": "薑",
+        "quantity": 1,
+        "unit": "slice",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "e1e7092a-1363-4e6b-b60c-fb332c7d0c82",
+        "name": "豆腐",
+        "quantity": 120,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "海帶切段；豆腐切件；薑切片。",
+        "text": "確認80克海帶為已泡發濕海帶（如為鹽漬品先沖洗並浸水去鹹），瀝水切適口段；豆腐120克沖淨切約2厘米方件；薑1片切片。"
+      },
+      {
+        "step_no": 2,
+        "old": "鍋中加入清水350毫升，放入海帶和薑片。",
+        "text": "湯鍋倒入清水350毫升，冷水放入海帶段與薑片，方便海帶鮮味隨水溫慢慢釋出。"
+      },
+      {
+        "step_no": 3,
+        "old": "大火煮滾後轉中火，煮 8 至 10 分鐘讓海帶出味。",
+        "text": "大火煮滾後轉中火加蓋滾約8至10分鐘，讓海帶煮軟並釋出清甜鮮香湯底。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入豆腐，輕輕推開，避免豆腐碎。",
+        "text": "輕輕沿鍋邊滑入豆腐件，以湯匙背輕推散開切忌大力攪拌，避免把豆腐弄碎令清湯變濁。"
+      },
+      {
+        "step_no": 5,
+        "old": "再煮 3 分鐘至豆腐熱透。",
+        "text": "維持中細火續煮約3分鐘至豆腐中心完全熱透，避免大火猛滾撞碎豆腐。"
+      },
+      {
+        "step_no": 6,
+        "old": "加入鹽約1/8茶匙調味，試味後即可。",
+        "text": "先試湯底鹹度（鹽漬海帶可能已有底味），再按需要加入鹽1/8茶匙拌勻，試味合意即可關火盛碗。"
+      }
+    ],
+    "old_fingerprint": "8e7f8a3cc582e33e6ba81d767ba9bdd0df776bcf69b7d80a6d680c5d6be61178",
+    "new_fingerprint": "55ae2cce9827fe3cfc2f8c77b05b86e4e2d29b4bcdb7e9c1a635e7561bf45a6e",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "8e7f8a3cc582e33e6ba81d767ba9bdd0df776bcf69b7d80a6d680c5d6be61178",
+      "cooking_tips": [
+        "海帶依包裝完成泡發或去鹽，不能把乾品與濕海帶按相同重量直接替換。",
+        "豆腐後下並輕推，煮至中心熱透才調味，避免煮碎而令清湯混濁。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」與「蒜蓉西蘭花」，再按需要配主食；本頁的湯不是另外的飯量。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "55ae2cce9827fe3cfc2f8c77b05b86e4e2d29b4bcdb7e9c1a635e7561bf45a6e",
+      "cooking_tips": [
+        "材料表的80克是指已泡發濕海帶重量；乾海帶浸水後會膨脹數倍，切勿直接量80克乾海帶落鍋，否則整鍋湯會擠滿海帶且過鹹。",
+        "市售鹽漬海帶結或海帶絲表面含鹽量偏高，落鍋前先沖洗及浸換一次清水，最後放1/8茶匙鹽前務必先試湯味。",
+        "豆腐放進湯後只用湯匙背輕輕推動並改中細火，既能熱透中心又可保持湯色清澈、豆腐完整滑溜。",
+        "準備「兩餸一湯」時可先開細爐煲海帶湯，趁煮海帶的10分鐘備好主菜與炒青菜，最後落豆腐剛好隨主菜同步開飲。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」與「蒜蓉西蘭花」，再按需要配主食；本頁的湯不是另外的飯量。"
+      ],
+      "references": []
+    }
+  },
+  {
+    "id": "c5ba657e-15c2-4d48-9d33-bfc70ead04e9",
+    "slug": "spinach-tofu-soup-xhs",
+    "name": "菠菜豆腐湯",
+    "method": "boiled",
+    "meal_role": "soup",
+    "selection_reason": "全站食譜配搭建議引用達 50 次（全站排名第 2 滾湯），與海帶豆腐湯並列家常快手清湯主力。",
+    "old_description": "菠菜與豆腐煮成清湯，菜味清甜，豆腐柔滑。",
+    "new_description": "薑絲起湯滾熱後先放120克豆腐煮透，最後下100克洗淨菠菜輕壓滾1至2分鐘即成，保留菠菜翠綠清甜與豆腐滑嫩，16分鐘輕鬆配成一餐。",
+    "expected_ingredients": [
+      {
+        "id": "4d32e561-50ac-4bb4-be6e-43c12a72e397",
+        "name": "水",
+        "quantity": 300,
+        "unit": "ml",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "92a6a27a-ad0b-4375-b166-935d7455c9ff",
+        "name": "鹽",
+        "quantity": 0.125,
+        "unit": "tsp",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "97bfe128-a7b7-4b58-89fb-caa68463405a",
+        "name": "薑",
+        "quantity": 1,
+        "unit": "slice",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "e1e7092a-1363-4e6b-b60c-fb332c7d0c82",
+        "name": "豆腐",
+        "quantity": 120,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      },
+      {
+        "id": "ee18904d-df59-496e-9894-4d82f32f1f47",
+        "name": "菠菜",
+        "quantity": 100,
+        "unit": "g",
+        "note": null,
+        "optional": false
+      }
+    ],
+    "step_changes": [
+      {
+        "step_no": 1,
+        "old": "菠菜洗淨切段，豆腐切件，薑切絲。",
+        "text": "菠菜100克去老根徹底洗淨泥沙後切段（厚梗與嫩葉可略分開）；豆腐120克切均勻小件；薑1片切幼絲。"
+      },
+      {
+        "step_no": 2,
+        "old": "鍋中加入清水約 300 毫升，放入薑絲煮滾。",
+        "text": "小湯鍋加入清水300毫升及薑絲，大火煮滾約1分鐘讓薑香散入湯中辟走草青味。"
+      },
+      {
+        "step_no": 3,
+        "old": "加入豆腐，中火煮 2 分鐘至豆腐熱透。",
+        "text": "沿鍋邊滑入豆腐件，轉中火煮約2分鐘至豆腐內外熱透、輕輕浮起。"
+      },
+      {
+        "step_no": 4,
+        "old": "加入菠菜，輕輕壓入湯中。",
+        "text": "放入菠菜段（可先下菜梗15秒再落菜葉），用筷子輕輕壓入熱湯中浸沒，不要用力攪動免弄碎豆腐。"
+      },
+      {
+        "step_no": 5,
+        "old": "煮 1 至 2 分鐘至菠菜剛熟。",
+        "text": "中火續煮約1至2分鐘至菠菜剛熟轉深綠即準備熄火，避免久滾令菠菜發黃變爛或加重澀味。"
+      },
+      {
+        "step_no": 6,
+        "old": "加入鹽約1/8茶匙調味，試味後即可。",
+        "text": "加入鹽1/8茶匙輕推融勻，試味後即時上碗，趁清甜熱辣與主菜一同享用。"
+      }
+    ],
+    "old_fingerprint": "4b8c9ff1f45d3cd427b9bab30204e227a25bfd7d7c50c831dccf29a02e975473",
+    "new_fingerprint": "43cb2eea7f80870050cfe8e2b714861207ec1a14da78b2e4a433407b31dc2651",
+    "old_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-11-13",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "4b8c9ff1f45d3cd427b9bab30204e227a25bfd7d7c50c831dccf29a02e975473",
+      "cooking_tips": [
+        "豆腐先熱透才下菠菜，葉菜軟化便檢查，避免豆腐和菠菜一起長時間煮爛。",
+        "菠菜輕壓入熱湯而不大力攪，既讓葉片均勻受熱，也較不會弄碎豆腐。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」與「蒜蓉西蘭花」，再按需要配主食；本頁的湯不是另外的飯量。"
+      ],
+      "references": []
+    },
+    "new_guidance": {
+      "version": 1,
+      "reviewed_on": "2026-12-16",
+      "review_method": "desk_review_not_test_cooked",
+      "source_fingerprint": "43cb2eea7f80870050cfe8e2b714861207ec1a14da78b2e4a433407b31dc2651",
+      "cooking_tips": [
+        "順序必須是「先煮熱豆腐、最後才落菠菜」：豆腐需要2分鐘熱透，而菠菜只需1至2分鐘即熟，同時間下鍋會把菠菜煮至發黃軟爛。",
+        "菠菜葉柄容易藏細沙，下湯前必須分開葉柄洗淨並略瀝水，避免沙粒沉底影響整碗清湯口感。",
+        "若擔心菠菜帶微澀草酸味，可另先用滾水快速汆燙菠菜15秒瀝起再放進豆腐湯，湯色更清亮但須留意不要煮過時。",
+        "這碗滾湯全程只需16分鐘兼毋須用油，配蒸水蛋、煎魚或炒肉片晚餐時非常解膩，安排在最後一道開爐亦可保持蔬菜色澤翠綠。"
+      ],
+      "pairing_suggestions": [
+        "可配「蒸水蛋」與「蒜蓉西蘭花」，再按需要配主食；本頁的湯不是另外的飯量。"
+      ],
+      "references": []
+    }
+  }
+]
