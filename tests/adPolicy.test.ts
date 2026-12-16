@@ -20,7 +20,22 @@ describe('reviewed advertising policy', () => {
   it.each(['/login', '/auth/callback', '/account-help', '/generate', '/my-plans', '/my-plans/private', '/favorites', '/profile', '/admin', '/api/shopping-list', '/404', '/500', '/_error', '/', '/recipes', '/privacy', '/new-page', '/recipes/[id]?redirect=/login'])('denies %s', route => {
     expect(isPublicAdPage(route)).toBe(false);
   });
-  it.each(['/recipes/[id]', '/30-minute-dinner-recipes', '/50-classic-hk-recipes', '/7-day-dinner-plan', '/hong-kong-market-shopping-guide'])('permits only designated public route %s', route => {
+  it.each([
+    '/recipes/[id]',
+    '/30-minute-dinner-recipes',
+    '/50-classic-hk-recipes',
+    '/7-day-dinner-plan',
+    '/meal-plan-example',
+    '/hong-kong-market-shopping-guide',
+    '/healthy-dinner-guide',
+    '/ingredient-pairing-guide',
+    '/hk-single-burner-cooking-order',
+    '/frozen-meat-and-fish-defrosting-guide',
+    '/hong-kong-leafy-greens-storage-and-stir-fry',
+    '/hk-home-cooking-pantry-basics',
+    '/workweek-lunchbox-prep-guide',
+    '/steamed-dishes-temperature-and-timing-guide',
+  ])('permits only designated public route %s', route => {
     expect(isPublicAdPage(route)).toBe(true);
   });
 });

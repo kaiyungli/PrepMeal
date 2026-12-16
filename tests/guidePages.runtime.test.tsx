@@ -17,6 +17,13 @@ const { loadMealPlanExampleMock } = vi.hoisted(() => ({ loadMealPlanExampleMock:
 vi.mock('@/features/guides/samplePlan.server', () => ({ loadMealPlanExample: loadMealPlanExampleMock }));
 import HealthyDinnerGuide from '@/pages/healthy-dinner-guide';
 import IngredientPairingGuide from '@/pages/ingredient-pairing-guide';
+import SevenDayPlan from '@/pages/7-day-dinner-plan';
+import SingleBurnerCookingOrderGuide from '@/pages/hk-single-burner-cooking-order';
+import FrozenDefrostingGuide from '@/pages/frozen-meat-and-fish-defrosting-guide';
+import LeafyGreensStorageAndStirFryGuide from '@/pages/hong-kong-leafy-greens-storage-and-stir-fry';
+import PantryBasicsGuide from '@/pages/hk-home-cooking-pantry-basics';
+import WorkweekLunchboxGuide from '@/pages/workweek-lunchbox-prep-guide';
+import SteamedDishesGuide from '@/pages/steamed-dishes-temperature-and-timing-guide';
 import About from '@/pages/about';
 import HomeSamplePlan from '@/components/home/HomeSamplePlan';
 import HomePlannerIntro from '@/components/home/HomePlannerIntro';
@@ -205,5 +212,48 @@ describe('guide pages render real content on the server', () => {
     expect(html).toContain('去骨雞腿肉');
     expect(html).toContain('href="/recipes/sc"');
     expect(html).toContain('href="/recipes/sv"');
+  });
+
+  it('7-day dinner plan covers Monday through Sunday and links to the 5-night example', () => {
+    const examples = [
+      'garlic-chicken-pasta', 'tomato-tofu-rice', 'prepmeal-batch2-04', 'garlic-butter-shrimp-pasta',
+      'vegetable-egg-fried-rice', 'black-bean-steamed-pork-ribs', 'poached-baby-napa',
+      'potato-braised-chicken-wings', 'fuzzy-melon-pork-soup',
+    ].map((slug, i) => ({
+      id: `ex-${i}`, slug, url_slug: slug, name: `示範菜${slug}`,
+      base_servings: 1, prep_time_minutes: 5, cook_time_minutes: 15, total_time_minutes: 20,
+    }));
+    const html = renderToString(<SevenDayPlan recipes={[recipe('m1')]} examples={examples} />);
+    expect(html).toContain('星期一');
+    expect(html).toContain('星期六');
+    expect(html).toContain('星期日');
+    expect(html).toContain('href="/recipes/black-bean-steamed-pork-ribs"');
+    expect(html).toContain('href="/recipes/fuzzy-melon-pork-soup"');
+    expect(html).toContain('href="/meal-plan-example"');
+    expect(html).not.toMatch(/試煮|實煮|已實測/);
+  });
+
+  it.each([
+    ['hk-single-burner-cooking-order', SingleBurnerCookingOrderGuide, '/recipes/steamed-pork-patty'],
+    ['frozen-meat-and-fish-defrosting-guide', FrozenDefrostingGuide, '/recipes/black-bean-steamed-fish-fillet'],
+    ['hong-kong-leafy-greens-storage-and-stir-fry', LeafyGreensStorageAndStirFryGuide, '/recipes/garlic-spinach'],
+    ['hk-home-cooking-pantry-basics', PantryBasicsGuide, '/recipes/minced-pork-vermicelli-pot'],
+    ['workweek-lunchbox-prep-guide', WorkweekLunchboxGuide, '/recipes/curry-chicken'],
+    ['steamed-dishes-temperature-and-timing-guide', SteamedDishesGuide, '/recipes/steamed-egg'],
+  ] as const)('renders substantial original HK guide %s with Article schema and valid recipe links', (slug, Component, expectedRecipeHref) => {
+    const html = renderToString(<Component />);
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    const mainText = (container.querySelector('main')?.textContent ?? '').replace(/\s+/g, '');
+    expect(mainText.length).toBeGreaterThanOrEqual(800);
+    expect(html).toContain(`"@type":"Article"`);
+    expect(html).toContain(`https://eatwhathk.com/${slug}`);
+    expect(html).toContain(`href="${expectedRecipeHref}"`);
+    expect(html).not.toMatch(/試煮|實煮|已實測/);
+    const hrefs = [...container.querySelectorAll('main a[href^="/recipes/"]')].map(a => a.getAttribute('href') || '');
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      expect(href).not.toMatch(/prepmeal-|-xhs$/);
+    }
   });
 });

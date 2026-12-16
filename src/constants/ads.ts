@@ -27,8 +27,19 @@ export const ADS_CONFIG = {
 };
 
 const PUBLIC_GUIDES = new Set([
-  '/30-minute-dinner-recipes', '/50-classic-hk-recipes',
-  '/7-day-dinner-plan', '/hong-kong-market-shopping-guide',
+  '/30-minute-dinner-recipes',
+  '/50-classic-hk-recipes',
+  '/7-day-dinner-plan',
+  '/meal-plan-example',
+  '/hong-kong-market-shopping-guide',
+  '/healthy-dinner-guide',
+  '/ingredient-pairing-guide',
+  '/hk-single-burner-cooking-order',
+  '/frozen-meat-and-fish-defrosting-guide',
+  '/hong-kong-leafy-greens-storage-and-stir-fry',
+  '/hk-home-cooking-pantry-basics',
+  '/workweek-lunchbox-prep-guide',
+  '/steamed-dishes-temperature-and-timing-guide',
 ]);
 
 // Use Next's route-file pathname, not a URL containing a query, private id or
