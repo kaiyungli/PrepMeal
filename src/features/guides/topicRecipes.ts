@@ -1,8 +1,9 @@
+import { isCleanIndexableSlug } from '@/lib/seoIndexing';
 import type { GuideRecipe } from './guideRecipes';
 
-// Catalogue-backed recipe lists for the ingredient and healthy-dinner guides.
-// Every list is chosen from current public data, so a guide never links to a
-// recipe that has been hidden or renamed.
+// Catalogue-backed clean indexable recipe lists for the ingredient and healthy-dinner guides.
+// Every list is chosen from verified curated public data, so a guide never links to a
+// noindex batch, un-deepened, hidden, or renamed recipe.
 
 export interface TopicRecipe extends GuideRecipe {
   primary_protein?: string | null;
@@ -15,8 +16,8 @@ export interface TopicRecipe extends GuideRecipe {
 function isTopicRecipe(value: unknown): value is TopicRecipe {
   if (!value || typeof value !== 'object') return false;
   const row = value as Record<string, unknown>;
-  return typeof row.id === 'string' && typeof row.slug === 'string' && Boolean(row.slug.trim())
-    && !/[/?#]/.test(row.slug) && typeof row.name === 'string' && Boolean(row.name.trim());
+  return typeof row.id === 'string' && isCleanIndexableSlug(row.slug)
+    && typeof row.name === 'string' && Boolean(row.name.trim());
 }
 
 const num = (value: unknown): number | null =>

@@ -171,3 +171,138 @@ export async function fetchCuratedRecipeIndexCatalog() {
     return null;
   }
 }
+
+const RECOMMENDED_CARD_FIELDS = `${CARD_FIELDS.trim()}, base_servings, meal_role, diet, source_data`;
+const CURATED_GUIDE_FIELDS = `${HOME_FIELDS}, meal_role, source_data`;
+
+function editorialReviewedOn(row: { source_data?: unknown }): string {
+  const sd = row?.source_data;
+  if (!sd || typeof sd !== 'object' || Array.isArray(sd)) return '';
+  const eg = (sd as Record<string, unknown>).editorial_guidance;
+  if (!eg || typeof eg !== 'object' || Array.isArray(eg)) return '';
+  const rev = (eg as Record<string, unknown>).reviewed_on;
+  return typeof rev === 'string' ? rev : '';
+}
+
+function compareNullableDateDesc(a: string | null | undefined, b: string | null | undefined): number {
+  if (!a && !b) return 0;
+  if (!a) return 1;
+  if (!b) return -1;
+  const ta = new Date(a).getTime();
+  const tb = new Date(b).getTime();
+  if (Number.isNaN(ta) && Number.isNaN(tb)) return 0;
+  if (Number.isNaN(ta)) return 1;
+  if (Number.isNaN(tb)) return -1;
+  return tb - ta;
+}
+
+export function sortCuratedFirst<
+  T extends { id: string; slug?: string | null; created_at?: string | null; source_data?: unknown },
+>(rows: T[], verifiedIds: ReadonlySet<string>): T[] {
+  return [...rows].sort((a, b) => {
+    const aCurated = verifiedIds.has(String(a.id));
+    const bCurated = verifiedIds.has(String(b.id));
+    if (aCurated !== bCurated) return aCurated ? -1 : 1;
+    if (aCurated && bCurated) {
+      const revDiff = editorialReviewedOn(b).localeCompare(editorialReviewedOn(a));
+      if (revDiff !== 0) return revDiff;
+      const slugDiff = String(a.slug ?? '').localeCompare(String(b.slug ?? ''));
+      if (slugDiff !== 0) return slugDiff;
+      return String(b.id).localeCompare(String(a.id));
+    }
+    const dateDiff = compareNullableDateDesc(a.created_at, b.created_at);
+    if (dateDiff !== 0) return dateDiff;
+    return String(b.id).localeCompare(String(a.id));
+  });
+}
+
+function stripCuratedVerificationFields<T extends Record<string, unknown>>(
+  row: T,
+  extraInternalKeys: ReadonlySet<string> = new Set(),
+): Omit<T, 'source_data' | 'source_fingerprint'> {
+  const clean: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(row)) {
+    if (key === 'source_data' || key === 'source_fingerprint' || extraInternalKeys.has(key)) continue;
+    clean[key] = value;
+  }
+  return clean as Omit<T, 'source_data' | 'source_fingerprint'>;
+}
+
+/**
+ * Fetches server-side /recipes initial cards ordered with verified curated recipes first,
+ * falling back to remaining public recipes ordered by newest. Strips internal fields.
+ */
+export async function fetchRecommendedRecipesForServerWithTotal(limit = 24) {
+  if (!supabaseServer) throw new Error('Recipe catalogue is not configured');
+  const { filterVerifiedIndexableRecipes } = await import(
+    '@/features/recipes/mappers/curatedRecipeIndexing.server'
+  );
+  const rows: Array<CuratedRecipeCandidateRow & { created_at?: string | null } & Record<string, unknown>> = [];
+  let total: number | null = null;
+  for (let from = 0; ; from += LINK_PAGE_SIZE) {
+    const { data, error, count } = await supabaseServer
+      .from('recipes')
+      .select(RECOMMENDED_CARD_FIELDS, { count: 'exact' })
+      .eq('is_public', true)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(from, from + LINK_PAGE_SIZE - 1);
+    if (error || !data || count == null) throw new Error('Unable to load recipe catalogue');
+    if (total !== null && count !== total) throw new Error('Unable to load recipe catalogue');
+    total = count;
+    const pageRows = data as unknown as Array<
+      CuratedRecipeCandidateRow & { created_at?: string | null } & Record<string, unknown>
+    >;
+    rows.push(...pageRows);
+    if (rows.length === total) break;
+    if (pageRows.length < LINK_PAGE_SIZE || rows.length > total) {
+      throw new Error('Unable to load complete recipe catalogue');
+    }
+  }
+  const verified = await filterVerifiedIndexableRecipes(supabaseServer, rows);
+  if (!verified) throw new Error('Unable to verify curated recipe catalogue');
+  const verifiedIds = new Set(verified.map(row => String(row.id)));
+  const internalKeys = new Set(['base_servings', 'meal_role', 'diet']);
+  const recipes = sortCuratedFirst(rows, verifiedIds)
+    .slice(0, limit)
+    .map(row => stripCuratedVerificationFields(row, internalKeys));
+  return { recipes, total: total ?? 0 };
+}
+
+/**
+ * Returns ONLY verified curated clean recipes for guide recommendation lists,
+ * excluding prepmeal-*, -xhs, consolidation candidates, un-deepened, and stale-fingerprint rows.
+ */
+export async function fetchVerifiedCuratedGuideCatalog() {
+  if (!supabaseServer) return null;
+  const { filterVerifiedIndexableRecipes } = await import(
+    '@/features/recipes/mappers/curatedRecipeIndexing.server'
+  );
+  try {
+    const rows: Array<CuratedRecipeCandidateRow & Record<string, unknown>> = [];
+    let total: number | null = null;
+    for (let from = 0; ; from += LINK_PAGE_SIZE) {
+      const { data, error, count } = await supabaseServer
+        .from('recipes')
+        .select(CURATED_GUIDE_FIELDS, { count: 'exact' })
+        .eq('is_public', true)
+        .not('slug', 'is', null)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, from + LINK_PAGE_SIZE - 1);
+      if (error || !data || count == null) return null;
+      if (total !== null && count !== total) return null;
+      total = count;
+      const pageRows = data as unknown as Array<CuratedRecipeCandidateRow & Record<string, unknown>>;
+      rows.push(...pageRows);
+      if (rows.length === total) break;
+      if (pageRows.length < LINK_PAGE_SIZE || rows.length > total) return null;
+    }
+    const verified = await filterVerifiedIndexableRecipes(supabaseServer, rows);
+    if (!verified) return null;
+    const internalKeys = new Set(['meal_role']);
+    return verified.map(row => stripCuratedVerificationFields(row, internalKeys));
+  } catch {
+    return null;
+  }
+}

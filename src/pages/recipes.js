@@ -91,7 +91,7 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
           initialSearchQuery: initialUrlState.searchQuery,
           initialSortBy: initialUrlState.sortBy,
         }
-      : undefined
+      : { initialSortBy: 'recommended' }
   );
 
   const routerReady = Boolean(router?.isReady);
@@ -186,7 +186,7 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
 
   const { recipes, totalCount, loading, fetchError, loadMore, hasMore, loadingMore, isListSettled } = useFilteredRecipes(
     initialRecipes || [],
-    { filters, searchQuery, sortBy, limit: 100, initialTotalCount }
+    { filters, searchQuery, sortBy, initialSortBy: 'recommended', limit: 100, initialTotalCount }
   );
   useNavigationDataReady('recipes', () => !loading && !favoritesLoading && isListSettled(), Boolean(fetchError || favoritesError));
   
@@ -330,11 +330,11 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
 export async function getStaticProps() {
   const _start = Date.now();
   console.log('[recipes-page] getStaticProps_start');
-  const { fetchRecipesForServerWithTotal, fetchCuratedRecipeIndexCatalog } = await import('@/lib/recipesServer');
+  const { fetchRecommendedRecipesForServerWithTotal, fetchCuratedRecipeIndexCatalog } = await import('@/lib/recipesServer');
   const { groupRecipeIndex } = await import('@/features/recipes/recipeLinks');
   try {
     const [{ recipes: initialRecipes, total: initialTotalCount }, curatedCatalogue] = await Promise.all([
-      fetchRecipesForServerWithTotal(24),
+      fetchRecommendedRecipesForServerWithTotal(24),
       fetchCuratedRecipeIndexCatalog(),
     ]);
     const recipeIndex = curatedCatalogue ? groupRecipeIndex(curatedCatalogue) : null;

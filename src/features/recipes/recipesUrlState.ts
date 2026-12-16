@@ -19,6 +19,7 @@ export interface RecipesUrlState {
 }
 
 const VALID_SORT_VALUES = new Set([
+  'recommended',
   'newest',
   'oldest',
   'popular',
@@ -80,12 +81,12 @@ export function parseRecipesQuery(
 ): RecipesUrlState {
   const filters = createEmptyRecipeFilters();
   if (!query || typeof query !== 'object') {
-    return { searchQuery: '', sortBy: 'newest', filters };
+    return { searchQuery: '', sortBy: 'recommended', filters };
   }
 
   const searchQuery = readSingleQueryParam(query, 'q');
   const rawSort = readSingleQueryParam(query, 'sort').trim();
-  const sortBy = VALID_SORT_VALUES.has(rawSort) ? rawSort : 'newest';
+  const sortBy = VALID_SORT_VALUES.has(rawSort) ? rawSort : 'recommended';
 
   for (const group of GROUP_DEFS) {
     if (Object.prototype.hasOwnProperty.call(query, group.key)) {
@@ -107,8 +108,8 @@ export function serializeRecipesQuery(state: {
     query.q = trimmedSearch;
   }
 
-  const sortBy = typeof state.sortBy === 'string' ? state.sortBy.trim() : 'newest';
-  if (VALID_SORT_VALUES.has(sortBy) && sortBy !== 'newest') {
+  const sortBy = typeof state.sortBy === 'string' ? state.sortBy.trim() : 'recommended';
+  if (VALID_SORT_VALUES.has(sortBy) && sortBy !== 'recommended') {
     query.sort = sortBy;
   }
 

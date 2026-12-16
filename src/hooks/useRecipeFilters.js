@@ -121,7 +121,7 @@ export function useRecipeFilters(options = {}) {
       protein_high: { get: (r) => r.protein_g ?? r.proteinG ?? null, ascending: false },
     };
 
-    const sortConfig = SORT_FIELDS[sortBy];
+    const sortConfig = sortBy === 'recommended' ? null : SORT_FIELDS[sortBy];
     if (sortConfig) {
       const { get, ascending } = sortConfig;
       const idDirection = sortBy === 'oldest' ? 1 : -1;

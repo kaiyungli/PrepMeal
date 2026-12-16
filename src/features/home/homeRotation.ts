@@ -2,6 +2,7 @@ import examples from './homeExamples.json';
 import type { RecipeDetailRow } from '@/features/recipes/services/getRecipeDetail';
 import { matchesSlotRole, type SlotRoleRecipe } from '@/lib/slotRoles';
 import { findRecipeBySlug } from '@/constants/recipeSlugRenames';
+import { isCleanIndexableSlug } from '@/lib/seoIndexing';
 
 export const HOME_EXAMPLES = examples;
 export const HOME_ISR_SECONDS = 300;
@@ -13,6 +14,7 @@ export type HomeRecipe = SlotRoleRecipe & Partial<CardFacts> & {
   total_time_minutes: number | null; base_servings: number; is_public: boolean;
   method?: string | null;
   flavor?: string[] | null;
+  is_curated_indexable?: boolean;
 };
 export type FeaturedRecipe = Pick<HomeRecipe, 'id' | 'slug' | 'name'> &
   Partial<Pick<HomeRecipe, 'image_url' | 'total_time_minutes' | 'difficulty' | 'calories_per_serving' | 'protein_g' | 'method' | 'primary_protein' | 'dish_type'>>;
@@ -58,7 +60,7 @@ export function featuredCandidates(catalogue: FeaturedRecipe[], limit = 36): Fea
   // A stable hash spreads the bounded pool through the catalogue instead of only newest recipes.
   const hash = (s: string) => [...s].reduce((n, c) => Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
   return catalogue.filter(recipe => {
-    if (!recipe.slug?.trim() || /[\s/?#\\<>]/.test(recipe.slug) || !hasUsablePhoto(recipe.image_url) || seen.has(recipe.slug)) return false;
+    if (!isCleanIndexableSlug(recipe.slug) || !hasUsablePhoto(recipe.image_url) || seen.has(recipe.slug)) return false;
     seen.add(recipe.slug); return true;
   }).sort((a, b) => hash(a.slug) - hash(b.slug) || a.slug.localeCompare(b.slug)).slice(0, limit)
     .map(({ id, slug, name, image_url, total_time_minutes, difficulty, calories_per_serving, protein_g, method, primary_protein, dish_type }) => ({

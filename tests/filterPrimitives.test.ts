@@ -141,11 +141,11 @@ describe('RecipeSortSelect: value/change behavior and accessible label', () => {
     expect(onChange).toHaveBeenCalledWith('popular');
   });
 
-  it('exposes the same 6 sort options everywhere it is used', () => {
-    render(createElement(RecipeSortSelect, { id: 'sort-c', value: 'newest', onChange: vi.fn() }));
+  it('exposes the same 7 sort options everywhere it is used', () => {
+    render(createElement(RecipeSortSelect, { id: 'sort-c', value: 'recommended', onChange: vi.fn() }));
     const select = screen.getByRole('combobox', { name: '排序方式' });
     const values = within(select).getAllByRole('option').map(o => (o as HTMLOptionElement).value);
-    expect(values).toEqual(['newest', 'oldest', 'popular', 'time_short', 'calories_low', 'protein_high']);
+    expect(values).toEqual(['recommended', 'newest', 'oldest', 'popular', 'time_short', 'calories_low', 'protein_high']);
   });
 
   it('links the visible label to the select via id/htmlFor, using the given id', () => {

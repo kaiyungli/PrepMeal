@@ -143,3 +143,26 @@ it('excludes a corrupt or throwing calculation as a whole and retains other comp
   const candidates = await createSampleLoader(plan)(catalogue(), async () => true);
   expect(candidates.map(c => c.id)).toEqual(HOME_EXAMPLES.slice(2).map(e => e.id));
 });
+
+it('prioritizes verified curated recipes for featuredRecipes without leaking internal fields', async () => {
+  const baseRows = catalogue();
+  const curatedPool = baseRows.slice(0, 14).map(r => ({
+    ...r,
+    is_curated_indexable: true,
+    source_data: { editorial_guidance: { source_fingerprint: 'secret-fp' } },
+  }));
+  const unverifiedClean = baseRows.slice(14).map(r => ({
+    ...r,
+    is_curated_indexable: false,
+    source_data: { editorial_guidance: { source_fingerprint: 'unverified-fp' } },
+  }));
+  const content = await loadHomeContent(0, {
+    catalogue: async () => [...curatedPool, ...unverifiedClean],
+    plan: vi.fn(fakePlan),
+    image: async () => true,
+  });
+  const curatedSlugs = new Set(curatedPool.map(r => r.slug));
+  expect(content.featuredRecipes.length).toBeGreaterThanOrEqual(12);
+  expect(content.featuredRecipes.every(r => curatedSlugs.has(r.slug))).toBe(true);
+  expect(JSON.stringify(content.featuredRecipes)).not.toMatch(/source_data|source_fingerprint|is_curated_indexable/);
+});

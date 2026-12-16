@@ -19,16 +19,30 @@ describe('ingredient guide lists', () => {
     expect(data.byProtein.beef).toEqual([]);
     expect(data.vegSides.map(r => r.id)).toEqual(['6']);
   });
+
+  it('excludes prepmeal-*, -xhs, and consolidation noindex slugs from ingredient guide lists', () => {
+    const data = selectIngredientGuide([
+      row('clean', { primary_protein: 'chicken', method: 'steamed', dish_type: 'main' }),
+      { id: 'batch', slug: 'prepmeal-batch2-04', name: '批次', primary_protein: 'chicken', method: 'stir_fry', dish_type: 'main' },
+      { id: 'xhs', slug: 'garlic-chicken-xhs', name: '舊址', primary_protein: 'chicken', method: 'fried', dish_type: 'main' },
+      { id: 'dup', slug: 'egg-fried-rice', name: '蛋炒飯', primary_protein: 'egg', method: 'stir_fry', dish_type: 'main' },
+      { id: 'cuc', slug: 'cucumber-scrambled-egg', name: '青瓜炒蛋', primary_protein: 'egg', method: 'stir_fry', dish_type: 'main' },
+    ]);
+    expect(data.byProtein.chicken.map(r => r.slug)).toEqual(['s-clean']);
+    expect(data.byProtein.egg).toEqual([]);
+  });
 });
 
 describe('healthy guide lists', () => {
-  it('uses per-serving estimates and leaves out rows without calories', () => {
+  it('uses per-serving estimates and leaves out rows without calories or non-indexable slugs', () => {
     const data = selectHealthyGuide([
       row('lean', { dish_type: 'main', calories_per_serving: 380, protein_g: 30 }),
       row('rich', { dish_type: 'main', calories_per_serving: 700, protein_g: 40 }),
       row('lowp', { dish_type: 'main', calories_per_serving: 300, protein_g: 10 }),
       row('nokcal', { dish_type: 'main', calories_per_serving: null, protein_g: 30 }),
+      { id: 'batch-lean', slug: 'prepmeal-batch4-15', name: '批次雞', dish_type: 'main', calories_per_serving: 350, protein_g: 35 },
       row('meal', { is_complete_meal: true, calories_per_serving: '550' }),
+      { id: 'dup-meal', slug: 'egg-fried-rice', name: '蛋炒飯', is_complete_meal: true, calories_per_serving: 390 },
       row('bigmeal', { is_complete_meal: true, calories_per_serving: 800 }),
     ]);
     expect(data.leanMains.map(r => r.id)).toEqual(['lean']);
