@@ -27,13 +27,25 @@ describe('generated meal card interactions', () => {
     fireEvent.click(screen.getByRole('button', { name: '換一道' }));
     expect(props.onReplace).toHaveBeenCalledWith('mon', 0);
   });
-  it('keeps lock state explicit and routes unlock to the selected slot', () => {
+  it('keeps lock state explicit near the action bar and routes unlock to the selected slot', () => {
     const props = setup(true);
     const unlock = screen.getByRole('button', { name: '解鎖' });
     expect(unlock.getAttribute('aria-pressed')).toBe('true');
+    expect(unlock.className).toContain('bg-[#9B6035]');
+    expect(screen.getByText('已鎖定・重新生成時會保留此菜式')).toBeTruthy();
     fireEvent.click(unlock);
     expect(props.onUnlock).toHaveBeenCalledWith('mon', 0);
     expect(props.onLock).not.toHaveBeenCalled();
+  });
+  it('hides the locked hint and active button fill when unlocked', () => {
+    const props = setup(false);
+    const lock = screen.getByRole('button', { name: '鎖定' });
+    expect(lock.getAttribute('aria-pressed')).toBe('false');
+    expect(lock.className).not.toContain('bg-[#9B6035]');
+    expect(screen.queryByText('已鎖定・重新生成時會保留此菜式')).toBeNull();
+    fireEvent.click(lock);
+    expect(props.onLock).toHaveBeenCalledWith('mon', 0);
+    expect(props.onUnlock).not.toHaveBeenCalled();
   });
   it('reveals removal through more actions and preserves the add-to-gap callback', () => {
     const props = setup();

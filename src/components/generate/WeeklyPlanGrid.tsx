@@ -136,7 +136,7 @@ export default function WeeklyPlanGrid({
               return (
                 <div key={index} className="relative">
                   {recipe ? (
-                    <div className="bg-white rounded-lg overflow-hidden flex flex-col">
+                    <div className={`bg-white rounded-lg overflow-hidden flex flex-col ${isLocked ? 'ring-2 ring-[#9B6035]/40' : ''}`}>
                       <div 
                         className="aspect-video relative cursor-pointer overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B6035]"
                         onMouseEnter={() => handleRecipePrefetch(recipe, 'hover')}
@@ -160,7 +160,7 @@ export default function WeeklyPlanGrid({
                           </div>
                         )}
                         {isLocked && (
-                          <div className="absolute top-2 right-2 bg-white/95 text-[#3A2010] text-xs px-2 py-1 rounded-md">
+                          <div className="absolute top-2 right-2 bg-[#9B6035] text-white text-xs font-medium px-2.5 py-1 rounded-md shadow-sm">
                             已鎖定
                           </div>
                         )}
@@ -194,6 +194,11 @@ export default function WeeklyPlanGrid({
                             )}
                           </div>
                         ) : null}
+                        {isLocked && (
+                          <p className="mt-2 rounded-md border border-[#E6D5BC] bg-[#FAF3E6] px-2.5 py-1.5 text-xs font-medium text-[#794B2B]">
+                            已鎖定・重新生成時會保留此菜式
+                          </p>
+                        )}
                         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EEE7DB] pt-3">
                           <button
                             onClick={() => onReplace(day.key, index)}
@@ -204,7 +209,11 @@ export default function WeeklyPlanGrid({
                           <button
                             aria-pressed={isLocked}
                             onClick={() => isLocked ? onUnlock(day.key, index) : onLock(day.key, index)}
-                            className="min-h-10 whitespace-nowrap text-sm border border-[#E0CBB2] text-[#65482F] rounded-lg px-3 py-2 hover:bg-[#F8F3E8] focus-visible:outline-2 focus-visible:outline-[#9B6035]"
+                            className={`min-h-10 whitespace-nowrap text-sm border rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-[#9B6035] ${
+                              isLocked
+                                ? 'border-[#9B6035] bg-[#9B6035] font-semibold text-white hover:bg-[#84502D]'
+                                : 'border-[#E0CBB2] text-[#65482F] hover:bg-[#F8F3E8]'
+                            }`}
                           >
                             {isLocked ? '解鎖' : '鎖定'}
                           </button>
