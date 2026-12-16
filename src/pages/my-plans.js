@@ -18,7 +18,12 @@ export default function MyPlansPage() {
   const accountKey = JSON.stringify([auth.isAuthenticated, auth.user?.id]);
   // Signed out: forget the cached list so the next sign-in reloads it.
   if (!auth.loading && !auth.isAuthenticated) clearMyPlans();
-  return <AccountPlansPage key={accountKey} auth={auth} />;
+  return (
+    <>
+      <Head><title>我的餐單 - 今晚食乜</title></Head>
+      <AccountPlansPage key={accountKey} auth={auth} />
+    </>
+  );
 }
 
 function AccountPlansPage({ auth }) {
@@ -167,7 +172,6 @@ function AccountPlansPage({ auth }) {
     <>
       <Header {...headerCtrl} />
       
-      <Head><title>我的餐單 - 今晚食乜</title></Head>
       <div className="min-h-screen bg-[#F8F3E8] py-8">
         <div className="max-w-[1200px] mx-auto px-4">
           <div className="flex justify-between items-center mb-6">

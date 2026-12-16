@@ -4,7 +4,7 @@ import InformationPage, { SiteContact } from '@/components/layout/InformationPag
 
 export default function Privacy() {
   return (
-    <InformationPage title="私隱政策" description="了解今晚食乜的帳戶資料、瀏覽器草稿、離線採購進度及廣告資料處理。" path="/privacy">
+    <InformationPage title="私隱政策" description="了解今晚食乜的帳戶資料、瀏覽器草稿、離線採購進度及廣告資料處理。" path="/privacy" updatedDate="2026年12月16日">
       <section>
         <h2>本政策的範圍</h2>
         <p>本政策說明今晚食乜（eatwhathk.com）在提供食譜、餐單及購物清單服務時如何處理資料。你可以不登入瀏覽公開食譜及生成餐單；亦可預覽生成餐單的購物清單；收藏及雲端保存等帳戶功能需要登入。</p>
@@ -42,8 +42,8 @@ export default function Privacy() {
       </section>
       <section>
         <h2>Google AdSense、Cookie及廣告選擇</h2>
-        <p>本站設有Google AdSense廣告整合。在廣告服務啟用並載入的頁面，Google及其他廣告供應商可能使用Cookie、網頁信標、IP位址或其他識別技術，處理瀏覽網址、裝置及廣告互動等資料，以提供及量度廣告、防止濫用，並按適用設定或同意狀態提供個人化廣告。</p>
-        <p>你可查閱<a href="https://policies.google.com/technologies/partner-sites?hl=zh-HK">Google如何使用合作夥伴網站及應用程式的資料</a>，並透過<a href="https://adssettings.google.com/">Google廣告設定</a>管理廣告個人化。關閉個人化不等於移除廣告或停止所有廣告量度。</p>
+        <p>本站設有Google AdSense廣告整合。在廣告服務啟用並載入的頁面，包括Google在內的第三方供應商會使用Cookie，根據你過往瀏覽本網站或互聯網上其他網站的記錄放送廣告；Google使用廣告Cookie亦讓Google及其合作夥伴可根據你瀏覽本網站及／或其他網站的記錄向你放送廣告。Google及其他第三方廣告供應商亦可能配合使用網頁信標、IP位址或其他識別技術，處理瀏覽網址、裝置及廣告互動等資料，以提供及量度廣告、防止濫用，並按適用設定或同意狀態提供個人化廣告。</p>
+        <p>你可查閱<a href="https://policies.google.com/technologies/partner-sites?hl=zh-HK">Google如何使用合作夥伴網站及應用程式的資料</a>，並透過<a href="https://adssettings.google.com/">Google廣告設定</a>選擇停用個人化廣告；如欲選擇停用參與計劃的第三方供應商透過Cookie提供個人化廣告，亦可前往<a href="https://www.aboutads.info/choices/">aboutads.info</a>了解及管理相關選擇。關閉個人化不等於移除廣告或停止所有廣告量度。</p>
         <p>你可使用下方或頁尾的「管理私隱選項」，在Google同意服務可用及適用時重新開啟介面，選擇同意、不同意或管理選項。請在Google介面內完成選擇；本站不會把按下入口當作已同意或已撤回。</p>
         <PrivacyOptionsButton />
         <p>如服務未載入、受到瀏覽器阻擋或不適用於你目前的地區，入口會顯示提示，不會為此載入廣告。你亦可透過瀏覽器管理Cookie及網站資料；Google帳戶廣告設定不能代替網站上的同意選擇，清除網站資料亦可能令你登出及失去未同步草稿。</p>
