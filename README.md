@@ -1,4 +1,5 @@
 # PrepMeal 🥘
+<!-- AI Team draft PR smoke test -->
 
 Smart Weekly Meal Planner
 
