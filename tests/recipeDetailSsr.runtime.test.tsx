@@ -330,4 +330,59 @@ describe('Recipe detail server HTML', () => {
     expect(html).not.toContain('娃娃菜切半後瀝乾');
     expect(heroTag(html)).toContain('loading="lazy"');
   });
+
+  it('omits noindex on deepened curated recipes and emits noindex,follow on legacy, duplicate, and prepmeal-* recipes', () => {
+    const curatedHtml = renderToString(<RecipeDetail recipe={{ ...RECIPE, slug: 'steamed-pork-patty', is_indexable: true }} error={null} />);
+    expect(curatedHtml).not.toContain('name="robots"');
+
+    for (const nonIndexable of [
+      { ...RECIPE, slug: 'steamed-pork-patty', is_indexable: false },
+      { ...RECIPE, slug: 'egg-fried-rice', is_indexable: true },
+      { ...RECIPE, slug: 'prepmeal-batch2-01', is_indexable: true },
+      { ...RECIPE, slug: 'garlic-napa' },
+    ]) {
+      const html = renderToString(<RecipeDetail recipe={nonIndexable} error={null} />);
+      expect(html).toContain('<meta name="robots" content="noindex,follow"/>');
+    }
+  });
+
+  it('computes is_indexable=false when a deepened recipe has a stale editorial fingerprint', () => {
+    const row: RecipeDetailRow = {
+      id: '374129b7-f1a7-46c7-8d6a-3b549be55348',
+      slug: 'steamed-pork-patty',
+      name: '香菇蒸肉餅',
+      image_url: 'https://images.unsplash.com/photo-test',
+      cuisine: 'chinese',
+      difficulty: 'easy',
+      method: 'steamed',
+      total_time_minutes: 25,
+      cook_time_minutes: 15,
+      prep_time_minutes: 10,
+      calories_per_serving: 350,
+      protein_g: 24,
+      carbs_g: 8,
+      fat_g: 22,
+      meal_role: 'protein_main',
+      primary_protein: 'pork',
+      dish_type: 'main',
+      diet: null,
+      is_complete_meal: false,
+      created_at: '2026-01-01T00:00:00Z',
+      base_servings: 1,
+      ingredients: [],
+      steps: [{ step_no: 1, text: '拌勻肉餅材料蒸熟', time_seconds: null }],
+      source_data: {
+        editorial_guidance: {
+          version: 1,
+          reviewed_on: '2026-12-15',
+          source_fingerprint: 'stale-mismatch',
+          cooking_tips: ['貼士一', '貼士二', '貼士三', '貼士四'],
+          pairing_suggestions: ['可配清炒菜心。'],
+        },
+      },
+    };
+    const normalized = normalizeRecipeDetail(row);
+    expect(normalized.is_indexable).toBe(false);
+    expect(JSON.stringify(normalized)).not.toMatch(/source_fingerprint|reviewed_on|desk_review_not_test_cooked/);
+  });
 });

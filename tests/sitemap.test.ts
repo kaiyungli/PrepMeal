@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const db = vi.hoisted(() => ({ rows: [] as Array<{ slug: string; updated_at: string | null }>, ranges: [] as Array<[number, number]>, failFrom: -1, throws: false, missing: false }));
+type SitemapDbRow = { slug: string; updated_at: string | null; source_data?: unknown };
+
+const db = vi.hoisted(() => ({ rows: [] as SitemapDbRow[], ranges: [] as Array<[number, number]>, failFrom: -1, throws: false, missing: false }));
 vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     from: () => {
@@ -24,6 +26,15 @@ vi.mock('@supabase/supabase-js', () => ({
 
 import { getServerSideProps, toLastmod } from '@/pages/sitemap.xml';
 
+const deepened = (reviewedOn = '2026-12-16') => ({
+  editorial_guidance: {
+    version: 1,
+    reviewed_on: reviewedOn,
+    cooking_tips: ['備料', '火候', '失手補救', '配搭次序'],
+    pairing_suggestions: ['可配清炒時蔬。'],
+  },
+});
+
 async function render() {
   const res = { statusCode: 0, headers: {} as Record<string, string>, body: '',
     setHeader(name: string, value: string) { this.headers[name] = value; },
@@ -39,23 +50,44 @@ beforeEach(() => {
 });
 
 describe('sitemap.xml', () => {
-  it('adds lastmod from updated_at to recipe URLs', async () => {
-    db.rows = [{ slug: 'tomato-egg', updated_at: '2026-10-25T07:42:28.123+00:00' }];
+  it('adds lastmod from updated_at to indexable recipe URLs', async () => {
+    db.rows = [{ slug: 'steamed-pork-patty', updated_at: '2026-12-15T07:42:28.123+00:00', source_data: deepened('2026-12-15') }];
     const res = await render();
-    expect(res.body).toContain('<loc>https://eatwhathk.com/recipes/tomato-egg</loc>\n    <lastmod>2026-10-25</lastmod>');
+    expect(res.body).toContain('<loc>https://eatwhathk.com/recipes/steamed-pork-patty</loc>\n    <lastmod>2026-12-15</lastmod>');
   });
 
   it('omits lastmod when the date is unknown, and on static pages', async () => {
-    db.rows = [{ slug: 'no-date', updated_at: null }];
+    db.rows = [{ slug: 'no-date', updated_at: null, source_data: deepened() }];
     const res = await render();
     expect(res.body).not.toContain('<lastmod>');
     expect(res.body).toContain('<loc>https://eatwhathk.com/recipes/no-date</loc>');
   });
 
-  it('lists every public recipe instead of stopping at a fixed limit', async () => {
-    db.rows = Array.from({ length: 1001 }, (_, i) => ({ slug: `r-${i}`, updated_at: '2026-11-01T00:00:00Z' }));
+  it('excludes un-deepened, prepmeal-*, and consolidation-duplicate recipes from the sitemap', async () => {
+    db.rows = [
+      { slug: 'steamed-pork-patty', updated_at: '2026-12-15T00:00:00Z', source_data: deepened('2026-12-15') },
+      { slug: 'legacy-dish', updated_at: '2026-11-13T00:00:00Z', source_data: deepened('2026-11-13') },
+      { slug: 'prepmeal-batch2-01', updated_at: '2026-12-16T00:00:00Z', source_data: deepened('2026-12-16') },
+      { slug: 'egg-fried-rice', updated_at: '2026-12-16T00:00:00Z', source_data: deepened('2026-12-16') },
+      { slug: 'no-guidance', updated_at: '2026-12-16T00:00:00Z', source_data: null },
+    ];
     const res = await render();
-    expect(res.body.match(/\/recipes\/r-\d+</g)).toHaveLength(1001);
+    expect(res.body).toContain('/recipes/steamed-pork-patty</loc>');
+    expect(res.body).not.toContain('/recipes/legacy-dish');
+    expect(res.body).not.toContain('/recipes/prepmeal-batch2-01');
+    expect(res.body).not.toContain('/recipes/egg-fried-rice');
+    expect(res.body).not.toContain('/recipes/no-guidance');
+  });
+
+  it('pages through all public recipes past offset 1000 so deepened recipes on later pages are included', async () => {
+    db.rows = Array.from({ length: 1001 }, (_, i) => ({
+      slug: `r-${i}`,
+      updated_at: '2026-12-16T00:00:00Z',
+      source_data: i === 1000 || i < 5 ? deepened() : null,
+    }));
+    const res = await render();
+    expect(res.body.match(/\/recipes\/r-\d+</g)).toHaveLength(6);
+    expect(res.body).toContain('/recipes/r-1000</loc>');
     expect(db.ranges).toEqual([[0, 999], [1000, 1999]]);
   });
 
@@ -65,10 +97,9 @@ describe('sitemap.xml', () => {
   });
 });
 
-
 describe('sitemap failure responses', () => {
   it.each([0, 1000])('never caches partial output after a failure at offset %i', async from => {
-    db.rows = Array.from({ length: 1001 }, (_, i) => ({ slug: `r-${i}`, updated_at: null }));
+    db.rows = Array.from({ length: 1001 }, (_, i) => ({ slug: `r-${i}`, updated_at: null, source_data: deepened() }));
     db.failFrom = from;
     const res = await render();
     expect(res.statusCode).toBe(503);

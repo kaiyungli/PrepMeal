@@ -318,7 +318,7 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
             </div>
           )}
 
-          <RecipeIndex groups={recipeIndex} />
+          <RecipeIndex groups={recipeIndex} curated />
         </div>
       </div>
 
@@ -330,14 +330,14 @@ export default function RecipesPage({ initialRecipes, initialTotalCount, recipeI
 export async function getStaticProps() {
   const _start = Date.now();
   console.log('[recipes-page] getStaticProps_start');
-  const { fetchRecipesForServerWithTotal, fetchRecipeLinkCatalog } = await import('@/lib/recipesServer');
+  const { fetchRecipesForServerWithTotal, fetchCuratedRecipeIndexCatalog } = await import('@/lib/recipesServer');
   const { groupRecipeIndex } = await import('@/features/recipes/recipeLinks');
   try {
-    const [{ recipes: initialRecipes, total: initialTotalCount }, linkCatalogue] = await Promise.all([
+    const [{ recipes: initialRecipes, total: initialTotalCount }, curatedCatalogue] = await Promise.all([
       fetchRecipesForServerWithTotal(24),
-      fetchRecipeLinkCatalog(),
+      fetchCuratedRecipeIndexCatalog(),
     ]);
-    const recipeIndex = linkCatalogue ? groupRecipeIndex(linkCatalogue) : null;
+    const recipeIndex = curatedCatalogue ? groupRecipeIndex(curatedCatalogue) : null;
     const duration_ms = Date.now() - _start;
     console.log('[recipes-page] getStaticProps_done', {
       duration_ms,

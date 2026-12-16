@@ -107,14 +107,16 @@ export function RelatedRecipeLinks({ related, pairingsAlreadyShown = false }: { 
   );
 }
 
-/** Server-rendered index of every public recipe, grouped by meal role. */
-export function RecipeIndex({ groups }: { groups?: RecipeIndexGroup[] | null }) {
+/** Server-rendered index of public recipes (all or curated), grouped by meal role. */
+export function RecipeIndex({ groups, curated = false }: { groups?: RecipeIndexGroup[] | null; curated?: boolean }) {
   if (!groups || !groups.length) return null;
   const total = groups.reduce((n, g) => n + g.recipes.length, 0);
   return (
     <section className="mt-12 rounded-2xl bg-white p-6 shadow-sm text-[#5A4030]" aria-labelledby="recipe-index">
-      <h2 id="recipe-index" className="mb-2 text-xl font-bold text-[#3A2010]">全部食譜目錄</h2>
-      <p className="mb-6 text-sm">按菜式類型列出全部 {total} 個食譜，全部以 1 人份計，點入可睇材料、步驟同營養資料。</p>
+      <h2 id="recipe-index" className="mb-2 text-xl font-bold text-[#3A2010]">{curated ? '精選食譜目錄' : '全部食譜目錄'}</h2>
+      <p className="mb-6 text-sm">{curated
+        ? `按菜式類型列出 ${total} 個重點整理食譜，全部以 1 人份計，點入可睇完整材料、烹調貼士、晚餐配搭同營養資料；亦可用上方搜尋瀏覽全部公開食譜。`
+        : `按菜式類型列出全部 ${total} 個食譜，全部以 1 人份計，點入可睇材料、步驟同營養資料。`}</p>
       {groups.map(g => (
         <div key={g.key} className="mb-6">
           <h3 className="mb-3 font-semibold text-[#3A2010]">{g.title}（{g.recipes.length}）</h3>

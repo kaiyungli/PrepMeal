@@ -86,6 +86,7 @@ export async function fetchRecipesForServerWithTotal(limit = 24) {
 }
 
 const LINK_FIELDS = 'id, slug, name, meal_role, is_complete_meal, primary_protein, cuisine, method, flavor';
+const CURATED_INDEX_FIELDS = 'id, slug, name, meal_role, is_complete_meal, source_data';
 const LINK_PAGE_SIZE = 1000;
 
 /**
@@ -113,6 +114,49 @@ export async function fetchRecipeLinkCatalog() {
       if (rows.length === total) break;
       // A lower API row limit must not turn an incomplete list into the full index.
       if (data.length < LINK_PAGE_SIZE || rows.length > total) return null;
+    }
+    return rows;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Curated indexable recipes for the SSR /recipes directory, excluding thin/un-deepened,
+ * prepmeal-* internal slugs, and consolidation candidates without leaking source_data.
+ */
+export async function fetchCuratedRecipeIndexCatalog() {
+  if (!supabaseServer) return null;
+  const { isIndexableRecipeRow } = await import('@/lib/seoIndexing');
+  try {
+    const rows = [];
+    let total: number | null = null;
+    let scanned = 0;
+    for (let from = 0; ; from += LINK_PAGE_SIZE) {
+      const { data, error, count } = await supabaseServer
+        .from('recipes')
+        .select(CURATED_INDEX_FIELDS, { count: 'exact' })
+        .eq('is_public', true)
+        .not('slug', 'is', null)
+        .order('slug', { ascending: true })
+        .range(from, from + LINK_PAGE_SIZE - 1);
+      if (error || !data || count == null) return null;
+      if (total !== null && count !== total) return null;
+      total = count;
+      scanned += data.length;
+      for (const row of data) {
+        if (isIndexableRecipeRow(row)) {
+          rows.push({
+            id: row.id,
+            slug: row.slug,
+            name: row.name,
+            meal_role: row.meal_role,
+            is_complete_meal: row.is_complete_meal,
+          });
+        }
+      }
+      if (scanned === total) break;
+      if (data.length < LINK_PAGE_SIZE || scanned > total) return null;
     }
     return rows;
   } catch {

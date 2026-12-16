@@ -113,6 +113,9 @@ describe('recipe link sections' , () => {
     const index = renderToString(<RecipeIndex groups={[{ key: 'soup', title: '湯', recipes: [{ slug: 'corn-soup', name: '粟米湯' }] }]} />);
     expect(index).toContain('全部食譜目錄');
     expect(index).toContain('href="/recipes/corn-soup"');
+    const curatedIndex = renderToString(<RecipeIndex curated groups={[{ key: 'soup', title: '湯', recipes: [{ slug: 'fuzzy-melon-pork-soup', name: '節瓜瘦肉湯' }] }]} />);
+    expect(curatedIndex).toContain('精選食譜目錄');
+    expect(curatedIndex).toContain('href="/recipes/fuzzy-melon-pork-soup"');
     const related = renderToString(<RelatedRecipeLinks related={{ pairWith: [{ slug: 'v1', name: '蒜蓉菜心' }], similar: [] }} />);
     expect(related).toContain('href="/recipes/v1"');
     expect(related).toContain('href="/generate"');

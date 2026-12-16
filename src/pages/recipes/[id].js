@@ -8,6 +8,7 @@ import { measurePageLoadMetrics } from '@/utils/perf';
 import { DEFAULT_OG_IMAGE } from '@/constants/site';
 import { RelatedRecipeLinks } from '@/components/recipes/RecipeLinkSections';
 import { canonicalRecipeSlug } from '@/constants/recipeSlugRenames';
+import { isIndexableRecipeDetail } from '@/lib/seoIndexing';
 
 /**
  * Recipe Detail Page - dumb shell only
@@ -54,12 +55,14 @@ export default function RecipeDetail({ recipe, error, related = null }) {
   };
 
   const recipeUrl = `https://eatwhathk.com/recipes/${encodeURIComponent(safeRecipe.slug || safeRecipe.id)}`;
+  const indexable = isIndexableRecipeDetail(safeRecipe);
 
   return (
     <>
       <Head>
         {/* One string: React renders a <title> with several children as empty. */}
         <title>{`${safeRecipe.name} - 今晚食乜`}</title>
+        {!indexable && <meta name="robots" content="noindex,follow" key="robots" />}
         <meta name="description" content={safeRecipe.description || safeRecipe.name} />
         <link rel="canonical" href={recipeUrl} />
         {/* Share previews (WhatsApp, Facebook): recipe photo, else the site card */}
@@ -78,7 +81,7 @@ export default function RecipeDetail({ recipe, error, related = null }) {
         <div className="min-h-screen bg-[#F8F3E8]">
           <div className="max-w-[800px] mx-auto py-6 px-4">
             {/* Standalone page: full recipe in server HTML, hero is the LCP image */}
-            <RecipeDetailContent recipe={safeRecipe} pairingLinks={related?.pairWith} dinnerCombinations={related?.dinners} showAds deferHeavySections={false} heroPriority />
+            <RecipeDetailContent recipe={safeRecipe} pairingLinks={related?.pairWith} dinnerCombinations={related?.dinners} showAds={indexable} deferHeavySections={false} heroPriority />
             <RelatedRecipeLinks related={related} pairingsAlreadyShown />
           </div>
         </div>

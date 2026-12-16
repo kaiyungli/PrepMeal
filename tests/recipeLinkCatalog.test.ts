@@ -9,9 +9,17 @@ vi.mock('@/lib/supabaseServer', () => ({ supabaseServer: {
     } };
   } }); } }),
 } }));
-import { fetchRecipeLinkCatalog } from '@/lib/recipesServer';
+import { fetchCuratedRecipeIndexCatalog, fetchRecipeLinkCatalog } from '@/lib/recipesServer';
 beforeEach(() => { range.mockReset(); visibility.mockReset(); slugFilter.mockReset(); selection.mockReset(); });
 const page = (n: number, count: number) => ({ data: Array.from({ length: n }, (_, i) => ({ slug: `recipe-${i}` })), error: null, count });
+const deepenedSource = {
+  editorial_guidance: {
+    version: 1,
+    reviewed_on: '2026-12-16',
+    cooking_tips: ['備料', '火候', '補救', '配搭'],
+  },
+};
+
 describe('public recipe link catalogue completeness', () => {
   it('returns a complete catalogue and a genuinely empty catalogue', async () => {
     range.mockResolvedValueOnce(page(3, 3)).mockResolvedValueOnce(page(0, 0));
@@ -38,5 +46,42 @@ describe('public recipe link catalogue completeness', () => {
     expect(await fetchRecipeLinkCatalog()).toBeNull();
     range.mockRejectedValueOnce(new Error('unreachable'));
     expect(await fetchRecipeLinkCatalog()).toBeNull();
+  });
+});
+
+describe('curated recipe index catalogue', () => {
+  it('filters to indexable deepened recipes, strips source_data, and pages completely', async () => {
+    const firstPage = Array.from({ length: 1000 }, (_, i) => ({
+      id: `id-${i}`,
+      slug: i === 0 ? 'steamed-pork-patty' : i === 1 ? 'prepmeal-batch2-01' : i === 2 ? 'egg-fried-rice' : `thin-${i}`,
+      name: `菜${i}`,
+      meal_role: 'protein_main',
+      is_complete_meal: false,
+      source_data: i <= 2 ? deepenedSource : null,
+    }));
+    const secondPage = [{
+      id: 'id-1000',
+      slug: 'mapo-tofu',
+      name: '麻婆豆腐',
+      meal_role: 'protein_main',
+      is_complete_meal: false,
+      source_data: deepenedSource,
+    }];
+    range.mockResolvedValueOnce({ data: firstPage, error: null, count: 1001 })
+      .mockResolvedValueOnce({ data: secondPage, error: null, count: 1001 });
+
+    const curated = await fetchCuratedRecipeIndexCatalog();
+    expect(selection).toHaveBeenCalledWith('id, slug, name, meal_role, is_complete_meal, source_data', { count: 'exact' });
+    expect(range.mock.calls).toEqual([[0, 999], [1000, 1999]]);
+    expect(curated).toEqual([
+      { id: 'id-0', slug: 'steamed-pork-patty', name: '菜0', meal_role: 'protein_main', is_complete_meal: false },
+      { id: 'id-1000', slug: 'mapo-tofu', name: '麻婆豆腐', meal_role: 'protein_main', is_complete_meal: false },
+    ]);
+    expect(curated?.[0]).not.toHaveProperty('source_data');
+  });
+
+  it('returns null when count mismatches or fetch fails', async () => {
+    range.mockResolvedValueOnce({ data: [{ id: '1', slug: 'a', name: 'A', source_data: deepenedSource }], error: null, count: 5 });
+    expect(await fetchCuratedRecipeIndexCatalog()).toBeNull();
   });
 });

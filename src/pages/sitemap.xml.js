@@ -1,5 +1,6 @@
 // Dynamic sitemap with recipe URLs
 import { createClient } from '@supabase/supabase-js';
+import { isIndexableRecipeRow } from '@/lib/seoIndexing';
 
 const BASE_URL = 'https://eatwhathk.com';
 const PAGE_SIZE = 1000;
@@ -78,7 +79,7 @@ async function fetchRecipeSlugs() {
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await supabase
         .from('recipes')
-        .select('slug, updated_at')
+        .select('slug, updated_at, source_data')
         .eq('is_public', true)
         .order('slug', { ascending: true })
         .range(from, from + PAGE_SIZE - 1);
@@ -111,10 +112,10 @@ export async function getServerSideProps({ res }) {
     return { props: {} };
   }
 
-  // Add recipe URLs
+  // Add curated indexable recipe URLs only
   if (recipes && recipes.length > 0) {
     for (const recipe of recipes) {
-      if (recipe.slug) {
+      if (isIndexableRecipeRow(recipe)) {
         urls.push({
           loc: `/recipes/${recipe.slug}`,
           lastmod: recipe.updated_at,
