@@ -136,11 +136,15 @@ export function useGeneratePlan(options: UseGeneratePlanOptions) {
 
     // Explain empty slots and dropped locks once per Generate, not per slot.
     const summary = summarizeGeneratedPlan(newPlan, compositionConfig.slotRoles, lockedSlots, lockedRecipes);
-    // A lock whose recipe was dropped, or whose slot was already empty (recipe
-    // removed while locked), would now pin a recipe the user never chose.
+    // Release incompatible locks, locks left on empty slots, and locks on days dropped by shrinking daysPerWeek.
     const releasedLockKeys = [
       ...summary.droppedLockKeys,
-      ...Object.keys(lockedSlots).filter(key => lockedSlots[key] && !lockedRecipes[key]),
+      ...Object.keys(lockedSlots).filter((key) => {
+        if (!lockedSlots[key]) return false;
+        if (!lockedRecipes[key]) return true;
+        const [day, indexStr] = key.split('-');
+        return !newPlan[day]?.[Number(indexStr)];
+      }),
     ];
     if (releasedLockKeys.length > 0) {
       setLockedSlots(prev => {

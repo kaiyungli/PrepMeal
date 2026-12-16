@@ -142,6 +142,8 @@ interface UseGenerateHandlersOptions {
   budget?: string;
   weeklyPlan: Record<string, (Recipe | null)[]>;
   setWeeklyPlan: import('react').Dispatch<import('react').SetStateAction<Record<string, (Recipe | null)[]>>>;
+  lockedSlots?: Record<string, boolean>;
+  unlockSlot?: (dayKey: string, index: number) => void;
   filteredRecipes: Recipe[];
   clearFilters: () => void;
   actionsClearAll: () => void;
@@ -154,6 +156,8 @@ interface UseGenerateHandlersOptions {
 export function useGenerateHandlers({
   weeklyPlan,
   setWeeklyPlan,
+  lockedSlots,
+  unlockSlot,
   filteredRecipes,
   clearFilters,
   actionsClearAll,
@@ -165,6 +169,15 @@ export function useGenerateHandlers({
 }: UseGenerateHandlersOptions) {
 
   const handleAddRandomRecipe = useCallback((dayKey: string, slotIndex: number): void => {
+    const slotKey = `${dayKey}-${slotIndex}`;
+    const hasExistingRecipe = Boolean(weeklyPlan[dayKey]?.[slotIndex]);
+    if (hasExistingRecipe && lockedSlots?.[slotKey]) {
+      notify?.('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
+      return;
+    }
+    if (!hasExistingRecipe && lockedSlots?.[slotKey]) {
+      unlockSlot?.(dayKey, slotIndex);
+    }
     const composition = dailyComposition || 'meat_veg';
     const nextSlotRole = getSlotRoleForIndex(composition, slotIndex);
     
@@ -212,15 +225,21 @@ export function useGenerateHandlers({
       dayRecipes[slotIndex] = randomWithReasons;
       return { ...prev, [dayKey]: dayRecipes };
     });
-  }, [weeklyPlan, filteredRecipes, setWeeklyPlan, dailyComposition, budget, allowCompleteMeal, notify]);
+  }, [weeklyPlan, lockedSlots, unlockSlot, filteredRecipes, setWeeklyPlan, dailyComposition, budget, allowCompleteMeal, notify]);
 
   const removeRecipe = useCallback((dayKey: string, index: number): void => {
+    const slotKey = `${dayKey}-${index}`;
+    if (lockedSlots?.[slotKey]) {
+      notify?.('此菜式已鎖定，請先解鎖再移除。', 'info', FEEDBACK_DURATION_MS);
+      return;
+    }
+    unlockSlot?.(dayKey, index);
     setWeeklyPlan((prev: Record<string, (Recipe | null)[]>) => {
       const dayRecipes = [...(prev[dayKey] || [])];
       dayRecipes[index] = null;
       return { ...prev, [dayKey]: dayRecipes };
     });
-  }, [setWeeklyPlan]);
+  }, [lockedSlots, notify, setWeeklyPlan, unlockSlot]);
 
   const handleClearAll = useCallback((): void => {
     actionsClearAll();

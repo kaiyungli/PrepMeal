@@ -102,6 +102,8 @@ export function useGeneratePageController({
   const handlers = useGenerateHandlers({
     weeklyPlan: plan.weeklyPlan,
     setWeeklyPlan: plan.setWeeklyPlan,
+    lockedSlots: plan.lockedSlots,
+    unlockSlot: plan.unlockSlot,
     filteredRecipes,
     clearFilters,
     actionsClearAll: actions.handleClearAll,
