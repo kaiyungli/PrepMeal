@@ -59,6 +59,7 @@ export function isCleanIndexableSlug(slug: unknown): slug is string {
     slug.trim() === slug &&
     !/[\s/?#\\]/.test(slug) &&
     !slug.startsWith('prepmeal-') &&
+    !slug.endsWith('-xhs') &&
     !CONSOLIDATION_NOINDEX_SLUGS.has(slug)
   );
 }

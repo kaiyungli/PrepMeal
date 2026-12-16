@@ -63,11 +63,12 @@ describe('sitemap.xml', () => {
     expect(res.body).toContain('<loc>https://eatwhathk.com/recipes/no-date</loc>');
   });
 
-  it('excludes un-deepened, prepmeal-*, and consolidation-duplicate recipes from the sitemap', async () => {
+  it('excludes un-deepened, prepmeal-*, -xhs, and consolidation-duplicate recipes from the sitemap', async () => {
     db.rows = [
       { slug: 'steamed-pork-patty', updated_at: '2026-12-15T00:00:00Z', source_data: deepened('2026-12-15') },
       { slug: 'legacy-dish', updated_at: '2026-11-13T00:00:00Z', source_data: deepened('2026-11-13') },
       { slug: 'prepmeal-batch2-01', updated_at: '2026-12-16T00:00:00Z', source_data: deepened('2026-12-16') },
+      { slug: 'garlic-napa-xhs', updated_at: '2026-12-16T00:00:00Z', source_data: deepened('2026-12-16') },
       { slug: 'egg-fried-rice', updated_at: '2026-12-16T00:00:00Z', source_data: deepened('2026-12-16') },
       { slug: 'no-guidance', updated_at: '2026-12-16T00:00:00Z', source_data: null },
     ];
@@ -75,6 +76,7 @@ describe('sitemap.xml', () => {
     expect(res.body).toContain('/recipes/steamed-pork-patty</loc>');
     expect(res.body).not.toContain('/recipes/legacy-dish');
     expect(res.body).not.toContain('/recipes/prepmeal-batch2-01');
+    expect(res.body).not.toContain('/recipes/garlic-napa-xhs');
     expect(res.body).not.toContain('/recipes/egg-fried-rice');
     expect(res.body).not.toContain('/recipes/no-guidance');
   });

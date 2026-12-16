@@ -53,11 +53,20 @@ describe('curated recipe index catalogue', () => {
   it('filters to indexable deepened recipes, strips source_data, and pages completely', async () => {
     const firstPage = Array.from({ length: 1000 }, (_, i) => ({
       id: `id-${i}`,
-      slug: i === 0 ? 'steamed-pork-patty' : i === 1 ? 'prepmeal-batch2-01' : i === 2 ? 'egg-fried-rice' : `thin-${i}`,
+      slug:
+        i === 0
+          ? 'steamed-pork-patty'
+          : i === 1
+            ? 'prepmeal-batch2-01'
+            : i === 2
+              ? 'egg-fried-rice'
+              : i === 3
+                ? 'garlic-napa-xhs'
+                : `thin-${i}`,
       name: `菜${i}`,
       meal_role: 'protein_main',
       is_complete_meal: false,
-      source_data: i <= 2 ? deepenedSource : null,
+      source_data: i <= 3 ? deepenedSource : null,
     }));
     const secondPage = [{
       id: 'id-1000',

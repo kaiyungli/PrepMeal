@@ -331,7 +331,7 @@ describe('Recipe detail server HTML', () => {
     expect(heroTag(html)).toContain('loading="lazy"');
   });
 
-  it('omits noindex on deepened curated recipes and emits noindex,follow on legacy, duplicate, and prepmeal-* recipes', () => {
+  it('omits noindex on deepened curated recipes and emits noindex,follow on legacy, duplicate, -xhs, and prepmeal-* recipes', () => {
     const curatedHtml = renderToString(<RecipeDetail recipe={{ ...RECIPE, slug: 'steamed-pork-patty', is_indexable: true }} error={null} />);
     expect(curatedHtml).not.toContain('name="robots"');
 
@@ -339,6 +339,7 @@ describe('Recipe detail server HTML', () => {
       { ...RECIPE, slug: 'steamed-pork-patty', is_indexable: false },
       { ...RECIPE, slug: 'egg-fried-rice', is_indexable: true },
       { ...RECIPE, slug: 'prepmeal-batch2-01', is_indexable: true },
+      { ...RECIPE, slug: 'garlic-napa-xhs', is_indexable: true },
       { ...RECIPE, slug: 'garlic-napa' },
     ]) {
       const html = renderToString(<RecipeDetail recipe={nonIndexable} error={null} />);

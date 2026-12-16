@@ -56,11 +56,28 @@ describe('curated recipe indexability', () => {
     expect(isIndexableRecipeRow({ slug: 'steamed-pork-patty', source_data: { editorial_guidance: { version: 1, reviewed_on: '2026-12-16', cooking_tips: ['a', '  ', 'c'] } } })).toBe(false);
   });
 
-  it('excludes prepmeal-* slugs and all consolidation near-duplicate slugs even if deepened', () => {
+  it('excludes prepmeal-*, -xhs, and all consolidation near-duplicate slugs even if deepened', () => {
     const source_data = deepenedSourceData('2026-12-16', 4);
-    for (const slug of ['prepmeal-25-01-nikujaga', 'prepmeal-batch2-04', '', null, 'bad slug', ...CONSOLIDATION_NOINDEX_SLUGS]) {
+    for (const slug of [
+      'prepmeal-25-01-nikujaga',
+      'prepmeal-batch2-04',
+      'cold-tomato-xhs',
+      'garlic-napa-xhs',
+      'kelp-tofu-soup-xhs',
+      'spinach-tofu-soup-xhs',
+      'stir-fried-gai-lan-xhs',
+      '',
+      null,
+      'bad slug',
+      ...CONSOLIDATION_NOINDEX_SLUGS,
+    ]) {
       expect(isIndexableRecipeRow({ slug: slug as string, source_data }), String(slug)).toBe(false);
       expect(isIndexableRecipeDetail({ slug: slug as string, is_indexable: true, source_data }), String(slug)).toBe(false);
+    }
+
+    for (const cleanSlug of ['garlic-napa', 'stir-fried-gai-lan']) {
+      expect(isIndexableRecipeRow({ slug: cleanSlug, source_data }), cleanSlug).toBe(true);
+      expect(isIndexableRecipeDetail({ slug: cleanSlug, is_indexable: true, source_data }), cleanSlug).toBe(true);
     }
   });
 
