@@ -1,5 +1,6 @@
 // Server-side recipe fetching utilities
 import { supabaseServer } from '@/lib/supabaseServer';
+import type { CuratedRecipeCandidateRow } from '@/features/recipes/mappers/curatedRecipeIndexing.server';
 
 // Fields for recipe cards
 const CARD_FIELDS = `
@@ -131,7 +132,6 @@ export async function fetchCuratedRecipeIndexCatalog() {
   const {
     CURATED_RECIPE_FINGERPRINT_FIELDS,
     filterVerifiedIndexableRecipes,
-    type CuratedRecipeCandidateRow,
   } = await import('@/features/recipes/mappers/curatedRecipeIndexing.server');
   try {
     const candidates: CuratedRecipeCandidateRow[] = [];
