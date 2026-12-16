@@ -160,6 +160,21 @@ describe('useGeneratePlan feedback', () => {
     expect(notify).toHaveBeenCalledWith('找不到其他符合條件的配菜。可放寬篩選條件或改選其他餐式。', 'info', FEEDBACK_DURATION_MS);
     warn.mockRestore();
   });
+
+  it('blocks Replace on a locked slot and restores replacement once unlocked', () => {
+    const notify = vi.fn<GenerateNotify>();
+    const { result } = renderHook(() => useGeneratePlan(planOptions([MAIN, MAIN_2, VEG], 'meat_veg', notify)));
+    act(() => result.current.setWeeklyPlan({ mon: [MAIN, VEG], tue: [null, null] }));
+    act(() => result.current.lockSlot('mon', 0));
+    act(() => result.current.handleReplaceRecipe('mon', 0));
+
+    expect(result.current.weeklyPlan.mon[0]?.id).toBe('main-1');
+    expect(notify).toHaveBeenCalledWith('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
+
+    act(() => result.current.unlockSlot('mon', 0));
+    act(() => result.current.handleReplaceRecipe('mon', 0));
+    expect(result.current.weeklyPlan.mon[0]?.id).toBe('main-2');
+  });
 });
 
 describe('useGenerateHandlers feedback', () => {

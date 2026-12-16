@@ -164,9 +164,13 @@ export function useGeneratePlan(options: UseGeneratePlanOptions) {
     if (feedback) notify?.(feedback, 'info', FEEDBACK_DURATION_MS);
   }, [filteredRecipes, daysPerWeek, effectiveDishesPerDay, compositionConfig, dailyComposition, cuisines, exclusions, cookingConstraints, budget, pantryIngredients, lockedSlots, weeklyPlan, traceId, allowCompleteMeal, compositionKey, notify]);
 
-  // Replace recipe at slot
+  // Replace recipe at slot (blocked while locked so locked dishes are never overwritten accidentally)
   const handleReplaceRecipe = useCallback((dayKey: string, index: number) => {
     const slotKey = `${dayKey}-${index}`;
+    if (lockedSlots[slotKey]) {
+      notify?.('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
+      return;
+    }
     const historyIds = replacementHistory[slotKey] || [];
     const options = { dailyComposition, budget, excludeRecipeIds: historyIds, allowCompleteMeal };
     const updatedPlan = replaceRecipeInPlan(weeklyPlan, dayKey, index, filteredRecipes, options);
@@ -183,7 +187,7 @@ export function useGeneratePlan(options: UseGeneratePlanOptions) {
     } else {
       notify?.(buildNoCandidateFeedback(getSlotRoleForIndex(compositionKey, index)), 'info', FEEDBACK_DURATION_MS);
     }
-  }, [weeklyPlan, filteredRecipes, dailyComposition, budget, replacementHistory, compositionKey, allowCompleteMeal, notify]);
+  }, [weeklyPlan, lockedSlots, filteredRecipes, dailyComposition, budget, replacementHistory, compositionKey, allowCompleteMeal, notify]);
 
   // Lock/unlock slots
   const lockSlot = useCallback((dayKey: string, index: number) => {

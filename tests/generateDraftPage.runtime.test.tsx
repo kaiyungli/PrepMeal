@@ -100,7 +100,12 @@ describe('real generate page draft integration', () => {
     expect(html).toContain('保存到帳戶需登入');
     expect(html).toContain('兩人晚餐點樣合併買餸？');
     expect(html).toContain('兩人份合計就是500克');
+    expect(html).toContain('餐式組合點揀？');
+    expect(html).toContain('由排餐到分兩次買餸');
     expect(html).toContain('href="/meal-plan-example"');
+    expect(html).toContain('href="/7-day-dinner-plan"');
+    expect(html).toContain('href="/hong-kong-market-shopping-guide"');
+    expect(html).toContain('href="/recipes"');
     expect(html).toContain('不會改動你目前的餐單草稿');
     expect(html).toContain('<title>一週晚餐餐單生成器 | 今晚食乜</title>');
     expect(html).toContain('rel="canonical" href="https://eatwhathk.com/generate"');
