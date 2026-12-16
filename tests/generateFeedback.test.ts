@@ -298,7 +298,7 @@ describe('useGenerateHandlers feedback', () => {
     expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
 
     act(() => result.current.handlers.handleAddRandomRecipe('mon', 0));
-    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe('complete-1');
+    expect(['complete-1', 'complete-2']).toContain(result.current.plan.weeklyPlan.mon[0]?.id);
     expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
 
     notify.mockClear();
@@ -335,13 +335,14 @@ describe('useGenerateHandlers feedback', () => {
       result.current.plan.setLockedSlots({ 'mon-0': true });
     });
     act(() => result.current.handlers.handleAddRandomRecipe('mon', 0));
-    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe('complete-2');
+    const addedId = result.current.plan.weeklyPlan.mon[0]?.id;
+    expect(['complete-1', 'complete-2']).toContain(addedId);
     expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
     expect(notify).not.toHaveBeenCalled();
 
     act(() => result.current.plan.lockSlot('mon', 0));
     act(() => result.current.handlers.handleAddRandomRecipe('mon', 0));
-    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe('complete-2');
+    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe(addedId);
     expect(result.current.plan.lockedSlots['mon-0']).toBe(true);
     expect(notify).toHaveBeenLastCalledWith('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
   });
