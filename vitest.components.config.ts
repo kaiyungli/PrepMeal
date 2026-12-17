@@ -72,6 +72,7 @@ export default defineConfig({
       'tests/recipesListEnd.runtime.test.tsx',
       'tests/recipesNavigationAndState.runtime.test.tsx',
       'tests/recipeDetailSsr.runtime.test.tsx',
+      'tests/flagshipRecipesBatch*Ssr.runtime.test.tsx',
       'tests/dinnerIngredients.runtime.test.tsx',
       'tests/recipeSlugRedirect.runtime.test.tsx',
       'tests/recipeListImageLoading.runtime.test.tsx',
