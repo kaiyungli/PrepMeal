@@ -34,7 +34,11 @@ vi.mock('@/components/recipes/RecipeFilters', () => ({ default: ({ searchQuery, 
   searchQuery: string; setSearchQuery: (value: string) => void; clearFilters: () => void;
 }) => <><input aria-label="搜尋食譜" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} /><button onClick={clearFilters}>清除全部</button></> }));
 
-const server = vi.hoisted(() => ({ fetchRecipesForServerWithTotal: vi.fn(), fetchRecipeLinkCatalog: vi.fn() }));
+const server = vi.hoisted(() => ({
+  fetchRecipesForServerWithTotal: vi.fn(),
+  fetchRecipeLinkCatalog: vi.fn(),
+  fetchCuratedRecipeIndexCatalog: vi.fn(),
+}));
 vi.mock('@/lib/recipesServer', () => server);
 import RecipesPage, { getStaticProps } from '@/pages/recipes';
 import { useRecipeFilters } from '@/hooks/useRecipeFilters';
@@ -116,12 +120,12 @@ describe('Recipe search empty state and recovery', () => {
 describe('recipe list ISR props', () => {
   it('rejects a transient retrieval failure so ISR can keep the previous page', async () => {
     server.fetchRecipesForServerWithTotal.mockRejectedValueOnce(new Error('database unavailable'));
-    server.fetchRecipeLinkCatalog.mockResolvedValueOnce(null);
+    server.fetchCuratedRecipeIndexCatalog.mockResolvedValueOnce(null);
     await expect(getStaticProps()).rejects.toThrow();
   });
   it('keeps a genuine successful empty catalogue distinct from failure', async () => {
     server.fetchRecipesForServerWithTotal.mockResolvedValueOnce({ recipes: [], total: 0 });
-    server.fetchRecipeLinkCatalog.mockResolvedValueOnce([]);
+    server.fetchCuratedRecipeIndexCatalog.mockResolvedValueOnce([]);
     expect(await getStaticProps()).toEqual({ props: { initialRecipes: [], initialTotalCount: 0, recipeIndex: [] }, revalidate: 60 });
   });
 });

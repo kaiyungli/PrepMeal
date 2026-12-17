@@ -1,5 +1,6 @@
 // Server-side recipe fetching utilities
 import { supabaseServer } from '@/lib/supabaseServer';
+import type { CuratedRecipeCandidateRow } from '@/features/recipes/mappers/curatedRecipeIndexing.server';
 
 // Fields for recipe cards
 const CARD_FIELDS = `
@@ -115,6 +116,57 @@ export async function fetchRecipeLinkCatalog() {
       if (data.length < LINK_PAGE_SIZE || rows.length > total) return null;
     }
     return rows;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Curated indexable recipes for the SSR /recipes directory, excluding thin/un-deepened,
+ * prepmeal-* / -xhs slugs, consolidation candidates, and stale source_fingerprint rows
+ * without leaking source_data or fingerprints.
+ */
+export async function fetchCuratedRecipeIndexCatalog() {
+  if (!supabaseServer) return null;
+  const { isIndexableRecipeRow } = await import('@/lib/seoIndexing');
+  const {
+    CURATED_RECIPE_FINGERPRINT_FIELDS,
+    filterVerifiedIndexableRecipes,
+  } = await import('@/features/recipes/mappers/curatedRecipeIndexing.server');
+  try {
+    const candidates: CuratedRecipeCandidateRow[] = [];
+    let total: number | null = null;
+    let scanned = 0;
+    for (let from = 0; ; from += LINK_PAGE_SIZE) {
+      const { data, error, count } = await supabaseServer
+        .from('recipes')
+        .select(CURATED_RECIPE_FINGERPRINT_FIELDS, { count: 'exact' })
+        .eq('is_public', true)
+        .not('slug', 'is', null)
+        .order('slug', { ascending: true })
+        .range(from, from + LINK_PAGE_SIZE - 1);
+      if (error || !data || count == null) return null;
+      if (total !== null && count !== total) return null;
+      total = count;
+      const pageRows = data as unknown as CuratedRecipeCandidateRow[];
+      scanned += pageRows.length;
+      for (const row of pageRows) {
+        if (isIndexableRecipeRow(row)) {
+          candidates.push(row);
+        }
+      }
+      if (scanned === total) break;
+      if (pageRows.length < LINK_PAGE_SIZE || scanned > total) return null;
+    }
+    const verified = await filterVerifiedIndexableRecipes(supabaseServer, candidates);
+    if (!verified) return null;
+    return verified.map(row => ({
+      id: row.id,
+      slug: row.slug ?? null,
+      name: row.name,
+      meal_role: row.meal_role ?? null,
+      is_complete_meal: Boolean(row.is_complete_meal),
+    }));
   } catch {
     return null;
   }

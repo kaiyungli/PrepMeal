@@ -7,10 +7,12 @@
 import type { RecipeDetailRow, RecipeIngredient } from '../services/getRecipeDetail';
 import { recipeProvenance, type RecipeProvenance } from './recipeProvenance';
 import { vegetarianProductNote } from '@/constants/vegetarianProductNotes';
-import { recipeEditorialGuidance, type EditorialGuidance } from './recipeEditorialGuidance';
+import { type EditorialGuidance } from './recipeEditorialGuidance';
+import { evaluateCuratedRecipeIndexability } from './curatedRecipeIndexing.server';
 
 export interface NormalizedRecipe extends RecipeProvenance, EditorialGuidance {
   dietary_notes?: string[];
+  is_indexable?: boolean;
   slug: string | null;
   base_servings: number | null;
   description: string | null;
@@ -69,11 +71,14 @@ export function normalizeRecipeDetail(recipe: RecipeDetailRow): NormalizedRecipe
     step.text || ''
   ).filter(Boolean);
 
+  const { indexable, editorial } = evaluateCuratedRecipeIndexability(recipe);
+
   return {
     dietary_notes: [vegetarianProductNote(recipe.diet, recipe.ingredients || [])].filter((note): note is string => Boolean(note)),
     slug: recipe.slug || null,
     ...recipeProvenance(recipe.source_data),
-    ...recipeEditorialGuidance(recipe),
+    ...editorial,
+    is_indexable: indexable,
     base_servings: Number.isFinite(Number(recipe.base_servings)) && Number(recipe.base_servings) > 0 ? Number(recipe.base_servings) : null,
     description: recipe.description || null,
     id: recipe.id,
