@@ -3,44 +3,41 @@ import { GuidePage, GuideSection, GuideRecipeList } from '@/components/guides/Gu
 import type { GuideRecipe } from '@/features/guides/guideRecipes';
 import type { PracticalRecipe } from '@/features/guides/practicalExamples';
 import { ExampleLink, GuideTable } from '@/components/guides/PracticalExamples';
+
 export default function MarketGuide({ recipes, examples = [] }: { recipes: GuideRecipe[]; examples?: PracticalRecipe[] }) {
-  return <GuidePage updated="2026-11-07" title="香港買餸與一週採購攻略" path="/hong-kong-market-shopping-guide" description="跟兩人五日晚餐例子，核對材料總量、家中存貨及一次或兩次採購安排。">
-    <GuideSection title="將五日晚餐變成一張買餸清單">
-      <p className="mb-4">先用<Link className="underline" href="/7-day-dinner-plan">兩人五日晚餐示例</Link>決定要煮邊幾餐，唔好見到特價先買一大袋再諗。以下按2026年11月7日核對嘅原食譜，用兩人份示範部分重複材料；唔係整週完整購物清單，調味料及其他鮮貨仍要逐道核對。</p>
-      <GuideTable caption="兩人份材料換算例子（部分材料）" headers={['材料與菜式', '兩人需要', '買之前點核對']} rows={[
-        [<span key="onion"><ExampleLink examples={examples} slug="tomato-tofu-rice" />＋<ExampleLink examples={examples} slug="prepmeal-batch2-04" />＋<ExampleLink examples={examples} slug="vegetable-egg-fried-rice" />嘅洋蔥</span>, '100g＋80g＋80g＝260g', '假設家中已量好可用洋蔥80g，尚欠180g；要比較去皮後可用重量，唔可直接當1個等於180g。'],
-        [<span key="pasta"><ExampleLink examples={examples} slug="garlic-chicken-pasta" />＋<ExampleLink examples={examples} slug="garlic-butter-shrimp-pasta" />嘅意粉</span>, '200g＋180g＝380g乾重', '假設屋企有200g，尚欠180g；購買包裝係500g亦唔代表要一次煮晒。'],
-        ['三道飯類嘅白飯', '360g＋500g＋360g＝1,220g熟飯', '呢個係煮好後重量，唔係買1,220g生米；唔好將乾米直接當熟飯等重。'],
-        ['雞肉與蝦', '星期一雞胸240g；星期四蝦240g', '分開列出肉類、部位及處理後重量。唔好將不同肉類合成一行「肉480g」。'],
+  return <GuidePage updated="2026-12-16" title="香港買餸與一週採購攻略" path="/hong-kong-market-shopping-guide" description="跟兩人五日晚餐例子，核對材料總量、家中存貨及一次或兩次街市／超市採購安排。">
+    <GuideSection title="先訂餐單，再寫一張唔會買多嘅清單">
+      <p className="mb-4">行街市同超市最易失手嘅位，係見到特價菜肉就買返屋企，結果放滿雪櫃諗唔到點夾。用<Link className="underline" href="/7-day-dinner-plan">一週晚餐計劃</Link>或<Link className="underline" href="/meal-plan-example">兩人五晚清單示例</Link>先排好菜式，再按下方方式合併重複食材同扣減屋企存貨，買返嚟幾乎件件用到清。</p>
+      <GuideTable caption="兩人份材料合併核對示例" headers={['材料與跨晚用途', '兩人合計食譜用量', '出門前點樣對照買包裝']} rows={[
+        [<span key="onion"><ExampleLink examples={examples} slug="tomato-tofu-rice" />＋<ExampleLink examples={examples} slug="beef-onion-stir-fry" />＋<ExampleLink examples={examples} slug="vegetable-egg-fried-rice" />嘅洋蔥</span>, '100g＋200g＋80g＝380g', '一個中型洋蔥去皮淨重約 140 至 170g；買三個細至中型已足夠，屋企已有一個就補買兩個。'],
+        [<span key="pasta"><ExampleLink examples={examples} slug="garlic-chicken-pasta" />＋<ExampleLink examples={examples} slug="garlic-butter-shrimp-pasta" />嘅意粉</span>, '200g＋180g＝380g 乾重', '超市常見包裝多為 450g 或 500g，買一包足以煮晒兩晚，唔使擔心剩太多開咗口嘅意粉。'],
+        ['兩晚含飯食譜所需熟飯', '360g＋360g＝720g 熟飯（星期三牛肉炒洋蔥白飯另計）', '清單顯示為熟飯參考重量，兩晚約等於 300 至 330g 乾米；連同星期三白飯一併計，三晚合共約需 450 至 500g 乾米。'],
+        ['肉類與海產（按晚次分購）', '星期一雞胸 240g；星期三牛肉 240g；星期四蝦 240g', '分清鮮肉與急凍包：週初煮用冰鮮／鮮貨，週中後段煮揀急凍包返嚟直接入冰格，煮前喺雪櫃保鮮格解凍。'],
       ]} />
-      <p className="mt-3">網站所有食譜都以1人份計，公式係「1人份用量 × 人數」。例如壽喜燒1人份用洋蔥40g，兩人就係80g。不同單位先保留，唔自行估算一瓣蒜幾克。生成器按餐單重算需求；家中存貨差額仍由你量度核對，唔係自動庫存扣減。</p>
+      <p className="mt-3">站內全部食譜都以 1 人份作基準（公式：1 人份用量 × 用膳人數）。網站購物清單會自動合併同單位食材；若同一食材涉及「隻／瓣」同「克」等不同計法，會分開行數顯示，避免錯誤估重。</p>
     </GuideSection>
-    <GuideSection title="兩次採購示例：星期日＋星期三">
-      <ul className="list-disc pl-5 space-y-2"><li>星期日前先核對乾意粉、米、油、鹽、牛油及壽喜燒調味料，缺先買；鮮貨按星期一至三菜式同標籤期限決定。</li><li>星期三再核對星期四蝦意粉所需蝦、車厘茄，以及星期五雜菜蛋炒飯嘅蛋、粟米、甘筍。洋蔥如之前已買且仍適合使用，唔重複買。</li><li>只想去一次，就先確認雪櫃容量、食用期限及後半週食材可否按包裝急凍保存；唔好將五日鮮貨一律放保鮮格。未能安排就換菜或改兩次採購。</li></ul>
-      <p className="mt-3">呢啲係手動採購安排，網站未會自動將清單分成星期日／星期三兩批。已買勾選只表示採購進度；臨時加人、換菜後仍要重新核對份量。</p>
+    <GuideSection title="星期日＋星期三：最啱香港雙職家庭嘅兩段採購節奏">
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>星期日大買（乾貨＋耐放菜＋頭三晚肉類）</strong>：出發前對照<Link className="underline" href="/hk-home-cooking-pantry-basics">常備調味料與耐放乾貨清單</Link>補齊油、米、生抽、蒜頭，再買頭三晚菜肉及西蘭花、椰菜、薯仔、紅蘿蔔等耐存食材。</li>
+        <li><strong>星期三放工快補（後半週葉菜＋鮮魚或急凍肉）</strong>：補買菠菜、菜心、油麥菜等唔耐放葉菜，同確認洋蔥、蛋存貨足夠。每類葉菜保存期限大不同，詳見<Link className="underline" href="/hong-kong-leafy-greens-storage-and-stir-fry">香港青菜保存次序與快炒攻略</Link>。</li>
+        <li><strong>若一週只能買一次餸</strong>：頭兩日煮葉菜類，第 3 至 5 日改配椰菜、娃娃菜、冬瓜或冷凍毛豆／雜菜，肉類一律按每次用膳份量分袋貼標籤即晚冷凍，前晚先移去雪櫃保鮮格解凍。</li>
+      </ul>
     </GuideSection>
-    <GuideSection title="到街市或超市，按呢個次序核對">
-      <p>食安中心建議先揀乾貨，最後先攞冰鮮及急凍食物；生肉、家禽及海產同其他食品分袋，避免汁液污染。路程較長用冰袋保冷，回家盡快按標籤放好。價錢比較要連可食部分同包裝重量一齊睇，唔係只比較一盒幾錢。</p>
-      <p className="mt-3 text-sm">參考：<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/safefood_all/five_keys_apply_purchase.html">食安中心：購買食物</a>。臨出門前開完整清單，再檢查菜式有冇改動。</p>
+    <GuideSection title="街市定超市行街路線：跟食安次序攞貨最保鮮">
+      <p>食物安全中心建議買餸時應先取常溫乾貨及耐放根莖瓜果，最後先買冰鮮肉類、急凍魚柳及豆腐。生肉、家禽與未經洗切蔬菜同即食食品分開環保袋裝好，防止血水滴漏。</p>
+      <p className="mt-3">夏天由街市或遠距離超市返屋企，建議自備保冷袋；格價時記得留意淨重量同去骨／去殼後可用比例，唔好只比較一包標價。參考：<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/safefood_all/five_keys_apply_purchase.html">食安中心：購買食物安全貼士</a>。</p>
     </GuideSection>
-    <GuideSection title="先揀餐單，再寫清單">
-      <p>出發前先確認要煮幾餐、每餐幾多人食。睇食譜時將主食、鮮貨、調味料分開核對；同名食材可以整理一齊，但不同單位唔好直接相加。例如一個洋蔥同100克洋蔥，未有量度資料前唔應當成相同份量。</p>
+    <GuideSection title="善用站內購物清單功能邊買邊剔">
+      <ul className="list-disc pl-5 space-y-2">
+        <li>訪客喺<Link className="underline" href="/generate">一週餐單生成器</Link>排好餐單即可直接打開合併購物清單；登入後儲存餐單，仲可以跨晚剔選「已買」進度，並自行補充日用品或備註。</li>
+        <li>臨改餐單人數或替換其中一道菜式後，清單會即時重新換算總用量。</li>
+        <li>去街市前建議先用家居 Wi-Fi 打開當週清單載入頁面；已開啟嘅清單草稿可暫存於目前瀏覽器，但更換裝置前仍須先聯網登入帳戶查看。</li>
+      </ul>
     </GuideSection>
-    <GuideSection title="食譜用量，唔等於超市包裝">
-      <p>食譜可能用200克肉，但店舖以一盒或一份出售。按包裝標示核對實際重量，再考慮餘下材料可以安排去邊餐。醬料亦要睇清楚品牌、成分及容量，唔好只憑包裝外觀當成可互換。</p>
-    </GuideSection>
-    <GuideSection title="街市定超市？按實際需要比較">
-      <p>比較同一重量、品種及品質的食材，並留意是否需要另加處理費或配送費。本頁唔提供即時格價，亦唔保證街市一定比超市平。價錢會隨季節、供應、地區及品牌改變，請以購買當日標示為準。</p>
-    </GuideSection>
-    <GuideSection title="用網站購物清單記低採購進度">
-      <ul className="list-disc pl-5 space-y-2"><li>生成餐單後可預覽購物清單；登入後亦可開啟已保存餐單的清單，逐項勾選已買，亦可以加入額外物品及備註。</li><li>有材料已經喺屋企，先核對實際份量；「已買」只係採購進度，唔係自動追蹤的庫存。</li><li>改菜式或人數後，再核對重新計算的材料。份量增加的項目可能需要重新確認。</li><li>出門前先連線載入已保存清單；離線保存有本機儲存限制，唔代表首次斷網都可以打開網站。</li></ul>
-    </GuideSection>
-    <GuideSection title="由現有家常菜開始安排"><GuideRecipeList recipes={recipes} /></GuideSection>
-    <GuideSection title="帶住清單，最後再核對一次">
-      <p>結帳前核對材料名稱、重量、數量及需要的調味料。保存方式以食品標籤及可靠食物安全指引為準，唔好單憑氣味或外觀判斷是否安全。本頁集中介紹採購安排，唔另訂不同食材的保存日數。</p>
-    </GuideSection>
+    <GuideSection title="由現有家常菜開始安排採購"><GuideRecipeList recipes={recipes} /></GuideSection>
   </GuidePage>;
 }
+
 export async function getStaticProps() {
   const { getGuideProps } = await import('@/features/guides/guideRecipes.server');
   return getGuideProps('market');

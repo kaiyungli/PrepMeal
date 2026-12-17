@@ -24,6 +24,12 @@ const STATIC_URLS = [
   { loc: '/50-classic-hk-recipes', changefreq: 'weekly', priority: 0.8 },
   { loc: '/hong-kong-market-shopping-guide', changefreq: 'weekly', priority: 0.8 },
   { loc: '/7-day-dinner-plan', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/hk-single-burner-cooking-order', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/frozen-meat-and-fish-defrosting-guide', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/hong-kong-leafy-greens-storage-and-stir-fry', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/hk-home-cooking-pantry-basics', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/workweek-lunchbox-prep-guide', changefreq: 'weekly', priority: 0.8 },
+  { loc: '/steamed-dishes-temperature-and-timing-guide', changefreq: 'weekly', priority: 0.8 },
 ];
 
 function escapeXml(text) {

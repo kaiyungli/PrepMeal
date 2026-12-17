@@ -17,6 +17,16 @@ const { loadMealPlanExampleMock } = vi.hoisted(() => ({ loadMealPlanExampleMock:
 vi.mock('@/features/guides/samplePlan.server', () => ({ loadMealPlanExample: loadMealPlanExampleMock }));
 import HealthyDinnerGuide from '@/pages/healthy-dinner-guide';
 import IngredientPairingGuide from '@/pages/ingredient-pairing-guide';
+import QuickDinnerRecipes from '@/pages/30-minute-dinner-recipes';
+import ClassicRecipes from '@/pages/50-classic-hk-recipes';
+import MarketGuide from '@/pages/hong-kong-market-shopping-guide';
+import SevenDayPlan from '@/pages/7-day-dinner-plan';
+import SingleBurnerCookingOrderGuide from '@/pages/hk-single-burner-cooking-order';
+import FrozenDefrostingGuide from '@/pages/frozen-meat-and-fish-defrosting-guide';
+import LeafyGreensStorageAndStirFryGuide from '@/pages/hong-kong-leafy-greens-storage-and-stir-fry';
+import PantryBasicsGuide from '@/pages/hk-home-cooking-pantry-basics';
+import WorkweekLunchboxGuide from '@/pages/workweek-lunchbox-prep-guide';
+import SteamedDishesGuide from '@/pages/steamed-dishes-temperature-and-timing-guide';
 import About from '@/pages/about';
 import HomeSamplePlan from '@/components/home/HomeSamplePlan';
 import HomePlannerIntro from '@/components/home/HomePlannerIntro';
@@ -33,11 +43,16 @@ const PLAN: SamplePlan = {
 const recipe = (id: string, extra = {}) => ({ id, slug: `s${id}`, name: `菜${id}`, total_time_minutes: 10, calories_per_serving: 300, protein_g: 28, ...extra });
 
 describe('guide pages render real content on the server', () => {
-  it('About omits the cooking disclaimer while retaining estimates and AI image disclosure', () => {
+  it('About narrows provenance/nutrition claims to evidence while retaining estimates and AI image disclosure', () => {
     const html = renderToString(<About />);
     expect(html).not.toMatch(/試煮|實煮|已實測/);
     expect(html).toContain('時間同營養數字係參考估算');
     expect(html).toContain('AI圖片亦只係菜式示意');
+    expect(html).toContain('相關晚餐配搭建議');
+    expect(html).toContain('按批次持續覆核');
+    expect(html).toContain('已記錄出處或外部參考');
+    expect(html).toContain('href="/healthy-dinner-guide"');
+    expect(html).toContain('不構成個人化營養目標');
   });
   it('homepage renders its form, complete sample, steps and links without interaction', () => {
     const html = renderToString(<Home sampleCandidates={[{ id: 'test', plan: PLAN }]} featuredRecipes={[]} />);
@@ -205,5 +220,97 @@ describe('guide pages render real content on the server', () => {
     expect(html).toContain('去骨雞腿肉');
     expect(html).toContain('href="/recipes/sc"');
     expect(html).toContain('href="/recipes/sv"');
+  });
+
+  it('7-day dinner plan covers Monday through Sunday, uses clean slugs, and states explicit CFS 2h/4h food safety rules', () => {
+    const examples = [
+      'garlic-chicken-pasta', 'tomato-tofu-rice', 'beef-onion-stir-fry', 'garlic-butter-shrimp-pasta',
+      'vegetable-egg-fried-rice', 'black-bean-steamed-pork-ribs', 'poached-baby-napa',
+      'potato-braised-chicken-wings', 'fuzzy-melon-pork-soup',
+    ].map((slug, i) => ({
+      id: `ex-${i}`, slug, url_slug: slug, name: `示範菜${slug}`,
+      base_servings: 1, prep_time_minutes: 5, cook_time_minutes: 15, total_time_minutes: 20,
+    }));
+    const html = renderToString(<SevenDayPlan recipes={[recipe('m1')]} examples={examples} />);
+    expect(html).toContain('星期一');
+    expect(html).toContain('星期六');
+    expect(html).toContain('星期日');
+    expect(html).toContain('href="/recipes/beef-onion-stir-fry"');
+    expect(html).toContain('href="/recipes/black-bean-steamed-pork-ribs"');
+    expect(html).toContain('href="/recipes/fuzzy-melon-pork-soup"');
+    expect(html).toContain('href="/meal-plan-example"');
+    expect(html).toContain('2 小時／4 小時法則');
+    expect(html).toContain('立即棄掉');
+    expect(html).toContain('至少兩個冷源');
+    expect(html).not.toContain('四小時內安全處理');
+    expect(html).not.toMatch(/prepmeal-|-xhs/);
+    expect(html).not.toMatch(/試煮|實煮|已實測/);
+  });
+
+  it('updated legacy guides link only clean replacement slugs with consistent quantities and no prepmeal-* links', () => {
+    const examples = [
+      'garlic-chicken-pasta', 'tomato-tofu-rice', 'beef-onion-stir-fry',
+      'garlic-butter-shrimp-pasta', 'vegetable-egg-fried-rice',
+      'onion-chicken-steak-stir-fry', 'poached-baby-napa', 'mapo-tofu', 'poached-spinach-broth',
+    ].map((slug, i) => ({
+      id: `ex-${i}`, slug, url_slug: slug, name: `示範菜${slug}`,
+      base_servings: 1, prep_time_minutes: 8, cook_time_minutes: 10, total_time_minutes: 18,
+    }));
+
+    const quickHtml = renderToString(<QuickDinnerRecipes recipes={[recipe('q1')]} examples={examples} />);
+    expect(quickHtml).toContain('href="/recipes/beef-onion-stir-fry"');
+    expect(quickHtml).toContain('牛肉 240g、洋蔥 200g');
+    expect(quickHtml).not.toMatch(/prepmeal-|-xhs|示例食譜暫未可用/);
+
+    const classicHtml = renderToString(<ClassicRecipes recipes={[recipe('c1')]} examples={examples} />);
+    expect(classicHtml).toContain('href="/recipes/onion-chicken-steak-stir-fry"');
+    expect(classicHtml).toContain('href="/recipes/mapo-tofu"');
+    expect(classicHtml).toContain('去骨雞腿肉 320g、洋蔥 160g、娃娃菜 360g');
+    expect(classicHtml).toContain('豆腐 400g、豬肉碎 100g、菠菜 320g');
+    expect(classicHtml).not.toMatch(/prepmeal-|-xhs|示例食譜暫未可用/);
+
+    const marketHtml = renderToString(<MarketGuide recipes={[recipe('m1')]} examples={examples} />);
+    expect(marketHtml).toContain('href="/recipes/beef-onion-stir-fry"');
+    expect(marketHtml).toContain('100g＋200g＋80g＝380g');
+    expect(marketHtml).toContain('星期三牛肉 240g');
+    expect(marketHtml).not.toMatch(/prepmeal-|-xhs|示例食譜暫未可用/);
+  });
+
+  it('lunchbox and defrosting guides match CFS safety guidance accurately', () => {
+    const lunchboxHtml = renderToString(<WorkweekLunchboxGuide />);
+    expect(lunchboxHtml).toContain('4°C 或以下');
+    expect(lunchboxHtml).toContain('至少兩個冷源');
+    expect(lunchboxHtml).toContain('超過 4 小時應立即棄掉');
+    expect(lunchboxHtml).not.toContain('超過 30 至 45 分鐘');
+
+    const defrostHtml = renderToString(<FrozenDefrostingGuide />);
+    expect(defrostHtml).toContain('持續流動嘅自來水下解凍');
+    expect(defrostHtml).toContain('非雪櫃方式解凍嘅食材，解凍後應立即徹底煮熟食用');
+    expect(defrostHtml).not.toContain('每 30 分鐘換凍水');
+    expect(defrostHtml).not.toContain('冷水浸 20 分鐘');
+  });
+
+  it.each([
+    ['hk-single-burner-cooking-order', SingleBurnerCookingOrderGuide, '/recipes/steamed-pork-patty'],
+    ['frozen-meat-and-fish-defrosting-guide', FrozenDefrostingGuide, '/recipes/black-bean-steamed-fish-fillet'],
+    ['hong-kong-leafy-greens-storage-and-stir-fry', LeafyGreensStorageAndStirFryGuide, '/recipes/garlic-spinach'],
+    ['hk-home-cooking-pantry-basics', PantryBasicsGuide, '/recipes/minced-pork-vermicelli-pot'],
+    ['workweek-lunchbox-prep-guide', WorkweekLunchboxGuide, '/recipes/curry-chicken'],
+    ['steamed-dishes-temperature-and-timing-guide', SteamedDishesGuide, '/recipes/steamed-egg'],
+  ] as const)('renders substantial original HK guide %s with Article schema and valid recipe links', (slug, Component, expectedRecipeHref) => {
+    const html = renderToString(<Component />);
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    const mainText = (container.querySelector('main')?.textContent ?? '').replace(/\s+/g, '');
+    expect(mainText.length).toBeGreaterThanOrEqual(800);
+    expect(html).toContain(`"@type":"Article"`);
+    expect(html).toContain(`https://eatwhathk.com/${slug}`);
+    expect(html).toContain(`href="${expectedRecipeHref}"`);
+    expect(html).not.toMatch(/試煮|實煮|已實測/);
+    const hrefs = [...container.querySelectorAll('main a[href^="/recipes/"]')].map(a => a.getAttribute('href') || '');
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      expect(href).not.toMatch(/prepmeal-|-xhs$/);
+    }
   });
 });

@@ -9,11 +9,12 @@ export interface PracticalRecipe extends GuideRecipe {
   cook_time_minutes: number;
 }
 
-// Editorial examples, checked against public recipe details on 2026-10-28.
+// Editorial examples, verified against public recipe details on 2026-12-16 (all clean non-batch slugs).
 export const exampleSlugs = [
-  'garlic-chicken-pasta', 'tomato-tofu-rice', 'prepmeal-batch2-04',
+  'garlic-chicken-pasta', 'tomato-tofu-rice', 'beef-onion-stir-fry',
   'garlic-butter-shrimp-pasta', 'vegetable-egg-fried-rice',
-  'prepmeal-batch4-15', 'poached-baby-napa', 'prepmeal-batch3-16', 'poached-spinach-broth',
+  'onion-chicken-steak-stir-fry', 'poached-baby-napa', 'mapo-tofu', 'poached-spinach-broth',
+  'black-bean-steamed-pork-ribs', 'potato-braised-chicken-wings', 'fuzzy-melon-pork-soup',
 ] as const;
 
 export function selectPracticalExamples(catalogue: unknown[]): PracticalRecipe[] {

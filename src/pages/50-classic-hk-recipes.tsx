@@ -3,33 +3,41 @@ import { GuidePage, GuideSection, GuideRecipeList } from '@/components/guides/Gu
 import type { GuideRecipe } from '@/features/guides/guideRecipes';
 import type { PracticalRecipe } from '@/features/guides/practicalExamples';
 import { ExampleLink, ExampleTiming, GuideTable } from '@/components/guides/PracticalExamples';
+
 export default function ClassicRecipes({ recipes, examples = [] }: { recipes: GuideRecipe[]; examples?: PracticalRecipe[] }) {
-  return <GuidePage updated="2026-11-07" title={`${recipes.length}款家常菜靈感`} path="/50-classic-hk-recipes" description="用具體一肉一菜及豆腐配菜示例，核對兩人份量、主食同爐具安排。">
+  return <GuidePage updated="2026-12-16" title={`${recipes.length}款家常菜靈感`} path="/50-classic-hk-recipes" description="用具體「一肉一菜」同豆腐配菜示例，核對兩人份量、主食配搭同爐具次序。">
     <GuideSection title="兩人一肉一菜：唔使每道都搶同一個鑊">
-      <p className="mb-4">想食家常餸飯，可以先選一個主菜，再用另一種烹調方法做配菜。以下兩組係配搭例子，白飯要另外安排；網站嘅主菜／配菜分類唔代表一餐已符合每個人嘅營養需要。</p>
-      <GuideTable caption="兩組家常餸飯配搭" headers={['配搭', '兩人份量點核對', '器具與次序']} rows={[
-        [<span key="meat"><ExampleLink examples={examples} slug="prepmeal-batch4-15" />＋<ExampleLink examples={examples} slug="poached-baby-napa" /></span>, '兩道都係1人份配方，兩人材料各乘2：去骨雞腿肉350g、娃娃菜360g。白飯另計。', '電飯煲先開；雞球用鑊，娃娃菜用小煲。有兩爐才考慮並行，否則先完成一道再做另一道。'],
-        [<span key="tofu"><ExampleLink examples={examples} slug="prepmeal-batch3-16" />＋<ExampleLink examples={examples} slug="poached-spinach-broth" /></span>, '兩道都係1人份配方，兩人材料各乘2：嫩豆腐約230g、菠菜320g。白飯另計。', '豆腐需要蒸架，菠菜用小煲；只有一個煲就要先後煮，或改選不用蒸架嘅菜式。'],
+      <p className="mb-4">家常餸飯最忌兩道菜同時都要大火用炒鑊，煮到第二道時第一道已經攤凍。最穩陣係主菜與配菜分開烹調方式，例如一道落鑊煎炒配一道滾湯浸菜，或者一道隔水清蒸配一道烚煮豆腐，飯煲一熟就可以一齊開飯。</p>
+      <GuideTable caption="兩組家常餸飯配搭" headers={['配搭', '兩人份量換算', '器具與次序']} rows={[
+        [
+          <span key="meat"><ExampleLink examples={examples} slug="onion-chicken-steak-stir-fry" />＋<ExampleLink examples={examples} slug="poached-baby-napa" /></span>,
+          '兩道配方以 1 人份計，兩人用膳各乘 2：去骨雞腿肉 320g、洋蔥 160g、娃娃菜 360g（白飯另計）。',
+          '先按電飯煲煮飯；小煲滾上湯浸娃娃菜，同時主鑊煎炒洋蔥雞扒；若得單爐，先浸好娃娃菜保溫再炒雞扒。',
+        ],
+        [
+          <span key="tofu"><ExampleLink examples={examples} slug="mapo-tofu" />＋<ExampleLink examples={examples} slug="poached-spinach-broth" /></span>,
+          '兩道配方以 1 人份計，兩人用膳各乘 2：豆腐 400g、豬肉碎 100g、菠菜 320g（白飯另計）。',
+          '主鑊煮麻婆豆腐，同時小煲滾上湯浸菠菜，唔使兩道菜搶同一個鑊；若得單爐，先煮好麻婆豆腐保溫再快手浸菠菜。',
+        ],
       ]} />
-      <p className="mt-3">以上份量例子按2026年11月7日公開配方核對，實際煮之前再睇最新詳情。網站所有食譜都以1人份計，幾多人食就將材料乘幾多；調味料可以先按比例，再試味調整。</p>
+      <p className="mt-3">網站全部食譜均以 1 人份作基準，幾多人食就直接按人數乘大份量；醬油、豆瓣醬、腐乳等重鹹調味料可先落食譜建議量，上碟前試味再微調。</p>
     </GuideSection>
-    <GuideSection title="點比較時間同材料，先唔會煮到手忙腳亂？">
-      <p><ExampleLink examples={examples} slug="prepmeal-batch4-15" />：<ExampleTiming examples={examples} slug="prepmeal-batch4-15" />；<ExampleLink examples={examples} slug="poached-baby-napa" />：<ExampleTiming examples={examples} slug="poached-baby-napa" />。兩道並行唔代表一定30分鐘完成，備料、煮飯、清洗器具同分批煮都會影響。</p>
-      <p className="mt-3">先檢查有冇現成豆豉醬、高湯、蒸架及合適鍋蓋。兩道都要蒜頭，可以先量好總量，但生肉同即食材料要分開處理。對大豆、魚、貝類或其他食材敏感，就逐項核對材料及調味料標籤，唔單憑「蔬菜」或「豆腐」菜名判斷。</p>
-      <p className="mt-3">想減少每天重新揀餸，可以先鎖定一兩道熟悉嘅主菜，再逐晚替換其他菜式；<Link className="underline" href="/7-day-dinner-plan">一週安排示例</Link>同<Link className="underline" href="/hong-kong-market-shopping-guide">採購攻略</Link>會示範下一步。</p>
+    <GuideSection title="點比較時間同備料，先唔會煮到手忙腳亂？">
+      <p><ExampleLink examples={examples} slug="onion-chicken-steak-stir-fry" />（<ExampleTiming examples={examples} slug="onion-chicken-steak-stir-fry" />）＋<ExampleLink examples={examples} slug="poached-baby-napa" />（<ExampleTiming examples={examples} slug="poached-baby-napa" />）。開煮前先檢查雪櫃有冇去骨雞腿肉、洋蔥、清雞湯，以及生抽、蠔油等常備調味。</p>
+      <p className="mt-3">如果主菜同配菜都用到蒜頭或蔥花，可以一開始一次過切齊，再用乾淨器皿分開處理生肉同蔬菜，避免交叉污染。如家人對甲殼類、黃豆或麩質敏感，點入食譜頁即可逐項檢視材料表同調味料備註。</p>
+      <p className="mt-3">想系統安排一週幾晚同採購次序，可睇<Link className="underline" href="/7-day-dinner-plan">一週七日晚餐節奏</Link>及<Link className="underline" href="/hong-kong-market-shopping-guide">買餸攻略</Link>；想研究蒸餸點防出水、青菜點保留爽脆，可延伸閱讀<Link className="underline" href="/steamed-dishes-temperature-and-timing-guide">港式蒸餸火候與防出水指南</Link>同<Link className="underline" href="/hong-kong-leafy-greens-storage-and-stir-fry">香港青菜保存與快炒攻略</Link>。</p>
     </GuideSection>
-    <GuideSection title="由今晚有幾多人食開始">
-      <p>揀家常菜唔一定要由名菜開始。先決定幾多人食、有幾多時間，同埋想食一份完整餐，定係另外煮飯配餸。以下係目前公開食譜的選集，唔係銷量排名、營養評分，亦唔代表每一道都係香港傳統菜。</p>
-    </GuideSection>
-    <GuideSection title="目前可查看的家常菜"><GuideRecipeList recipes={recipes} /></GuideSection>
-    <GuideSection title="點樣組合一餐？">
-      <ul className="list-disc pl-5 space-y-2"><li>已經包含主食的飯麵類，可以先確認食譜人數，再按需要另加配菜。</li><li>只有餸菜的食譜，需另外安排飯、麵或其他主食，唔好將一碟配菜當成完整餐。</li><li>同一餐盡量配合不同材料及烹調方法，亦要考慮爐頭、蒸架及鑊的使用次序。</li><li>有食材限制時，點入逐項核對材料及致敏原說明；菜名或標籤不能代替完整材料表。</li></ul>
-    </GuideSection>
-    <GuideSection title="做法同份量以食譜詳情為準">
-      <p>本頁唔另外提供簡化配方，避免攻略同詳情出現兩套數字。每道菜的材料、份量、時間及步驟請查看連結內的現有食譜。食譜選集會隨公開資料更新；如果搵唔到原本想睇的菜，可以到食譜列表搜尋，或通知我們核對。</p>
+    <GuideSection title="目前可查看的家常菜選集"><GuideRecipeList recipes={recipes} /></GuideSection>
+    <GuideSection title="點樣組合一餐最舒服？">
+      <ul className="list-disc pl-5 space-y-2">
+        <li>已包含飯麵嘅完整餐（如炆飯或湯麵）適合忙極嘅平日，另外加一碟簡單烚菜或涼拌菜已好均衡。</li>
+        <li>傳統「一肉一菜」或「二肉一菜」要預先計好白飯用量（通常 1 人約半至三分二量米杯生米）。</li>
+        <li>炒菜容易攤凍放最後煮；炆菜、蒸排骨同滾湯保溫力較高，放前段完成最從容。</li>
+      </ul>
     </GuideSection>
   </GuidePage>;
 }
+
 export async function getStaticProps() {
   const { getGuideProps } = await import('@/features/guides/guideRecipes.server');
   return getGuideProps('classic');

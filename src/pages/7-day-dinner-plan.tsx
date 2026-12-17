@@ -3,44 +3,64 @@ import { GuidePage, GuideSection, GuideRecipeList } from '@/components/guides/Gu
 import type { GuideRecipe } from '@/features/guides/guideRecipes';
 import type { PracticalRecipe } from '@/features/guides/practicalExamples';
 import { ExampleLink, ExampleTiming, GuideTable } from '@/components/guides/PracticalExamples';
+
 export default function SevenDayPlan({ recipes, examples = [] }: { recipes: GuideRecipe[]; examples?: PracticalRecipe[] }) {
   const days = [
-    ['星期一', 'garlic-chicken-pasta', '意粉即煮，唔需要預先有熟飯；忙碌嘅星期一先用熟悉做法。'],
-    ['星期二', 'tomato-tofu-rice', '轉用豆腐；洋蔥亦可安排去星期三，先分開兩晚所需重量。'],
-    ['星期三', 'prepmeal-batch2-04', '用薄切牛肉同小鍋煮；要預備熟飯及核對味醂、清酒等調味料。'],
-    ['星期四', 'garlic-butter-shrimp-pasta', '沿用星期一買嘅乾意粉，但轉蝦及牛油風味；蝦另外安排採購或解凍。'],
-    ['星期五', 'vegetable-egg-fried-rice', '以蛋同雜菜收尾；須先有妥善保存嘅熟飯，唔係由生米開始計16分鐘。'],
+    ['星期一', 'garlic-chicken-pasta', '乾意粉可即開即煮，唔需要提前預備熟飯；忙碌嘅星期一由熟悉快手菜起步最順手。'],
+    ['星期二', 'tomato-tofu-rice', '豆腐盒裝耐存幾日；洋蔥可一次買夠星期二、三、五所需重量，減少出門補貨。'],
+    ['星期三', 'beef-onion-stir-fry', '薄切牛肉快炒（兩人份牛肉 240g、洋蔥 200g，白飯另計）；預早一晚將牛肉放雪櫃保鮮格解凍。'],
+    ['星期四', 'garlic-butter-shrimp-pasta', '沿用星期一買嘅乾意粉，口味轉海鮮牛油；急凍蝦前晚移到雪櫃解凍。'],
+    ['星期五', 'vegetable-egg-fried-rice', '平日收尾菜式，用妥善冷藏保存嘅熟飯、蛋同耐放雜菜即可上碟。'],
+    ['星期六', 'black-bean-steamed-pork-ribs', '週末時間充裕啲，電飯煲煮飯同時清蒸排骨，配清淡上湯娃娃菜就夠豐富。'],
+    ['星期日', 'potato-braised-chicken-wings', '星期日補買新週材料，順手煮薯仔炆雞翼同煲滾湯，亦可預留翌日午餐便當。'],
   ];
-  return <GuidePage updated="2026-11-07" title="一週晚餐安排示例" path="/7-day-dinner-plan" description="以星期一至五兩人晚餐示範揀菜、換算份量及集中買餸，再按自己的時間調整。">
-    <GuideSection title="上班族兩人五日晚餐：一個可調整起點">
-      <p className="mb-4">假設星期一至五都返工，每晚兩人食，家中有一個鑊、一個煲及電飯煲。以下係編輯安排，唔係系統替你保存咗嘅餐單。先核對兩人食量、材料限制同器具；列出嘅時間係原食譜估算，增加份量可能需要分批煮。</p>
-      <GuideTable caption="星期一至五兩人晚餐示例" headers={['日子及菜式', '份量與時間', '點解咁安排']} rows={days.map(([day, slug, reason]) => [<span key={day}>{day}<br /><ExampleLink examples={examples} slug={slug} /></span>, <ExampleTiming key={slug} examples={examples} slug={slug} />, reason])} />
-      <p className="mt-3">網站所有食譜都以1人份計，兩人食時材料乘2。先到生成器選5日、2人，再逐個位置選擇或換成想食嘅菜；本表唔會一按自動匯入。完整餐係網站分類，唔等於個人化營養評估。</p>
+
+  return <GuidePage updated="2026-12-16" title="一週七日晚餐節奏示例" path="/7-day-dinner-plan" description="由星期一至星期日兩人晚餐出發：平日慳時間、週末蒸炆補湯，配埋採購同帶飯建議，再按實際日程調整。">
+    <GuideSection title="平日快煮＋週末蒸炆：七日兩人節奏示範">
+      <p className="mb-4">上班族平日放工時間有限，但週末一般有空餘下廚。以下係為香港兩人家庭設計嘅星期一至日節奏：平日以單鍋意粉、快手飯餸為主；星期六、日安排清蒸主菜同炆煮配滾湯，成個星期唔會日日用同一個煮法。</p>
+      <p className="mb-4">如果你想睇具體每晚「一肉一菜」連兩次買餸實際計算好嘅購物清單，可先參考<Link className="underline" href="/meal-plan-example">兩人五晚清單示例</Link>。</p>
+      <GuideTable caption="星期一至星期日兩人晚餐示例" headers={['日子及主菜', '時間參考', '點解咁安排']} rows={[
+        ...days.slice(0, 5).map(([day, slug, reason]) => [
+          <span key={day}>{day}<br /><ExampleLink examples={examples} slug={slug} /></span>,
+          <ExampleTiming key={slug} examples={examples} slug={slug} />,
+          reason,
+        ]),
+        [
+          <span key="sat">星期六<br /><ExampleLink examples={examples} slug="black-bean-steamed-pork-ribs" /> ＋ <ExampleLink examples={examples} slug="poached-baby-napa" /></span>,
+          <ExampleTiming key="sat-t" examples={examples} slug="black-bean-steamed-pork-ribs" />,
+          days[5][2],
+        ],
+        [
+          <span key="sun">星期日<br /><ExampleLink examples={examples} slug="potato-braised-chicken-wings" /> ＋ <ExampleLink examples={examples} slug="fuzzy-melon-pork-soup" /></span>,
+          <ExampleTiming key="sun-t" examples={examples} slug="potato-braised-chicken-wings" />,
+          days[6][2],
+        ],
+      ]} />
+      <p className="mt-3">網站所有食譜均以 1 人份作基準，兩人用膳直接將材料份量乘 2。你可以喺生成器選擇 3、5 或 7 日同人數，再鎖定心儀菜式，逐格替換其餘日子。</p>
     </GuideSection>
-    <GuideSection title="一次買齊，定分兩次？先睇自己嘅一週">
-      <p>例如星期日買星期一至三所需材料及全週乾貨，星期三放工再補星期四、五鮮貨。呢個係行程示例，唔代表所有鮮貨都可放到指定日子；先睇食用期限、包裝保存指示同雪櫃空間。只有一日買餸，就先決定後半週材料可否按標籤急凍保存，或改用合適嘅耐存材料食譜。</p>
-      <p className="mt-3">星期三臨時出街食，就移除當晚菜式，再開購物清單核對；未買材料可減，已買材料要另行安排，系統唔會自動改派去另一餐。星期一、四同用意粉，但唔應為咗用清材料而硬加另一份主食。</p>
+    <GuideSection title="分兩次補貨，新鮮蔬菜唔會放到變黃">
+      <p>全週計劃唔一定要一次買晒七日鮮菜。實用做法係星期日買齊乾意粉、米、油鹽調味料及星期一至三嘅肉類同耐放瓜菜；星期三放工順道補買後半週葉菜同鮮肉；週末再按屋企剩餘存貨決定買海鮮定排骨。</p>
+      <p className="mt-3">如果星期三突然出街食，喺餐單換走當晚菜式再重新打開購物清單，未買嘅項目自然減少；已買嘅鮮肉如未能兩日內煮完，應盡快分裝冷凍保存，避免反覆解凍。</p>
     </GuideSection>
-    <GuideSection title="想順手準備翌日午餐？先計份量再計保存">
-      <p>兩人晚餐加一人午餐，可以按3份計材料，但要自己分裝；目前生成器嘅人數會套用整份餐單，未有獨立午餐排程或逐餐不同人數。唔需要每日帶飯，就分開核對嗰晚材料，唔好將全週人數都改大。</p>
-      <p className="mt-3">按食安中心建議，預留下一餐嘅熟食可在開飯前用乾淨容器分出，盡快冷卻及放雪櫃。帶返工要控制運送溫度：凍食保持4°C或以下，到公司有雪櫃就即時冷存；翻熱中心至少75°C，唔好翻熱多於一次。未能妥善冷存就唔好靠「聞落正常」判斷。</p>
-      <p className="mt-3 text-sm">參考：<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html">食安中心：處理剩餘食物</a>、<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/packed_meals.html">自備餐盒</a>。採購例子見<Link className="underline" href="/hong-kong-market-shopping-guide">買餸攻略</Link>。</p>
+    <GuideSection title="平日順手預留翌日帶飯份量">
+      <p>星期日嘅炆煮菜（例如薯仔炆雞翼）或星期六嘅蒸菜特別適合做翌日午餐便當。如果想兩人晚餐順手多煮一人翌午份量，建議喺開飯前先用乾淨玻璃盒分裝預留份量並盡快放雪櫃冷藏，唔好等食剩先收起。</p>
+      <p className="mt-3">帶返公司要留意「2 小時／4 小時法則」、保冷及翻熱溫度：熟食置於室溫（4°C 至 60°C）少於 2 小時可放雪櫃備用；置於室溫 2 至 4 小時只宜即時食用（不應再冷藏）；超過 4 小時應立即棄掉。已冷藏便當運送全程須保持 4°C 或以下（使用保溫袋配合至少兩個冷源），進食前徹底翻熱至中心溫度至少 75°C，並只翻熱一次。詳細安排見<Link className="underline" href="/workweek-lunchbox-prep-guide">上班族帶飯攻略</Link>。</p>
+      <p className="mt-3 text-sm">參考：<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html">食安中心：處理剩餘食物</a>、<a className="underline" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/packed_meals.html">自備餐盒安全貼士</a>及<Link className="underline" href="/hong-kong-market-shopping-guide">香港買餸攻略</Link>。</p>
     </GuideSection>
-    <GuideSection title="示例唔等於個人化營養餐單">
-      <p>以下最多列出七道現有公開、標示為完整餐的食譜，方便逐日安排。完整餐係網站餐式分類，唔代表已符合每個人的營養需要。材料限制、活動量及食量各有不同，請按自己的情況調整；唔適合的菜式可以到生成器重新選擇。</p>
+    <GuideSection title="想加配「一鍋搞掂」嘅完整飯麵？">
+      <p>平日如果唔想洗兩個鍋，可以由以下站內單碟飯麵配搭替換其中幾晚；完整餐已含主食，可按需要另外灼一碟簡單蔬菜就夠一餐。</p>
     </GuideSection>
-    <GuideSection title="其他完整餐選擇"><GuideRecipeList recipes={recipes} /></GuideSection>
-    <GuideSection title="買餸前先確認三件事">
-      <ol className="list-decimal pl-5 space-y-2"><li>確認每天有幾多人食，食譜份量同實際人數是否相符。</li><li>打開每道菜材料表，核對家中已有材料、包裝大小及可用調味料。</li><li>按日程安排採購及備料，唔需要一次把整星期鮮貨買齊。</li></ol>
-    </GuideSection>
-    <GuideSection title="用生成器調整成自己的版本">
-      <p>生成器可以選擇3、5或7日及整份餐單人數。先生成餐單，再鎖定想保留的菜、逐道替換其他菜式；不足的位置可以按「添加」補菜。訪客可預覽購物清單，保存餐單到帳戶需要登入，本頁示例唔會自動存入你的帳戶。</p>
-    </GuideSection>
-    <GuideSection title="計劃改咗，材料亦要再核對">
-      <p>如果其中一晚外出食飯，或改用另一道菜，購買前要再核對總材料。呢份示例唔提供固定一週價錢，實際開支取決於人數、食材品牌、季節及購買地點，唔應該用舊估價當成今日報價。</p>
+    <GuideSection title="更多一鍋／完整餐選擇"><GuideRecipeList recipes={recipes} /></GuideSection>
+    <GuideSection title="開始生成專屬七日餐單前，核對三點">
+      <ol className="list-decimal pl-5 space-y-2">
+        <li>決定好 3、5 定 7 日，以及每晚主要開飯人數。</li>
+        <li>先打開生成器生成初稿，鎖定想食嘅日子（例如週末想蒸排骨），其餘再一鍵重抽或手換。</li>
+        <li>出門前按購物清單核對家中米、豉油、麻油及蒜頭存貨，減低重複購買。</li>
+      </ol>
     </GuideSection>
   </GuidePage>;
 }
+
 export async function getStaticProps() {
   const { getGuideProps } = await import('@/features/guides/guideRecipes.server');
   return getGuideProps('week');

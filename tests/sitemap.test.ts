@@ -252,7 +252,17 @@ describe('sitemap failure responses', () => {
   it('retains a cacheable static sitemap for a successful empty public catalogue', async () => {
     const res = await render();
     expect(res.statusCode).toBe(200);
-    expect(res.body.match(/<loc>/g)).toHaveLength(15);
+    expect(res.body.match(/<loc>/g)).toHaveLength(21);
+    for (const slug of [
+      '/hk-single-burner-cooking-order',
+      '/frozen-meat-and-fish-defrosting-guide',
+      '/hong-kong-leafy-greens-storage-and-stir-fry',
+      '/hk-home-cooking-pantry-basics',
+      '/workweek-lunchbox-prep-guide',
+      '/steamed-dishes-temperature-and-timing-guide',
+    ]) {
+      expect(res.body).toContain(`<loc>https://eatwhathk.com${slug}</loc>`);
+    }
     expect(res.headers['Cache-Control']).toContain('s-maxage=86400');
   });
 });

@@ -38,9 +38,20 @@ describe('healthy guide lists', () => {
 
 describe('guide text matches the 1-person rule', () => {
   it('no guide claims a 2- or 4-person original recipe', () => {
-    for (const f of ['30-minute-dinner-recipes', '50-classic-hk-recipes', '7-day-dinner-plan', 'hong-kong-market-shopping-guide']) {
+    for (const f of [
+      '30-minute-dinner-recipes',
+      '50-classic-hk-recipes',
+      '7-day-dinner-plan',
+      'hong-kong-market-shopping-guide',
+      'hk-single-burner-cooking-order',
+      'frozen-meat-and-fish-defrosting-guide',
+      'hong-kong-leafy-greens-storage-and-stir-fry',
+      'hk-home-cooking-pantry-basics',
+      'workweek-lunchbox-prep-guide',
+      'steamed-dishes-temperature-and-timing-guide',
+    ]) {
       const text = readFileSync(`src/pages/${f}.tsx`, 'utf8');
-      expect(text).not.toMatch(/原配方(已係)?[24]人份|原本已係2人份|4人份/);
+      expect(text, f).not.toMatch(/原配方(已係)?[24]人份|原本已係2人份|4人份/);
     }
   });
 });

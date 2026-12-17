@@ -65,11 +65,14 @@ describe('recipe slug renames', () => {
     }
   });
 
-  it('links guide examples to the current slug after the rename', () => {
-    const renamed = RECIPE_SLUG_RENAMES['prepmeal-batch2-04'];
-    const [row] = selectPracticalExamples([{ id: 'x', slug: renamed, name: '例子', base_servings: 1,
-      prep_time_minutes: 5, cook_time_minutes: 10, total_time_minutes: 15 }]);
-    expect(row).toMatchObject({ slug: 'prepmeal-batch2-04', url_slug: renamed });
+  it('uses only clean slugs for editorial guide practical examples', () => {
+    for (const slug of exampleSlugs) {
+      expect(slug).not.toMatch(/^prepmeal-|-xhs$/);
+      expect(canonicalRecipeSlug(slug)).toBe(slug);
+    }
+    const [row] = selectPracticalExamples([{ id: 'x', slug: 'beef-onion-stir-fry', name: '牛肉炒洋蔥', base_servings: 1,
+      prep_time_minutes: 8, cook_time_minutes: 6, total_time_minutes: 14 }]);
+    expect(row).toMatchObject({ slug: 'beef-onion-stir-fry', url_slug: 'beef-onion-stir-fry' });
   });
   it.each([false, true])('retains every practical example and current link before/after rename: %s', renamed => {
     const catalogue = exampleSlugs.map((slug, i) => ({ id: String(i), slug: renamed ? canonicalRecipeSlug(slug) : slug,
