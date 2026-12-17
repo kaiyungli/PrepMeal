@@ -23,7 +23,8 @@ const target = { recipe: { id: 'r', slug: 'nikujaga' }, error: null };
 describe('recipe page for an old slug', () => {
   beforeEach(() => loadRecipeDetailMock.mockReset());
 
-  it('redirects all 100 old slugs with Next HTTP 308 only after confirming their exact public target', async () => {
+  it('redirects all 128 old slugs with Next HTTP 308 only after confirming their exact public target', async () => {
+    expect(Object.keys(RECIPE_SLUG_RENAMES)).toHaveLength(128);
     for (const [from, to] of Object.entries(RECIPE_SLUG_RENAMES)) {
       loadRecipeDetailMock.mockReset().mockResolvedValueOnce(missing)
         .mockResolvedValueOnce({ recipe: { id: 'r', slug: to }, error: null });
@@ -34,10 +35,10 @@ describe('recipe page for an old slug', () => {
     }
   });
 
-  it('serves the old slug unchanged before the database rename, without a target query', async () => {
-    loadRecipeDetailMock.mockResolvedValue({ recipe: { id: 'r', slug: oldSlug }, error: null });
-    const result = await getStaticProps({ params: { id: oldSlug } });
-    expect(result).toMatchObject({ props: { recipe: { id: 'r', slug: oldSlug } } });
+  it.each([oldSlug, 'garlic-napa-xhs'])('serves %s unchanged before the database rename, without a target query', async legacySlug => {
+    loadRecipeDetailMock.mockResolvedValue({ recipe: { id: 'r', slug: legacySlug }, error: null });
+    const result = await getStaticProps({ params: { id: legacySlug } });
+    expect(result).toMatchObject({ props: { recipe: { id: 'r', slug: legacySlug } } });
     expect(loadRecipeDetailMock).toHaveBeenCalledTimes(1);
   });
 
