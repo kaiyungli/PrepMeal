@@ -16,7 +16,12 @@ export default function FavoritesPage() {
   const headerCtrl = useHeaderController();
   const auth = useAuthGuard();
   const { loading: authLoading, isAuthenticated } = auth;
-  return <AccountFavoritesPage key={JSON.stringify([isAuthenticated, auth.user?.id])} auth={auth} headerCtrl={headerCtrl} authLoading={authLoading} />;
+  return (
+    <>
+      <Head><title>我的收藏 - 今晚食乜</title></Head>
+      <AccountFavoritesPage key={JSON.stringify([isAuthenticated, auth.user?.id])} auth={auth} headerCtrl={headerCtrl} authLoading={authLoading} />
+    </>
+  );
 }
 
 function AccountFavoritesPage({ auth, headerCtrl, authLoading }) {
@@ -80,7 +85,6 @@ function AccountFavoritesPage({ auth, headerCtrl, authLoading }) {
     <>
       <Header {...headerCtrl} />
 
-      <Head><title>我的收藏 - 今晚食乜</title></Head>
       <div className="min-h-screen bg-[#F8F3E8] py-8">
         <div className="max-w-[1200px] mx-auto px-4">
           <h1 className="text-2xl font-bold text-[#3A2010] mb-6">我的收藏</h1>
