@@ -1,10 +1,10 @@
-import { fetchHomeRecipeCatalog } from '@/lib/recipesServer';
+import { fetchVerifiedCuratedGuideCatalog } from '@/lib/recipesServer';
 import { selectHealthyGuide, selectIngredientGuide } from './topicRecipes';
 
 // Same rule as the other guides: on an incomplete fetch, throw so ISR keeps
 // the previous valid page instead of publishing empty recipe lists.
 async function catalogue() {
-  const rows = await fetchHomeRecipeCatalog();
+  const rows = await fetchVerifiedCuratedGuideCatalog();
   if (!rows) throw new Error('Unable to load the complete public guide catalogue');
   return rows as unknown[];
 }

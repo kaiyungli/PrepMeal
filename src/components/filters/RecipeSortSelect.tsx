@@ -1,4 +1,5 @@
 const SORT_OPTIONS = [
+  { value: 'recommended', label: '精選優先' },
   { value: 'newest', label: '最新' },
   { value: 'oldest', label: '最舊' },
   { value: 'popular', label: '最受歡迎' },

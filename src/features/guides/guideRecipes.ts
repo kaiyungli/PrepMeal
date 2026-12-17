@@ -1,10 +1,12 @@
+import { isCleanIndexableSlug } from '@/lib/seoIndexing';
+
 export interface GuideRecipe {
   id: string; slug: string; name: string; cuisine?: string;
   is_complete_meal?: boolean; total_time_minutes?: number | null;
 }
 export type GuideKind = 'quick' | 'classic' | 'week' | 'market';
 
-// Select only catalogue-backed links; never guess a replacement for an old slug.
+// Select only catalogue-backed clean indexable links; never guess a replacement for an old slug.
 function isGuideRecipe(value: unknown): value is GuideRecipe {
   if (!value || typeof value !== 'object') return false;
   const row = value as Record<string, unknown>;
@@ -16,7 +18,7 @@ function isGuideRecipe(value: unknown): value is GuideRecipe {
 
 export function selectGuideRecipes(catalogue: unknown[], kind: GuideKind): GuideRecipe[] {
   const unique = [...new Map(catalogue.filter(isGuideRecipe).filter(r => r.id && r.name?.trim() &&
-    r.slug?.trim() && !/[/?#]/.test(r.slug)).map(r => [r.id, r])).values()];
+    isCleanIndexableSlug(r.slug)).map(r => [r.id, r])).values()];
   const candidates = unique.filter(r => kind === 'quick'
     ? Number.isFinite(r.total_time_minutes) && Number(r.total_time_minutes) > 0 && Number(r.total_time_minutes) <= 30
     : kind === 'week' ? r.is_complete_meal === true : r.cuisine === 'chinese');

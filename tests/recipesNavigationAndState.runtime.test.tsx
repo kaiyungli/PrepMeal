@@ -161,13 +161,15 @@ describe('recipesUrlState query serialization', () => {
       cuisine: 'chinese,japanese',
       speed: 'quick,normal',
     });
-    expect(serializeRecipesQuery({ searchQuery: '  ', sortBy: 'newest', filters: {} })).toEqual({});
+    expect(serializeRecipesQuery({ searchQuery: '  ', sortBy: 'recommended', filters: {} })).toEqual({});
+    expect(serializeRecipesQuery({ searchQuery: '', sortBy: 'newest', filters: {} })).toEqual({ sort: 'newest' });
   });
 });
 
 describe('/recipes direct card navigation, favorites, and filter persistence', () => {
   it('links cards directly to canonical /recipes/[slug] pages without opening a preview modal and keeps favorite separate', () => {
     const { container, rerender } = render(<RecipesPage initialRecipes={sampleRecipes} initialTotalCount={2} />);
+    expect(routerState.lastFilteredCall?.sortBy).toBe('recommended');
     const link = container.querySelector('a[href="/recipes/tomato-beef"]') as HTMLAnchorElement;
     expect(link).toBeTruthy();
 

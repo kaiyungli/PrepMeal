@@ -19,6 +19,7 @@ export interface UseFilteredRecipesOptions {
   filters: { [key: string]: string[] };
   searchQuery: string;
   sortBy?: string;
+  initialSortBy?: string;
   limit?: number;
   initialTotalCount?: number;
   enabled?: boolean;
@@ -39,7 +40,7 @@ export function useFilteredRecipes(
   initialRecipes: ListRecipe[],
   options: UseFilteredRecipesOptions
 ): UseFilteredRecipesResult {
-  const { filters, searchQuery, sortBy = 'newest', enabled = true } = options;
+  const { filters, searchQuery, sortBy = 'newest', initialSortBy = 'newest', enabled = true } = options;
   
   const [recipes, setRecipes] = useState(initialRecipes || []);
   const [loading, setLoading] = useState(false);
@@ -81,7 +82,7 @@ export function useFilteredRecipes(
     total: options.initialTotalCount,
     eligible: (initialRecipes?.length > 0)
       && (!filters || Object.values(filters).every(values => !values?.length))
-      && !searchQuery?.trim() && sortBy === 'newest',
+      && !searchQuery?.trim() && sortBy === initialSortBy,
   }));
 
   // Prefetch a page

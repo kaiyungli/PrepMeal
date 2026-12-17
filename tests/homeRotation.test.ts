@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+import { isCleanIndexableSlug } from '@/lib/seoIndexing';
 import { HOME_EXAMPLES, featuredCandidates, validHomeExample, type HomeRecipe } from '@/features/home/homeRotation';
 import { HOME_EXAMPLE_COUNT, hongKongDateKey, homeExampleIndex } from '@/features/home/homeCalendar';
 import { proxy } from '@/proxy';
@@ -48,10 +49,15 @@ describe('homepage shared cache and legacy daily helpers', () => {
 });
 
 describe('reviewed examples and card candidates', () => {
-  it('has 49 genuinely different mains, seven pairs per group and a main hero', () => {
+  it('uses only clean indexable slugs, seven distinct heroes, and >=36 unique recipes across all seven groups', () => {
     const catalogue = exampleCatalogue();
-    const mains = HOME_EXAMPLES.flatMap(group => group.days.map(day => day.slugs[0]));
-    expect(new Set(mains).size).toBe(49);
+    const allSlugs = HOME_EXAMPLES.flatMap(group => group.days.flatMap(day => day.slugs));
+    const heroes = HOME_EXAMPLES.map(group => group.heroSlug);
+    expect(new Set(allSlugs).size).toBeGreaterThanOrEqual(36);
+    expect(new Set(heroes).size).toBe(HOME_EXAMPLES.length);
+    for (const slug of [...allSlugs, ...heroes]) {
+      expect(isCleanIndexableSlug(slug), slug).toBe(true);
+    }
     for (const group of HOME_EXAMPLES) {
       expect(validHomeExample(group, catalogue)).toBe(true);
       expect(group.days.some(day => day.slugs[0] === group.heroSlug)).toBe(true);
@@ -66,11 +72,20 @@ describe('reviewed examples and card candidates', () => {
     });
     expect(validHomeExample(HOME_EXAMPLES[0], changed)).toBe(false);
   });
-  it('deduplicates and bounds a valid public-card pool without only taking the newest three', () => {
+  it('deduplicates, rejects non-indexable slugs, and bounds a valid public-card pool without only taking the newest three', () => {
     const catalogue = exampleCatalogue();
     expect(featuredCandidates(catalogue)).toHaveLength(36);
     const one = catalogue[0];
-    const pool = featuredCandidates([one, one, { ...one, slug: 'bad/slug' }, { ...one, slug: 'missing', image_url: null }, { ...one, slug: 'unsafe', image_url: 'http://127.0.0.1/private' }]);
+    const pool = featuredCandidates([
+      one,
+      one,
+      { ...one, slug: 'bad/slug' },
+      { ...one, slug: 'prepmeal-batch2-04' },
+      { ...one, slug: 'garlic-napa-xhs' },
+      { ...one, slug: 'egg-fried-rice' },
+      { ...one, slug: 'missing', image_url: null },
+      { ...one, slug: 'unsafe', image_url: 'http://127.0.0.1/private' },
+    ]);
     expect(pool.map(r => r.slug)).toEqual([one.slug]);
   });
 });

@@ -79,78 +79,15 @@
         "day": "第二天",
         "slugs": [
           "teriyaki-salmon",
-          "prepmeal-batch2-12"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      },
-      {
-        "day": "第三天",
-        "slugs": [
-          "garlic-chicken-xhs",
           "cold-cucumber-salad"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
-        "day": "第四天",
-        "slugs": [
-          "green-pepper-beef",
-          "garlic-napa-xhs"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      },
-      {
-        "day": "第五天",
-        "slugs": [
-          "prepmeal-batch2-11",
-          "oyster-broccoli"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      },
-      {
-        "day": "第六天",
-        "slugs": [
-          "omelette",
-          "steamed-garlic-pumpkin"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      },
-      {
-        "day": "第七天",
-        "slugs": [
-          "potato-braised-chicken-wings",
-          "stir-fried-cabbage"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      }
-    ]
-  },
-  {
-    "id": "example-3",
-    "label": "薑蔥與清蒸",
-    "heroSlug": "zucchini-mushroom-chicken-stir-fry",
-    "days": [
-      {
-        "day": "第一天",
-        "slugs": [
-          "prepmeal-batch2-02",
-          "garlic-pea-shoots-xhs"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      },
-      {
-        "day": "第二天",
-        "slugs": [
-          "steamed-fish",
-          "prepmeal-batch3-09"
-        ],
-        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
-      },
-      {
         "day": "第三天",
         "slugs": [
-          "zucchini-mushroom-chicken-stir-fry",
-          "soybean-sprout-stir-fry"
+          "potato-braised-chicken-wings",
+          "celery-lily-stir-fry"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
@@ -165,24 +102,87 @@
       {
         "day": "第五天",
         "slugs": [
-          "prepmeal-batch3-10",
-          "stir-fried-gai-lan-xhs"
+          "poached-shrimp",
+          "steamed-garlic-pumpkin"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第六天",
         "slugs": [
-          "prepmeal-batch4-03",
-          "prepmeal-batch3-25"
+          "miso-salmon",
+          "mushroom-in-oyster-sauce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第七天",
         "slugs": [
-          "lemon-butter-fish-fillet",
-          "garlic-enoki-xhs"
+          "corn-minced-pork",
+          "dry-fried-green-beans"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      }
+    ]
+  },
+  {
+    "id": "example-3",
+    "label": "家常蒸炒輪換",
+    "heroSlug": "steamed-fish",
+    "days": [
+      {
+        "day": "第一天",
+        "slugs": [
+          "steamed-pork-patty-with-preserved-mustard",
+          "soybean-sprout-stir-fry"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      },
+      {
+        "day": "第二天",
+        "slugs": [
+          "steamed-fish",
+          "braised-eggplant"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      },
+      {
+        "day": "第三天",
+        "slugs": [
+          "green-pepper-beef",
+          "garlic-broccoli"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      },
+      {
+        "day": "第四天",
+        "slugs": [
+          "onion-chicken-steak-stir-fry",
+          "poached-baby-napa"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      },
+      {
+        "day": "第五天",
+        "slugs": [
+          "garlic-steamed-shrimp",
+          "garlic-spinach"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      },
+      {
+        "day": "第六天",
+        "slugs": [
+          "onion-pork-chop",
+          "stir-fried-choy-sum"
+        ],
+        "note": "按食譜步驟準備主菜及配菜，白飯另計。"
+      },
+      {
+        "day": "第七天",
+        "slugs": [
+          "tomato-braised-fish-fillet",
+          "garlic-romaine-lettuce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       }
@@ -196,32 +196,32 @@
       {
         "day": "第一天",
         "slugs": [
-          "prepmeal-batch3-08",
-          "prepmeal-batch3-03"
+          "garlic-beef-cubes",
+          "stir-fried-bok-choy"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第二天",
         "slugs": [
-          "miso-salmon",
-          "dry-fried-green-beans"
+          "lemon-butter-fish-fillet",
+          "garlic-lettuce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第三天",
         "slugs": [
-          "pan-fried-chicken-breast-xhs",
-          "cold-tomato-xhs"
+          "minced-pork-vermicelli-pot",
+          "stir-fried-cabbage"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第四天",
         "slugs": [
-          "garlic-beef-cubes",
-          "oyster-lettuce-xhs"
+          "garlic-chicken-wings",
+          "cold-cucumber-salad"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
@@ -229,23 +229,23 @@
         "day": "第五天",
         "slugs": [
           "poached-shrimp",
-          "prepmeal-batch3-20"
+          "celery-lily-stir-fry"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第六天",
         "slugs": [
-          "minced-pork-vermicelli-pot",
-          "pan-fried-king-oyster-xhs"
+          "tomato-potato-minced-pork",
+          "poached-spinach-broth"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第七天",
         "slugs": [
-          "prepmeal-batch4-15",
-          "celery-lily-stir-fry"
+          "miso-salmon",
+          "mushroom-in-oyster-sauce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       }
@@ -254,44 +254,44 @@
   {
     "id": "example-5",
     "label": "煎炒家常",
-    "heroSlug": "prepmeal-batch4-25",
+    "heroSlug": "onion-pork-chop",
     "days": [
       {
         "day": "第一天",
         "slugs": [
           "onion-pork-chop",
-          "garlic-broccoli"
+          "dry-fried-green-beans"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第二天",
         "slugs": [
-          "herb-pan-fried-cod",
-          "mushroom-in-oyster-sauce"
+          "tomato-braised-fish-fillet",
+          "steamed-garlic-pumpkin"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第三天",
         "slugs": [
-          "japanese-sweet-vinegar-chicken-lotus-root",
-          "stir-fried-choy-sum"
+          "beef-onion-stir-fry",
+          "soybean-sprout-stir-fry"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第四天",
         "slugs": [
-          "prepmeal-batch4-08",
-          "cold-black-fungus-xhs"
+          "potato-braised-chicken-wings",
+          "braised-eggplant"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第五天",
         "slugs": [
-          "prepmeal-batch4-25",
+          "garlic-steamed-shrimp",
           "garlic-romaine-lettuce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
@@ -299,16 +299,16 @@
       {
         "day": "第六天",
         "slugs": [
-          "corn-minced-pork",
-          "garlic-spinach"
+          "salted-fish-steamed-pork-patty",
+          "stir-fried-choy-sum"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第七天",
         "slugs": [
-          "pan-seared-pork-chop-with-apple-onion-sauce",
-          "braised-eggplant"
+          "teriyaki-salmon",
+          "garlic-broccoli"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       }
@@ -322,56 +322,56 @@
       {
         "day": "第一天",
         "slugs": [
-          "steamed-pork-patty-with-preserved-mustard",
-          "garlic-lettuce"
+          "salted-fish-steamed-pork-patty",
+          "poached-baby-napa"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第二天",
         "slugs": [
-          "miso-simmered-mackerel",
-          "prepmeal-batch4-14"
+          "lemon-butter-fish-fillet",
+          "garlic-spinach"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第三天",
         "slugs": [
-          "garlic-chicken-with-vegetables",
-          "stir-fried-cabbage"
+          "green-pepper-beef",
+          "stir-fried-bok-choy"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第四天",
         "slugs": [
-          "black-pepper-beef-xhs",
-          "prepmeal-batch3-03"
+          "onion-chicken-steak-stir-fry",
+          "mushroom-in-oyster-sauce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第五天",
         "slugs": [
-          "butter-shrimp",
-          "poached-baby-napa"
+          "poached-shrimp",
+          "cold-cucumber-salad"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第六天",
         "slugs": [
-          "salted-fish-steamed-pork-patty",
-          "garlic-spinach"
+          "tomato-potato-minced-pork",
+          "stir-fried-cabbage"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第七天",
         "slugs": [
-          "prepmeal-batch2-24",
-          "prepmeal-batch3-09"
+          "black-bean-steamed-fish-fillet",
+          "celery-lily-stir-fry"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       }
@@ -380,61 +380,61 @@
   {
     "id": "example-7",
     "label": "鑊氣與清蔬",
-    "heroSlug": "prepmeal-batch3-06",
+    "heroSlug": "minced-pork-vermicelli-pot",
     "days": [
       {
         "day": "第一天",
         "slugs": [
-          "prepmeal-batch4-09",
-          "cold-tomato-xhs"
+          "minced-pork-vermicelli-pot",
+          "garlic-lettuce"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第二天",
         "slugs": [
-          "tomato-braised-fish-fillet",
-          "stir-fried-bok-choy"
+          "beef-with-scrambled-egg",
+          "poached-spinach-broth"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第三天",
         "slugs": [
-          "teriyaki-chicken-thigh",
-          "cold-okra-xhs"
+          "steamed-fish",
+          "steamed-garlic-pumpkin"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第四天",
         "slugs": [
-          "garlic-beef-cubes-slices",
-          "garlic-napa-xhs"
+          "garlic-chicken-wings",
+          "dry-fried-green-beans"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第五天",
         "slugs": [
-          "spinach-oat-shrimp-cakes",
-          "prepmeal-batch3-25"
+          "corn-minced-pork",
+          "soybean-sprout-stir-fry"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第六天",
         "slugs": [
-          "tomato-potato-minced-pork",
-          "stir-fried-gai-lan-xhs"
+          "garlic-steamed-shrimp",
+          "braised-eggplant"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       },
       {
         "day": "第七天",
         "slugs": [
-          "prepmeal-batch3-06",
-          "cucumber-vermicelli-salad"
+          "steamed-pork-patty-with-preserved-mustard",
+          "stir-fried-choy-sum"
         ],
         "note": "按食譜步驟準備主菜及配菜，白飯另計。"
       }

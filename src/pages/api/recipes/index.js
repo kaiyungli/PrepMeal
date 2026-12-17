@@ -3,6 +3,8 @@ import { supabaseServer } from '@/lib/supabaseServer';
 import { perfNow, perfMeasure } from '@/utils/perf';
 import { findCatalogueIdProblem } from '@/features/generate/services/catalogueIdentity';
 import { setPublicCache, RECIPE_LIST_CACHE } from '@/lib/publicCache';
+import { filterVerifiedIndexableRecipes } from '@/features/recipes/mappers/curatedRecipeIndexing.server';
+import { sortCuratedFirst } from '@/lib/recipesServer';
 
 export const config = {
   api: {
@@ -69,6 +71,9 @@ const LIST_FIELDS = `
   times_shown,
   created_at
 `;
+
+const RECOMMENDED_LIST_FIELDS = `${LIST_FIELDS.trim()}, base_servings, meal_role, source_data`;
+const RECOMMENDED_PAGE_SIZE = 1000;
 
 // Applies the public-visibility predicate and every supported filter. Shared by
 // the paginated list and the Generate catalogue so both honour identical
@@ -361,6 +366,58 @@ export default async function handler(req, res) {
   const safeSort = typeof sort === 'string' ? sort.toLowerCase() : 'newest';
 
   try {
+    if (safeSort === 'recommended') {
+      const allRows = [];
+      let total = null;
+      for (let from = 0; ; from += RECOMMENDED_PAGE_SIZE) {
+        const pageQuery = buildFilteredQuery(supabase, RECOMMENDED_LIST_FIELDS, req.query)
+          .order('created_at', { ascending: false, nullsFirst: false })
+          .order('id', { ascending: false })
+          .range(from, from + RECOMMENDED_PAGE_SIZE - 1);
+        const { data, error, count } = await pageQuery;
+        if (error) {
+          console.error('[api/recipes] recommended_query_error', {
+            message: error.message,
+            code: error.code,
+            details: error.details,
+            hint: error.hint,
+          });
+          return res.status(500).json({
+            recipes: [],
+            error: 'Failed to load recipes',
+            detail: process.env.NODE_ENV === 'development' ? error.message : undefined,
+          });
+        }
+        if (!Array.isArray(data) || count == null || (total !== null && count !== total)) {
+          return res.status(500).json({ recipes: [], error: 'Failed to load recipes' });
+        }
+        total = count;
+        allRows.push(...data);
+        if (allRows.length === total) break;
+        if (data.length < RECOMMENDED_PAGE_SIZE || allRows.length > total) {
+          return res.status(500).json({ recipes: [], error: 'Failed to load recipes' });
+        }
+      }
+      const verified = await filterVerifiedIndexableRecipes(supabase, allRows);
+      if (!verified) {
+        return res.status(500).json({ recipes: [], error: 'Failed to load recipes' });
+      }
+      const verifiedIds = new Set(verified.map(row => String(row.id)));
+      const pageItems = sortCuratedFirst(allRows, verifiedIds)
+        .slice(safeOffset, safeOffset + safeLimit)
+        .map(row => {
+          const { source_data: _sd, source_fingerprint: _sf, base_servings: _bs, meal_role: _mr, ...clean } = row;
+          void _sd; void _sf; void _bs; void _mr;
+          return clean;
+        });
+      setPublicCache(res, RECIPE_LIST_CACHE.seconds, RECIPE_LIST_CACHE.stale);
+      return res.status(200).json({
+        recipes: pageItems,
+        total,
+        hasMore: pageItems.length === safeLimit && total > safeOffset + safeLimit,
+      });
+    }
+
     // Build base query with explicit fields (view=generate is handled above)
     let query = buildFilteredQuery(supabase, LIST_FIELDS, req.query);
 
