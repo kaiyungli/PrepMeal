@@ -100,7 +100,12 @@ describe('real generate page draft integration', () => {
     expect(html).toContain('保存到帳戶需登入');
     expect(html).toContain('兩人晚餐點樣合併買餸？');
     expect(html).toContain('兩人份合計就是500克');
+    expect(html).toContain('餐式組合點揀？');
+    expect(html).toContain('由排餐到分兩次買餸');
     expect(html).toContain('href="/meal-plan-example"');
+    expect(html).toContain('href="/7-day-dinner-plan"');
+    expect(html).toContain('href="/hong-kong-market-shopping-guide"');
+    expect(html).toContain('href="/recipes"');
     expect(html).toContain('不會改動你目前的餐單草稿');
     expect(html).toContain('<title>一週晚餐餐單生成器 | 今晚食乜</title>');
     expect(html).toContain('rel="canonical" href="https://eatwhathk.com/generate"');
@@ -173,5 +178,31 @@ describe('real generate page draft integration', () => {
     const stored = parseDraft(localStorage.getItem(draftKey('user:A')), 'user:A');
     expect(stored.status).toBe('ok');
     if (stored.status === 'ok') expect(Object.values(stored.draft.snapshot.weeklyPlan).flat().filter(Boolean)).toEqual([]);
+  });
+
+  it('blocks removing a locked slot in UI and adds newly selected recipes unlocked after unlock and remove', async () => {
+    render(<GeneratePage />);
+    await waitFor(() => expect(screen.getByRole('button', { name: '解鎖' })).toBeTruthy());
+
+    expect((screen.getByRole('button', { name: '換一道' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByLabelText('第一天第1道更多操作'));
+    const removeWhileLocked = screen.getByRole('button', { name: '移除' }) as HTMLButtonElement;
+    expect(removeWhileLocked.disabled).toBe(true);
+    fireEvent.click(removeWhileLocked);
+    expect(screen.getAllByText('欠一道完整餐')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: '解鎖' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: '解鎖' }));
+    expect((screen.getByRole('button', { name: '換一道' }) as HTMLButtonElement).disabled).toBe(false);
+    expect((screen.getByRole('button', { name: '移除' }) as HTMLButtonElement).disabled).toBe(false);
+
+    fireEvent.click(screen.getByRole('button', { name: '移除' }));
+    expect(screen.getAllByText('欠一道完整餐')).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: '解鎖' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: '第一天第1道：添加完整餐' }));
+    expect(screen.getAllByText('欠一道完整餐')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: '鎖定' }).getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByRole('button', { name: '解鎖' })).toBeNull();
   });
 });

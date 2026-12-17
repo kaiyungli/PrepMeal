@@ -27,13 +27,38 @@ describe('generated meal card interactions', () => {
     fireEvent.click(screen.getByRole('button', { name: '換一道' }));
     expect(props.onReplace).toHaveBeenCalledWith('mon', 0);
   });
-  it('keeps lock state explicit and routes unlock to the selected slot', () => {
+  it('keeps lock state explicit near the action bar, blocks replace and remove, and routes unlock to the selected slot', () => {
     const props = setup(true);
     const unlock = screen.getByRole('button', { name: '解鎖' });
+    const replace = screen.getByRole('button', { name: '換一道' }) as HTMLButtonElement;
     expect(unlock.getAttribute('aria-pressed')).toBe('true');
+    expect(unlock.className).toContain('bg-[#9B6035]');
+    expect(screen.getByText('已鎖定・重新生成時會保留此菜式，解鎖後可更換或移除')).toBeTruthy();
+    expect(replace.disabled).toBe(true);
+    fireEvent.click(replace);
+    expect(props.onReplace).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByLabelText('第一天第1道更多操作'));
+    const remove = screen.getByRole('button', { name: '移除' }) as HTMLButtonElement;
+    expect(remove.disabled).toBe(true);
+    fireEvent.click(remove);
+    expect(props.onRemove).not.toHaveBeenCalled();
     fireEvent.click(unlock);
     expect(props.onUnlock).toHaveBeenCalledWith('mon', 0);
     expect(props.onLock).not.toHaveBeenCalled();
+  });
+  it('hides the locked hint and keeps replace, remove, and lock controls ready when unlocked', () => {
+    const props = setup(false);
+    const lock = screen.getByRole('button', { name: '鎖定' });
+    const replace = screen.getByRole('button', { name: '換一道' }) as HTMLButtonElement;
+    expect(lock.getAttribute('aria-pressed')).toBe('false');
+    expect(lock.className).not.toContain('bg-[#9B6035]');
+    expect(screen.queryByText('已鎖定・重新生成時會保留此菜式，解鎖後可更換或移除')).toBeNull();
+    expect(replace.disabled).toBe(false);
+    fireEvent.click(screen.getByLabelText('第一天第1道更多操作'));
+    expect((screen.getByRole('button', { name: '移除' }) as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(lock);
+    expect(props.onLock).toHaveBeenCalledWith('mon', 0);
+    expect(props.onUnlock).not.toHaveBeenCalled();
   });
   it('reveals removal through more actions and preserves the add-to-gap callback', () => {
     const props = setup();

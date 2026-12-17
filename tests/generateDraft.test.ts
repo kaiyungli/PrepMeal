@@ -47,4 +47,14 @@ describe('seven-day draft contract', () => {
     expect(result.lockedSlots).toEqual({ 'mon-0': true });
     expect(result.notices[0]).toContain('星期一第3道');
   });
+  it('drops stale locks pointing to empty null slots during draft hydration', () => {
+    const staleDraft: DraftSnapshot = {
+      ...snapshot,
+      weeklyPlan: { mon: [null, 'a'] },
+      lockedSlots: { 'mon-0': true, 'mon-1': true },
+    };
+    const result = hydrateDraft(staleDraft, [{ id: 'a', name: 'current name' }]);
+    expect(result.weeklyPlan.mon).toEqual([null, { id: 'a', name: 'current name' }]);
+    expect(result.lockedSlots).toEqual({ 'mon-1': true });
+  });
 });

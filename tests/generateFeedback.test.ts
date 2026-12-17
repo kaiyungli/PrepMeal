@@ -160,6 +160,73 @@ describe('useGeneratePlan feedback', () => {
     expect(notify).toHaveBeenCalledWith('找不到其他符合條件的配菜。可放寬篩選條件或改選其他餐式。', 'info', FEEDBACK_DURATION_MS);
     warn.mockRestore();
   });
+
+  it('blocks Replace on a locked slot and restores replacement once unlocked', () => {
+    const notify = vi.fn<GenerateNotify>();
+    const { result } = renderHook(() => useGeneratePlan(planOptions([MAIN, MAIN_2, VEG], 'meat_veg', notify)));
+    act(() => result.current.setWeeklyPlan({ mon: [MAIN, VEG], tue: [null, null] }));
+    act(() => result.current.lockSlot('mon', 0));
+    act(() => result.current.handleReplaceRecipe('mon', 0));
+
+    expect(result.current.weeklyPlan.mon[0]?.id).toBe('main-1');
+    expect(notify).toHaveBeenCalledWith('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
+
+    act(() => result.current.unlockSlot('mon', 0));
+    act(() => result.current.handleReplaceRecipe('mon', 0));
+    expect(result.current.weeklyPlan.mon[0]?.id).toBe('main-2');
+  });
+
+  it('shrinking daysPerWeek releases disappeared day locks while keeping compatible active locks', () => {
+    const notify = vi.fn<GenerateNotify>();
+    const recipes = [1, 2, 3, 4, 5].map((n) => recipe(`complete-${n}`, 'complete_meal', 'main', 'chicken'));
+    let daysPerWeek = 5;
+    const { result, rerender } = renderHook(() => {
+      const plan = useGeneratePlan({
+        ...planOptions(recipes, 'complete_meal', notify),
+        daysPerWeek,
+      });
+      const handlers = useGenerateHandlers({
+        weeklyPlan: plan.weeklyPlan,
+        setWeeklyPlan: plan.setWeeklyPlan,
+        lockedSlots: plan.lockedSlots,
+        unlockSlot: plan.unlockSlot,
+        filteredRecipes: recipes,
+        clearFilters: vi.fn(),
+        actionsClearAll: vi.fn(),
+        handleResetPlan: plan.handleResetPlan,
+        dailyComposition: 'complete_meal',
+        notify,
+      });
+      return { plan, handlers };
+    });
+
+    act(() => result.current.plan.setWeeklyPlan({
+      mon: [recipes[0]],
+      tue: [recipes[1]],
+      wed: [recipes[2]],
+      thu: [recipes[3]],
+      fri: [recipes[4]],
+    }));
+    act(() => {
+      result.current.plan.lockSlot('mon', 0);
+      result.current.plan.lockSlot('thu', 0);
+    });
+
+    daysPerWeek = 3;
+    rerender();
+    act(() => result.current.plan.handleGenerate());
+
+    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe('complete-1');
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(true);
+    expect(result.current.plan.lockedSlots['thu-0']).toBe(false);
+    expect(notify).not.toHaveBeenCalled();
+
+    daysPerWeek = 5;
+    rerender();
+    act(() => result.current.handlers.handleAddRandomRecipe('thu', 0));
+    expect(result.current.plan.weeklyPlan.thu?.[0]).toBeTruthy();
+    expect(result.current.plan.lockedSlots['thu-0']).toBe(false);
+  });
 });
 
 describe('useGenerateHandlers feedback', () => {
@@ -188,5 +255,95 @@ describe('useGenerateHandlers feedback', () => {
     expect(plan.mon).toEqual([expect.objectContaining({ id: 'complete-1' })]);
     expect(plan.tue).toEqual([COMPLETE]);
     expect(notify).not.toHaveBeenCalled();
+  });
+
+  it('blocks removing locked slots, requires unlock first, and prevents newly added recipes from inheriting old locks', () => {
+    const notify = vi.fn<GenerateNotify>();
+    const COMPLETE_2 = recipe('complete-2', 'complete_meal', 'main', 'beef');
+    const COMPLETE_3 = recipe('complete-3', 'complete_meal', 'main', 'fish');
+    const COMPLETE_4 = recipe('complete-4', 'complete_meal', 'main', 'pork');
+    let pool = [COMPLETE, COMPLETE_2];
+    const { result, rerender } = renderHook(() => {
+      const plan = useGeneratePlan(planOptions(pool, 'complete_meal', notify));
+      const handlers = useGenerateHandlers({
+        weeklyPlan: plan.weeklyPlan,
+        setWeeklyPlan: plan.setWeeklyPlan,
+        lockedSlots: plan.lockedSlots,
+        unlockSlot: plan.unlockSlot,
+        filteredRecipes: pool,
+        clearFilters: vi.fn(),
+        actionsClearAll: vi.fn(),
+        handleResetPlan: plan.handleResetPlan,
+        dailyComposition: 'complete_meal',
+        notify,
+      });
+      return { plan, handlers };
+    });
+
+    act(() => result.current.plan.setWeeklyPlan({ mon: [COMPLETE], tue: [COMPLETE_2] }));
+    act(() => result.current.plan.lockSlot('mon', 0));
+
+    act(() => result.current.handlers.removeRecipe('mon', 0));
+    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe('complete-1');
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(true);
+    expect(notify).toHaveBeenLastCalledWith('此菜式已鎖定，請先解鎖再移除。', 'info', FEEDBACK_DURATION_MS);
+
+    act(() => result.current.plan.handleReplaceRecipe('mon', 0));
+    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe('complete-1');
+    expect(notify).toHaveBeenLastCalledWith('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
+
+    act(() => result.current.plan.unlockSlot('mon', 0));
+    act(() => result.current.handlers.removeRecipe('mon', 0));
+    expect(result.current.plan.weeklyPlan.mon[0]).toBeNull();
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
+
+    act(() => result.current.handlers.handleAddRandomRecipe('mon', 0));
+    expect(['complete-1', 'complete-2']).toContain(result.current.plan.weeklyPlan.mon[0]?.id);
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
+
+    notify.mockClear();
+    pool = [COMPLETE_3, COMPLETE_4];
+    rerender();
+    act(() => result.current.plan.handleGenerate());
+    expect(['complete-3', 'complete-4']).toContain(result.current.plan.weeklyPlan.mon[0]?.id);
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it('clears a stale lock on an empty slot before adding and blocks overwriting a locked occupied slot', () => {
+    const notify = vi.fn<GenerateNotify>();
+    const COMPLETE_2 = recipe('complete-2', 'complete_meal', 'main', 'beef');
+    const { result } = renderHook(() => {
+      const plan = useGeneratePlan(planOptions([COMPLETE, COMPLETE_2], 'complete_meal', notify));
+      const handlers = useGenerateHandlers({
+        weeklyPlan: plan.weeklyPlan,
+        setWeeklyPlan: plan.setWeeklyPlan,
+        lockedSlots: plan.lockedSlots,
+        unlockSlot: plan.unlockSlot,
+        filteredRecipes: [COMPLETE, COMPLETE_2],
+        clearFilters: vi.fn(),
+        actionsClearAll: vi.fn(),
+        handleResetPlan: plan.handleResetPlan,
+        dailyComposition: 'complete_meal',
+        notify,
+      });
+      return { plan, handlers };
+    });
+
+    act(() => {
+      result.current.plan.setWeeklyPlan({ mon: [null], tue: [COMPLETE] });
+      result.current.plan.setLockedSlots({ 'mon-0': true });
+    });
+    act(() => result.current.handlers.handleAddRandomRecipe('mon', 0));
+    const addedId = result.current.plan.weeklyPlan.mon[0]?.id;
+    expect(['complete-1', 'complete-2']).toContain(addedId);
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(false);
+    expect(notify).not.toHaveBeenCalled();
+
+    act(() => result.current.plan.lockSlot('mon', 0));
+    act(() => result.current.handlers.handleAddRandomRecipe('mon', 0));
+    expect(result.current.plan.weeklyPlan.mon[0]?.id).toBe(addedId);
+    expect(result.current.plan.lockedSlots['mon-0']).toBe(true);
+    expect(notify).toHaveBeenLastCalledWith('此菜式已鎖定，請先解鎖再更換。', 'info', FEEDBACK_DURATION_MS);
   });
 });
