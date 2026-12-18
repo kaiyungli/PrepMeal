@@ -35,7 +35,29 @@ describe('recipe page for an old slug', () => {
     }
   });
 
-  it.each([oldSlug, 'garlic-napa-xhs'])('serves %s unchanged before the database rename, without a target query', async legacySlug => {
+  it.each([
+    ['curry-beef-rice', 'curry-beef-brisket-rice'],
+    ['tomato-pork-rice', 'tomato-pork-chop-rice'],
+    ['creamy-seafood-rice', 'white-sauce-seafood-rice'],
+    ['stir-fried-choi-sum', 'stir-fried-choy-sum'],
+    ['oyster-sauce-broccoli', 'oyster-broccoli'],
+    ['wood-ear-salad', 'cold-black-fungus'],
+    ['cucumber-glass-noodle-salad', 'cucumber-vermicelli-salad'],
+    ['pan-seared-salmon', 'pan-fried-salmon'],
+    ['dry-fried-beef-hor-fun', 'beef-chow-fun'],
+  ])('redirects retired URL %s directly to the public recipe %s', async (from, to) => {
+    const recipe = { id: 'r', slug: to };
+    loadRecipeDetailMock.mockResolvedValueOnce(missing)
+      .mockResolvedValueOnce({ recipe, error: null })
+      .mockResolvedValueOnce({ recipe, error: null });
+    const result = await getStaticProps({ params: { id: from } });
+    expect(result.redirect?.destination).toBe(`/recipes/${to}`);
+    expect(getRedirectStatus(result.redirect!)).toBe(308);
+    expect(await getStaticProps({ params: { id: to } })).toMatchObject({ props: { recipe } });
+    expect(loadRecipeDetailMock.mock.calls.map(([slug]) => slug)).toEqual([from, to, to]);
+  });
+
+  it.each([oldSlug, 'garlic-napa-xhs', 'corn-egg-drop-soup', 'seaweed-egg-drop-soup'])('serves %s unchanged before the database rename, without a target query', async legacySlug => {
     loadRecipeDetailMock.mockResolvedValue({ recipe: { id: 'r', slug: legacySlug }, error: null });
     const result = await getStaticProps({ params: { id: legacySlug } });
     expect(result).toMatchObject({ props: { recipe: { id: 'r', slug: legacySlug } } });
