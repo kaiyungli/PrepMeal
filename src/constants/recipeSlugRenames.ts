@@ -150,6 +150,23 @@ export function canonicalRecipeSlug(slug: string): string {
   return Object.hasOwn(RECIPE_SLUG_RENAMES, slug) ? RECIPE_SLUG_RENAMES[slug] : slug;
 }
 
+// These retired URLs are route-only redirects, not database slug aliases.
+const RETIRED_RECIPE_REDIRECTS: Readonly<Record<string, string>> = {
+  'curry-beef-rice': 'curry-beef-brisket-rice',
+  'tomato-pork-rice': 'tomato-pork-chop-rice',
+  'creamy-seafood-rice': 'white-sauce-seafood-rice',
+  'stir-fried-choi-sum': 'stir-fried-choy-sum',
+  'oyster-sauce-broccoli': 'oyster-broccoli',
+  'wood-ear-salad': 'cold-black-fungus',
+  'cucumber-glass-noodle-salad': 'cucumber-vermicelli-salad',
+  'pan-seared-salmon': 'pan-fried-salmon',
+  'dry-fried-beef-hor-fun': 'beef-chow-fun',
+};
+
+export function recipeRedirectTarget(slug: string): string {
+  return Object.hasOwn(RETIRED_RECIPE_REDIRECTS, slug) ? RETIRED_RECIPE_REDIRECTS[slug] : canonicalRecipeSlug(slug);
+}
+
 /** Requested spelling first, then its alternate, before and after the rename. */
 export function slugAliases(slug: string): string[] {
   const renamed = canonicalRecipeSlug(slug);
