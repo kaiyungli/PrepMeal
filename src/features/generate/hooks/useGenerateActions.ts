@@ -1,3 +1,4 @@
+import { excludeOptionalIngredient } from '@/constants/optionalDiet';
 import type { RecipeDetailContentProps } from '@/components/RecipeDetailContent';
 type DetailRecipe = NonNullable<RecipeDetailContentProps['recipe']>;
 import { useState, useRef, useCallback, useEffect } from 'react';
@@ -9,6 +10,8 @@ import { formatShoppingListCopyText } from '@/features/shopping-list/mappers';
 import type { ShoppingProgress } from '@/features/shopping-list/progress/model';
 
 interface UseGenerateActionsOptions {
+  excludeBeef?: boolean;
+  vegetarian?: boolean;
   shoppingProgress?: ShoppingProgress;
   loginRedirect?: () => string;
   weeklyPlan: Record<string, ({ id: string | number } | null)[]>;
@@ -22,6 +25,8 @@ interface UseGenerateActionsOptions {
 }
 
 export function useGenerateActions({
+  excludeBeef = false,
+  vegetarian = false,
   shoppingProgress,
   loginRedirect,
   weeklyPlan,
@@ -49,7 +54,7 @@ export function useGenerateActions({
 
   const { shoppingListView, showShoppingList, isShoppingListLoading, shoppingListError,
     preloadShoppingList, handleOpenShoppingList, handleCloseShoppingList, clearShoppingList,
-  } = useGeneratedShoppingList({ weeklyPlan, pantryIngredients, servings, isAuthenticated, userId, getAccessToken, traceId });
+  } = useGeneratedShoppingList({ excludeBeef, weeklyPlan, pantryIngredients, servings, isAuthenticated, userId, getAccessToken, traceId });
 
   // Save State
   const [saveNotice, setSaveNotice] = useState('');
@@ -182,7 +187,11 @@ export function useGenerateActions({
   }, [handleCloseRecipe, clearShoppingList]);
 
   return {
-    selectedRecipe,
+    selectedRecipe: selectedRecipe && (vegetarian || excludeBeef) ? {
+      ...selectedRecipe,
+      ingredients: selectedRecipe.ingredients?.filter(item => !item.is_optional ||
+        !excludeOptionalIngredient({ ...item, name: item.name || item.display_name }, vegetarian, excludeBeef)),
+    } : selectedRecipe,
     modalLoading,
     handleRecipeClick,
     handleCloseRecipe,

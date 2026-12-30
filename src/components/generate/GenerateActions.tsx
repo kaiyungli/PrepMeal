@@ -86,7 +86,7 @@ export default function GenerateActions({
         <p role="status" className="w-full text-sm text-[#3A2010]">
           {availableRecipeCount === 0
             ? '暫時沒有可用食譜，請稍後再試。'
-            : '沒有食譜符合目前條件，請調整篩選條件。'}
+            : '沒有食譜符合目前條件，請調整篩選條件。系統不會自動放寬飲食限制。'}
         </p>
       ) : !recipesError && availabilityWarnings.length > 0 ? (
         <div role="status" className="w-full text-sm text-[#3A2010] border-t border-[#DDD0B0] pt-2">

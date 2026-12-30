@@ -115,3 +115,14 @@ describe('homepage generator handoff', () => {
   });
 
 });
+
+it('retains dietary restrictions when accepting a fresh homepage generation', () => {
+  const { result } = renderHook(() => useHarness({ hasRecipes: true }));
+  act(() => {
+    result.current.preferences.setFilters({ ...result.current.preferences.filters, diet: ['vegetarian', 'high_protein'] });
+    result.current.preferences.setExclusions(['beef']);
+  });
+  act(() => result.current.accept());
+  expect(result.current.preferences.filters.diet).toEqual(['vegetarian']);
+  expect(result.current.preferences.exclusions).toEqual(['beef']);
+});

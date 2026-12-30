@@ -206,3 +206,26 @@ describe('real generate page draft integration', () => {
     expect(screen.queryByRole('button', { name: '解鎖' })).toBeNull();
   });
 });
+
+it('keeps a conflicting locked draft out of the grid, shopping and save on restore', async () => {
+  const preferences = { ...snapshot.preferences, filters: { ...snapshot.preferences.filters, diet: ['vegetarian', 'high_protein'] } };
+  localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', { ...snapshot, preferences }));
+  render(<GeneratePage />);
+  expect(await screen.findByText(/已隱藏不符合飲食限制/)).toBeTruthy();
+  expect(screen.queryByText('帳戶A晚餐')).toBeNull();
+  for (const name of ['購物清單', '保存', '一鍵生成']) {
+    expect((screen.getByRole('button', { name }) as HTMLButtonElement).disabled).toBe(true);
+  }
+  expect(screen.getByText(/系統不會自動放寬飲食限制/)).toBeTruthy();
+});
+
+it('preserves the no-beef choice in the saved shopping progress', async () => {
+  const preferences = { ...snapshot.preferences, exclusions: ['beef'] };
+  localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', { ...snapshot, preferences }));
+  render(<GeneratePage />);
+  await waitFor(() => expect((screen.getByRole('button', { name: /^保存$/ }) as HTMLButtonElement).disabled).toBe(false));
+  fireEvent.click(screen.getByRole('button', { name: /^保存$/ }));
+  fireEvent.click(screen.getByRole('button', { name: '保存餐單' }));
+  await waitFor(() => expect(state.save).toHaveBeenCalledTimes(1));
+  expect(state.save.mock.calls[0][0].shopping_progress.excludeBeef).toBe(true);
+});

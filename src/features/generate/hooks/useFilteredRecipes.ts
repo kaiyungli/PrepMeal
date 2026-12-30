@@ -1,16 +1,18 @@
 import type { FilterRecipe } from '@/constants/filters';
 import { useMemo } from 'react';
-import { recipeMatchesFilters } from '@/constants/filters';
+import { filterMealCandidates } from '../utils/mealFilters';
 import { perfNow, perfLog } from '@/utils/perf';
 
 interface UseFilteredRecipesOptions<R> {
   allRecipes: R[];
   exclusions: string[];
   filters: Record<string, string[]>;
+  composition?: string;
+  allowCompleteMeal?: boolean;
   traceId?: string;
 }
 
-export function useFilteredRecipes<R extends FilterRecipe & { protein?: string[] | null }>({ allRecipes, exclusions, filters, traceId }: UseFilteredRecipesOptions<R>) {
+export function useFilteredRecipes<R extends FilterRecipe & { protein?: string[] | null }>({ allRecipes, exclusions, filters, composition, allowCompleteMeal, traceId }: UseFilteredRecipesOptions<R>) {
   const filteredRecipes = useMemo(() => {
     const start = perfNow();
     
@@ -33,29 +35,9 @@ export function useFilteredRecipes<R extends FilterRecipe & { protein?: string[]
     // Count exclusions
     const exclusionCount = exclusions?.length || 0;
     
-    const result = allRecipes.filter((recipe) => {
-      // Negative filter: exclusions
-      if (exclusions?.length) {
-        const proteins = [...(recipe.protein || [])];
-        if (recipe.primary_protein) proteins.push(recipe.primary_protein);
-        for (const p of proteins) {
-          if (p && exclusions.includes(p)) return false;
-        }
-      }
-      
-      // Positive filter: recipeMatchesFilters
-      if (filters && Object.keys(filters).length > 0) {
-        try {
-          if (!recipeMatchesFilters(recipe, filters)) return false;
-        } catch {
-          // A recipe that cannot be checked must not bypass active filters.
-          return false;
-        }
-      }
-      return true;
-    });
-    
+    const result = filterMealCandidates(allRecipes, filters || {}, exclusions || [], composition, allowCompleteMeal);
     const end = perfNow();
+
     perfLog({
       traceId,
       event: 'generate_filter',
@@ -72,7 +54,7 @@ export function useFilteredRecipes<R extends FilterRecipe & { protein?: string[]
     });
     
     return result;
-  }, [allRecipes, exclusions, filters, traceId]);
+  }, [allRecipes, exclusions, filters, composition, allowCompleteMeal, traceId]);
   
   return filteredRecipes;
 }

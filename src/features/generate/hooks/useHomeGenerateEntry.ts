@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect -- Explicit navigation handoff waits for draft and catalogue hydration. */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
+import { isVegetarianTag } from '../utils/mealFilters';
 import { parseHomeGenerateEntry } from '../homeEntry';
 import type { useGeneratePreferences } from '@/hooks/useGeneratePreferences';
 
@@ -36,7 +37,10 @@ export function useHomeGenerateEntry(options: Options) {
     }
     clear();
     preferences.clearFilters();
-    preferences.setExclusions([]);
+    // A homepage shortcut changes portions and days, never silently opts into meat.
+    const diet = preferences.filters?.diet?.filter(isVegetarianTag) ?? [];
+    if (diet.length) preferences.setFilters((current: Record<string, string[]>) => ({ ...current, diet }));
+    preferences.setExclusions(preferences.exclusions ?? []);
     preferences.setBudget('normal');
     preferences.setDailyComposition('meat_veg');
     preferences.setAllowCompleteMeal(false);

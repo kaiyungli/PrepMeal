@@ -25,6 +25,7 @@ interface UseSavedPlanShoppingListOptions {
   servings: number;
   recipeServings?: number[];
   planId?: string;
+  excludeBeef?: boolean;
 }
 
 interface ListState {
@@ -44,13 +45,13 @@ interface ListState {
  * to an account/recipe-occurrences/servings scope. Concurrent calls for that
  * scope are deduplicated; switching scope cancels obsolete work.
  */
-export function useSavedPlanShoppingList({ recipeIds, servings, recipeServings, planId }: UseSavedPlanShoppingListOptions) {
+export function useSavedPlanShoppingList({ recipeIds, servings, recipeServings, planId, excludeBeef = false }: UseSavedPlanShoppingListOptions) {
   const { getAccessToken, user, isAuthenticated } = useAuth();
   const { selections: allSelections } = useOptionalSelections(user?.id);
   const selections = scopeSelections(allSelections, recipeIds);
   const optionalKey = selectionKey(selections);
   // Keep every occurrence: repeated meals contribute repeated ingredients.
-  const key = JSON.stringify([user?.id, isAuthenticated, recipeIds, servings, recipeServings, optionalKey]);
+  const key = JSON.stringify([user?.id, isAuthenticated, recipeIds, servings, recipeServings, optionalKey, ...(excludeBeef ? [true] : [])]);
   const [state, setState] = useState<ListState | null>(null);
   const requestRef = useRef<{ key: string; active: boolean; controller: AbortController } | null>(null);
   const invalidate = useCallback(() => {
@@ -91,7 +92,7 @@ export function useSavedPlanShoppingList({ recipeIds, servings, recipeServings, 
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ recipeIds, servings, ...(recipeServings ? { recipeServings } : {}), ...(Object.keys(selections).length ? { optionalSelections: selections } : {}) }),
+        body: JSON.stringify({ recipeIds, servings, ...(excludeBeef ? { excludeBeef: true } : {}), ...(recipeServings ? { recipeServings } : {}), ...(Object.keys(selections).length ? { optionalSelections: selections } : {}) }),
         signal: request.controller.signal
       });
       if (!request.active) return;
@@ -168,7 +169,7 @@ export function useSavedPlanShoppingList({ recipeIds, servings, recipeServings, 
     } finally {
       if (requestRef.current === request) requestRef.current = null;
     }
-  }, [getAccessToken, recipeIds, servings, recipeServings, planId, key, invalidate, isAuthenticated, user?.id, selections]);
+  }, [getAccessToken, recipeIds, servings, recipeServings, planId, excludeBeef, key, invalidate, isAuthenticated, user?.id, selections]);
 
   useEffect(() => {
     const reconnect = () => { if (shoppingList?.offlineSnapshot) void fetchShoppingList(); };

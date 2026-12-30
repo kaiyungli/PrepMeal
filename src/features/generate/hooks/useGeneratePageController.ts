@@ -17,6 +17,7 @@ import { useGeneratePlan } from './useGeneratePlan';
 import { useGenerateHandlers } from './useGenerateHandlers';
 import { useGenerateActions } from './useGenerateActions';
 import type { GenerateNotify } from './useGeneratePlan';
+import { isVegetarianTag, passesRestrictions } from '../utils/mealFilters';
 import { getVisiblePlan } from '../utils/visiblePlan';
 import { getPlanAvailabilityWarnings } from '../utils/planAvailability';
 
@@ -47,6 +48,8 @@ export function useGeneratePageController({
     allRecipes: data.allRecipes,
     exclusions: preferences.exclusions,
     filters,
+    composition: dailyComposition,
+    allowCompleteMeal,
     traceId
   });
   
@@ -66,10 +69,22 @@ export function useGeneratePageController({
     notify: showToast,
   });
   
+  const excludeBeef = preferences.exclusions.includes('beef');
+  const diet: string[] = filters.diet ?? [];
+  // Keep the underlying draft intact while editing. Restricted slots must
+  // disappear from the grid, shopping list and save payload together.
+  const safePlan = useMemo<typeof plan.weeklyPlan>(() => {
+    const selectedDiet: string[] = filters.diet ?? [];
+    if (!selectedDiet.some(isVegetarianTag) && !preferences.exclusions.length) return plan.weeklyPlan;
+    return Object.fromEntries(Object.entries(plan.weeklyPlan).map(([day, slots]) => [
+      day, slots.map(recipe => recipe && passesRestrictions(recipe, selectedDiet, preferences.exclusions) ? recipe : null),
+    ]));
+  }, [plan.weeklyPlan, filters.diet, preferences.exclusions]);
+
   // What the grid shows; save, shopping list and counts use only this
   const visiblePlan = useMemo(
-    () => getVisiblePlan(plan.weeklyPlan, daysPerWeek, effectiveDishesPerDay),
-    [plan.weeklyPlan, daysPerWeek, effectiveDishesPerDay]
+    () => getVisiblePlan(safePlan, daysPerWeek, effectiveDishesPerDay),
+    [safePlan, daysPerWeek, effectiveDishesPerDay]
   );
 
   const availabilityWarnings = useMemo(() => getPlanAvailabilityWarnings({
@@ -86,8 +101,10 @@ export function useGeneratePageController({
 
   // Actions hook (called once)
   const actions = useGenerateActions({
+    excludeBeef,
+    vegetarian: diet.some(isVegetarianTag),
     loginRedirect: draft.prepareLogin,
-    shoppingProgress: draft.shoppingProgress,
+    shoppingProgress: excludeBeef ? { ...draft.shoppingProgress, excludeBeef: true } : draft.shoppingProgress,
     weeklyPlan: visiblePlan,
     pantryIngredients: data.pantryIngredients,
     servings,
@@ -100,7 +117,7 @@ export function useGeneratePageController({
   
   // Handlers hook (reuses actions)
   const handlers = useGenerateHandlers({
-    weeklyPlan: plan.weeklyPlan,
+    weeklyPlan: safePlan,
     setWeeklyPlan: plan.setWeeklyPlan,
     lockedSlots: plan.lockedSlots,
     unlockSlot: plan.unlockSlot,
@@ -149,11 +166,13 @@ export function useGeneratePageController({
     recipesError: data.recipesError,
     retryRecipes: data.retryRecipes,
     availabilityWarnings,
+    hasRestrictedSlots: Object.entries(visiblePlan).some(([day, slots]) =>
+      slots.some((r, index) => !r && !!plan.weeklyPlan[day]?.[index])),
     pantryIngredients: data.pantryIngredients,
     filteredRecipes,
     
     // Plan
-    weeklyPlan: plan.weeklyPlan,
+    weeklyPlan: safePlan,
     setWeeklyPlan: plan.setWeeklyPlan,
     lockedSlots: plan.lockedSlots,
     handleGenerate: () => { draft.resetShoppingProgress(); plan.handleGenerate(); },
@@ -182,7 +201,7 @@ export function useGeneratePageController({
     // Handlers
     handleAddRandomRecipe: handlers.handleAddRandomRecipe,
     removeRecipe: handlers.removeRecipe,
-    handleClearAll: () => { draft.resetShoppingProgress(); handlers.handleClearAll(); },
+    handleClearAll: () => { draft.resetShoppingProgress(); handlers.handleClearAll(); preferences.setExclusions([]); },
     
     // Filters
     filters,

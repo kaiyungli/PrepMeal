@@ -139,6 +139,15 @@ describe('/api/shopping-list aggregation', () => {
     expect(result.response.optionalIngredients).toEqual([]);
   });
 
+  it('suppresses stale optional beef choices without dropping butter or changing unrestricted plans', async () => {
+    const rows = [{ ...row(R1, 'beef', '牛肉', 80, 'g'), is_optional: true },
+      { ...row(R1, 'butter', '牛油', 10, 'g'), is_optional: true }];
+    const body = { recipeIds: [R1], optionalSelections: { [R1]: ['beef', 'butter'] } };
+    const restricted = await post({ ...body, excludeBeef: true }, rows);
+    expect(restricted.items.map(line)).toEqual(['butter:10:g']);
+    expect(JSON.stringify(restricted.response.optionalIngredients)).not.toContain('牛肉');
+    expect((await post(body, rows)).items.map(line).sort()).toEqual(['beef:80:g', 'butter:10:g']);
+  });
   it('uses the vegetarian base without animal add-ons, preserving dairy, plant add-ons and required rows', async () => {
     const chicken = row(R1, 'chicken', '熟去皮雞肉', 80, 'g');
     chicken.is_optional = true; chicken.ingredients.slug = 'cooked-skinless-chicken';

@@ -5,6 +5,7 @@ import { perfLog } from '@/utils/perf';
 import { useOptionalSelections, selectionKey, scopeSelections } from '@/features/shopping-list/optionalSelections';
 
 interface Options {
+  excludeBeef?: boolean;
   weeklyPlan: Record<string, Array<{ id?: string | number | null } | null>>;
   pantryIngredients: string[];
   servings: number;
@@ -30,13 +31,13 @@ export function shoppingListErrorMessage(error: unknown): string {
     ? SESSION_EXPIRED_MESSAGE
     : SHOPPING_LIST_LOAD_FAILED_MESSAGE;
 }
-export function useGeneratedShoppingList({ weeklyPlan, pantryIngredients, servings,
+export function useGeneratedShoppingList({ excludeBeef = false, weeklyPlan, pantryIngredients, servings,
   isAuthenticated, userId, getAccessToken, traceId }: Options) {
   // Preserve repeated recipes: each occurrence contributes to shopping quantities.
   const { selections: allSelections } = useOptionalSelections(userId);
   const recipeIds = Object.values(weeklyPlan || {}).flat().flatMap(recipe => recipe?.id ? [String(recipe.id)] : []).sort();
   const selections = scopeSelections(allSelections, recipeIds);
-  const optionalKey = selectionKey(selections);
+  const optionalKey = JSON.stringify([excludeBeef, selectionKey(selections)]);
   const previousSelection = useRef({ userId, optionalKey });
   const key = JSON.stringify([userId, isAuthenticated, recipeIds, servings, pantryIngredients.slice().sort(), optionalKey]);
   const [state, setState] = useState<ListState | null>(null);
@@ -74,7 +75,7 @@ export function useGeneratedShoppingList({ weeklyPlan, pantryIngredients, servin
       if (isAuthenticated && !token) throw new Error(SESSION_EXPIRED_MESSAGE);
       const started = Date.now();
       const view = await fetchGeneratedPlanShoppingList(weeklyPlan, pantryIngredients, servings,
-        { traceId, token, cacheScope: userId || 'guest-preview', optionalSelections: selections });
+        { traceId, token, excludeBeef, cacheScope: userId || 'guest-preview', optionalSelections: selections });
       if (!request.active) return;
       setState({ key, view, error: null, loading: false });
       log(preload ? 'preload_ready' : 'ready', Date.now() - started, view.summary);
@@ -86,7 +87,7 @@ export function useGeneratedShoppingList({ weeklyPlan, pantryIngredients, servin
       if (requestRef.current === request) requestRef.current = null;
     }
   }, [key, shoppingListView, isShoppingListLoading, recipeIds.length, isAuthenticated, userId,
-    getAccessToken, weeklyPlan, pantryIngredients, servings, traceId, invalidate, selections]);
+    getAccessToken, weeklyPlan, pantryIngredients, servings, traceId, invalidate, selections, excludeBeef]);
 
   useEffect(() => {
     const previous = previousSelection.current;
