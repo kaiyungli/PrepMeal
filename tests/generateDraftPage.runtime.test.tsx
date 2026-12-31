@@ -31,6 +31,46 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('real generate page draft integration', () => {
+  it('clears meals and locks without losing exclusions, filters or household settings', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const preferences = { ...snapshot.preferences, exclusions: ['beef'],
+      filters: { ...snapshot.preferences.filters, protein: ['chicken'] } };
+    localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', { ...snapshot, preferences }));
+    render(<GeneratePage />);
+    fireEvent.click(await screen.findByRole('button', { name: '清空餐單' }));
+    await waitFor(() => {
+      const stored = parseDraft(localStorage.getItem(draftKey('user:A')), 'user:A');
+      if (stored.status !== 'ok') throw Error('missing draft');
+      expect(stored.draft.snapshot.preferences).toMatchObject(preferences);
+      expect(stored.draft.snapshot.lockedSlots).toEqual({});
+      expect(Object.values(stored.draft.snapshot.weeklyPlan).flat().filter(Boolean)).toEqual([]);
+    });
+    expect((screen.getByRole('checkbox', { name: '唔食牛肉' }) as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: '一鍵生成' }));
+    expect(await screen.findByRole('heading', { name: '帳戶A晚餐' })).toBeTruthy();
+  });
+
+  it('requires explicit reset even after all recipes are hidden, and allows filter recovery', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+    render(<GeneratePage />);
+    fireEvent.click(await screen.findByRole('button', { name: '修改設定' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: '唔食牛肉' }));
+    fireEvent.click(screen.getByText(/更多篩選/));
+    fireEvent.click(screen.getByRole('button', { name: '素食' }));
+    expect(screen.queryByText(/請重新生成餐單/)).toBeNull();
+    expect(screen.getByRole('button', { name: '清空餐單' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '調整篩選條件' }));
+    expect(document.activeElement).toBe(screen.getByRole('group', { name: '調整餐單篩選' }));
+    const reset = screen.getByRole('button', { name: '重設所有設定' });
+    fireEvent.click(reset);
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('飲食限制'));
+    expect((screen.getByRole('checkbox', { name: '唔食牛肉' }) as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(reset);
+    expect((screen.getByRole('checkbox', { name: '唔食牛肉' }) as HTMLInputElement).checked).toBe(false);
+    expect((screen.getByRole('combobox', { name: '用餐人數' }) as HTMLSelectElement).value).toBe('2');
+    expect(screen.queryByText('帳戶A晚餐')).toBeNull();
+  });
+
   it('opens and focuses settings after accepting homepage preferences, retaining draft meals', async () => {
     state.query = { source: 'home', days: '5', servings: '1', intent: 'preferences' };
     render(<GeneratePage />);

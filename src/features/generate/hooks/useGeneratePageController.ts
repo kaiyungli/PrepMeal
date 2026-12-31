@@ -201,6 +201,7 @@ export function useGeneratePageController({
     // Handlers
     handleAddRandomRecipe: handlers.handleAddRandomRecipe,
     removeRecipe: handlers.removeRecipe,
+    handleClearPlan: () => { draft.resetShoppingProgress(); handlers.handleClearPlan(); },
     handleClearAll: () => { draft.resetShoppingProgress(); handlers.handleClearAll(); preferences.setExclusions([]); },
     
     // Filters

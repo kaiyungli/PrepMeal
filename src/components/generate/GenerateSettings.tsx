@@ -9,6 +9,7 @@ import SegmentedControl from '@/components/ui/SegmentedControl';
 interface GenerateSettingsProps {
   hasRecipes?: boolean;
   preferencesOpenRequest?: number;
+  filterRequest?: number;
   daysPerWeek: number;
   setDaysPerWeek: (v: number) => void;
   
@@ -80,6 +81,7 @@ function CheckIcon() {
 export default function GenerateSettings({ 
   hasRecipes = false,
   preferencesOpenRequest = 0,
+  filterRequest = 0,
   daysPerWeek, setDaysPerWeek,
   dailyComposition, setDailyComposition, allowCompleteMeal, setAllowCompleteMeal,
   servings, setServings,
@@ -95,10 +97,12 @@ export default function GenerateSettings({
   const [editingSettings, setEditingSettings] = useState(false);
   const [handledOpenRequest, setHandledOpenRequest] = useState(0);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const openRequest = preferencesOpenRequest + filterRequest;
   // An accepted homepage preference entry opens this instance once. Manual
   // collapse remains available after the URL parameters have been consumed.
-  if (handledOpenRequest !== preferencesOpenRequest) {
-    setHandledOpenRequest(preferencesOpenRequest);
+  if (handledOpenRequest !== openRequest) {
+    setHandledOpenRequest(openRequest);
     setEditingSettings(true);
   }
   useEffect(() => {
@@ -106,6 +110,11 @@ export default function GenerateSettings({
     const target = settingsRef.current?.querySelector<HTMLElement>('input:checked, button, select');
     target?.focus();
   }, [preferencesOpenRequest]);
+  useEffect(() => {
+    if (!filterRequest) return;
+    filtersRef.current?.focus();
+    filtersRef.current?.scrollIntoView?.({ block: 'center' });
+  }, [filterRequest]);
   const settingsId = useId();
   const desktopCollapsed = hasRecipes && !editingSettings;
   const compositionLabel = DAILY_COMPOSITION_OPTIONS.find(option => option.value === dailyComposition)?.label;
@@ -221,6 +230,7 @@ export default function GenerateSettings({
         </div>
 
         {/* Use the shared canonical FilterShell */}
+        <div ref={filtersRef} tabIndex={-1} role="group" aria-label="調整餐單篩選">
         <FilterShell
           activeFilterCount={activeCount}
           isExpanded={isFilterExpanded}
@@ -240,6 +250,7 @@ export default function GenerateSettings({
           )}
           <FilterFooter onClear={showClear ? onClearAll : undefined} clearLabel="重設所有設定" />
         </FilterShell>
+        </div>
       </div>
     </div>
   );

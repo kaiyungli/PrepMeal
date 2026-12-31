@@ -49,8 +49,8 @@ function GenerateWorkspace({ isAuthenticated }) {
   const ctrl = useGeneratePageController({ preferences, traceId: traceId, showToast });
   const homeEntry = useHomeGenerateEntry({
     ready: ctrl.draft.ready, conflict: ctrl.draft.conflict, loading: ctrl.loadingRecipes,
-    error: ctrl.recipesError, hasRecipes: ctrl.hasRecipes, preferences,
-    generate: ctrl.handleGenerate, clear: () => { ctrl.handleClearAll(); ctrl.draft.setPlanName(''); },
+    error: ctrl.recipesError, hasRecipes: ctrl.hasRecipes || ctrl.hasRestrictedSlots, preferences,
+    generate: ctrl.handleGenerate, clear: () => { ctrl.handleClearPlan(); ctrl.draft.setPlanName(''); },
   });
   const [isSaveDialogOpen, setSaveDialogOpen] = useState(false);
   const { planName, setPlanName } = ctrl.draft;
@@ -114,9 +114,21 @@ function GenerateWorkspace({ isAuthenticated }) {
     handleAddRandomRecipe,
   } = ctrl;
   
-  const confirmClear = () => {
-    if (hasRecipes && !window.confirm('清空目前餐單？已保存到「我的餐單」的餐單不受影響。')) return;
+  const [filterRequest, setFilterRequest] = useState(0);
+  const adjustFilters = () => {
+    if (!isFilterExpanded) handleToggleFilterExpanded();
+    setFilterRequest(value => value + 1);
+  };
+  const confirmReset = () => {
+    if (!window.confirm('重設所有設定？目前餐單、鎖定菜式、購物進度、飲食限制及其他偏好都會清除，人數及日數會回復預設值。已保存的餐單不受影響。')) return;
     handleClearAll();
+    prefs.resetPlanningSettings();
+    ctrl.draft.setPlanName('');
+    ctrl.draft.clearNotices();
+  };
+  const confirmClear = () => {
+    if (!window.confirm('清空目前餐單、鎖定菜式及購物進度？飲食限制及其他偏好會保留，已保存的餐單不受影響。')) return;
+    ctrl.handleClearPlan();
     ctrl.draft.clearNotices();
   };
 
@@ -144,6 +156,7 @@ function GenerateWorkspace({ isAuthenticated }) {
           <fieldset disabled={!ctrl.draft.ready || ctrl.draft.conflict} className="space-y-4 min-w-0">
           <GenerateSettings
             preferencesOpenRequest={homeEntry.preferencesOpenRequest}
+            filterRequest={filterRequest}
             hasRecipes={hasRecipes}
             daysPerWeek={prefs.daysPerWeek}
             setDaysPerWeek={prefs.setDaysPerWeek}
@@ -159,13 +172,14 @@ function GenerateWorkspace({ isAuthenticated }) {
             exclusions={prefs.exclusions}
             toggleExclusion={prefs.toggleExclusion}
             setFilters={prefs.setFilters}
-            onClearAll={confirmClear}
+            onClearAll={confirmReset}
             isFilterExpanded={isFilterExpanded}
             handleToggleFilterExpanded={handleToggleFilterExpanded}
           />
 
           {ctrl.hasRestrictedSlots && <p role="status" className="text-sm text-[#66594B]">
-            已隱藏不符合飲食限制的菜式，購物清單及保存餐單均不包括這些菜式。請重新生成餐單。
+            已隱藏不符合飲食限制的菜式。{hasRecipes ? '目前只剩部分菜式。' : '目前沒有可用的菜式。'}
+            {filteredRecipes.length > 0 && '請重新生成餐單。'}
           </p>}
           <GenerateActions
             isAuthenticated={isAuthenticated}
@@ -178,6 +192,8 @@ function GenerateWorkspace({ isAuthenticated }) {
             selectedCount={selectedCount}
             hasRecipes={hasRecipes}
             onClear={confirmClear}
+            hasRestrictedSlots={ctrl.hasRestrictedSlots}
+            onAdjustFilters={adjustFilters}
             onShoppingList={handleOpenShoppingList}
             onGenerate={handleGenerate}
             onSave={openSaveDialog}

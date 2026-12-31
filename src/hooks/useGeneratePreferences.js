@@ -118,7 +118,18 @@ export function useGeneratePreferences() {
     }
   }, []);
 
+  const resetPlanningSettings = useCallback(() => {
+    setDaysPerWeek(7);
+    setDishesPerDay(2);
+    setDailyComposition('complete_meal');
+    setAllowCompleteMeal(true);
+    setServings(2);
+    setBudget('normal');
+    setIngredientReuse('normal');
+  }, []);
+
   return {
+    resetPlanningSettings,
     // Planning settings
     daysPerWeek, setDaysPerWeek,
     dishesPerDay, setDishesPerDay, // Legacy - prefer dailyComposition
