@@ -13,6 +13,18 @@ describe('fetchGeneratedPlanShoppingList auth boundary', () => {
     });
   });
 
+  it('separates excluded beef requests from the same unrestricted menu', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({
+      pantry: [], toBuy: [], byRecipe: [], summary: { pantryCount: 0, toBuyCount: 0, sectionCount: 0 },
+    }) });
+    vi.stubGlobal('fetch', fetchMock);
+    for (const excludeBeef of [false, true, true, false]) {
+      await fetchGeneratedPlanShoppingList({ mon: [{ id: 'same' }] }, [], 2,
+        { cacheScope: 'alice', token: 'token', excludeBeef });
+    }
+    expect(fetchMock.mock.calls.map(call => JSON.parse(call[1].body).excludeBeef)).toEqual([undefined, true, undefined]);
+  });
+
   it('does not reuse a cache entry for a different pantry whose joined text is identical', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({
       pantry: [], toBuy: [], byRecipe: [], summary: { pantryCount: 0, toBuyCount: 0, sectionCount: 0 },

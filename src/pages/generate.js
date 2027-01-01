@@ -61,7 +61,7 @@ function GenerateWorkspace({ isAuthenticated }) {
   };
   const submitSave = async (event) => {
     event.preventDefault();
-    if (planName.trim().length > 100 || ctrl.isSaving) return;
+    if (ctrl.planBlocked || planName.trim().length > 100 || ctrl.isSaving) return;
     setSaveDialogOpen(false);
     await ctrl.handleSave(planName);
   };
@@ -193,6 +193,8 @@ function GenerateWorkspace({ isAuthenticated }) {
             hasRecipes={hasRecipes}
             onClear={confirmClear}
             hasRestrictedSlots={ctrl.hasRestrictedSlots}
+            planBlocked={ctrl.planBlocked}
+            missingMainDays={ctrl.missingMainDays}
             onAdjustFilters={adjustFilters}
             onShoppingList={handleOpenShoppingList}
             onGenerate={handleGenerate}

@@ -9,11 +9,12 @@ type Availability = {
   filteredRecipeCount: number;
   hasRecipes?: boolean;
   hasRestrictedSlots?: boolean;
+  planBlocked?: boolean;
   availabilityWarnings?: string[];
   isAuthenticated?: boolean;
 };
 
-function renderActions({ isLoadingRecipes, availableRecipeCount, filteredRecipeCount, hasRecipes = false, hasRestrictedSlots, availabilityWarnings, isAuthenticated }: Availability) {
+function renderActions({ isLoadingRecipes, availableRecipeCount, filteredRecipeCount, hasRecipes = false, hasRestrictedSlots, planBlocked, availabilityWarnings, isAuthenticated }: Availability) {
   return renderToStaticMarkup(createElement(GenerateActions, {
     isSaving: false,
     isAuthenticated,
@@ -22,6 +23,7 @@ function renderActions({ isLoadingRecipes, availableRecipeCount, filteredRecipeC
     filteredRecipeCount,
     hasRecipes,
     hasRestrictedSlots,
+    planBlocked,
     onAdjustFilters: vi.fn(),
     availabilityWarnings,
     selectedCount: hasRecipes ? 1 : 0,
@@ -75,7 +77,7 @@ describe('generation availability', () => {
 
   it('blocks shopping and saving when restrictions hide meals and there are no replacements', () => {
     const html = renderActions({ isLoadingRecipes: false, availableRecipeCount: 3,
-      filteredRecipeCount: 0, hasRecipes: true, hasRestrictedSlots: true });
+      filteredRecipeCount: 0, hasRecipes: true, hasRestrictedSlots: true, planBlocked: true });
     expect(html).toContain('調整篩選條件</button>');
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>購物清單<\/button>/);
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>保存<\/button>/);

@@ -5,7 +5,7 @@ import { renderToString } from 'react-dom/server';
 import type { ReactNode } from 'react';
 import { TRANSFER_KEY, draftKey, encodeDraft, parseDraft, type DraftSnapshot } from '@/features/generate/draftStore';
 
-const state = vi.hoisted(() => ({ user: { id: 'A' } as { id: string } | null, loading: false, notice: vi.fn(), query: {} as Record<string, string>, save: vi.fn() }));
+const state = vi.hoisted(() => ({ mixed: false, user: { id: 'A' } as { id: string } | null, loading: false, notice: vi.fn(), query: {} as Record<string, string>, save: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: state.user, loading: state.loading, isAuthenticated: !!state.user, getAccessToken: async () => 'test-token' }) }));
 vi.mock('next/router', () => ({ useRouter: () => ({ isReady: true, query: state.query, replace: vi.fn().mockResolvedValue(true) }) }));
 vi.mock('@/features/generate/services/saveGeneratedPlan', () => ({ saveGeneratedPlan: (...args: unknown[]) => state.save(...args) }));
@@ -19,12 +19,15 @@ vi.mock('@/components/ui/Toast', () => ({ default: () => null, useToast: () => (
 vi.mock('@/features/generate/services/fetchAvailableRecipes', () => ({ fetchAvailableRecipes: async () => [{
   id: 'a', name: '帳戶A晚餐', meal_role: 'complete_meal', is_complete_meal: true, cuisine: 'chinese',
   protein: ['chicken'], primary_protein: 'chicken', diet: [], flavor: [], total_time_minutes: 20,
-}] }));
+}, ...(state.mixed ? [
+  { id: 'side', name: '菜心', meal_role: 'veg_side', diet: ['vegetarian'], primary_protein: 'vegetarian' },
+  { id: 'main', name: '蒸豆腐', meal_role: 'protein_main', diet: ['vegetarian'], primary_protein: 'tofu' },
+] : [])] }));
 const snapshot: DraftSnapshot = { weeklyPlan: { mon: ['a'] }, lockedSlots: { 'mon-0': true }, notices: [],
   preferences: { daysPerWeek: 3, dailyComposition: 'complete_meal', servings: 4, allowCompleteMeal: true,
     budget: 'normal', ingredientReuse: 'normal', exclusions: [], filters: { cuisine: [], dish_type: [], protein: [], method: [], speed: [], difficulty: [], diet: [], flavor: [] } } };
 beforeEach(() => {
-  localStorage.clear(); sessionStorage.clear(); state.user = { id: 'A' }; state.loading = false; state.query = {};
+  state.mixed = false; localStorage.clear(); sessionStorage.clear(); state.user = { id: 'A' }; state.loading = false; state.query = {};
   state.save.mockReset().mockResolvedValue({ success: true });
   localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', snapshot));
 });
@@ -268,4 +271,24 @@ it('preserves the no-beef choice in the saved shopping progress', async () => {
   fireEvent.click(screen.getByRole('button', { name: '保存餐單' }));
   await waitFor(() => expect(state.save).toHaveBeenCalledTimes(1));
   expect(state.save.mock.calls[0][0].shopping_progress.excludeBeef).toBe(true);
+});
+
+it('blocks a restored side-only dinner even when a replacement main is available', async () => {
+  state.mixed = true;
+  const draft = { ...snapshot, weeklyPlan: { mon: ['a', 'side'] }, preferences: {
+    ...snapshot.preferences, dailyComposition: 'meat_veg' as const,
+    filters: { ...snapshot.preferences.filters, diet: ['vegetarian'] },
+  } };
+  localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', draft));
+  render(<GeneratePage />);
+  await screen.findByRole('heading', { name: '菜心' });
+  const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement;
+  expect(button('一鍵生成').disabled).toBe(false);
+  expect(button('購物清單').disabled).toBe(true);
+  expect(button('保存').disabled).toBe(true);
+  expect(screen.getByText(/第1天欠主菜或完整餐/)).toBeTruthy();
+  fireEvent.click(button('一鍵生成'));
+  await screen.findByRole('heading', { name: '蒸豆腐' });
+  expect(button('購物清單').disabled).toBe(false);
+  expect(button('保存').disabled).toBe(false);
 });

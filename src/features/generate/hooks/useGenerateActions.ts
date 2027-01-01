@@ -10,6 +10,7 @@ import { formatShoppingListCopyText } from '@/features/shopping-list/mappers';
 import type { ShoppingProgress } from '@/features/shopping-list/progress/model';
 
 interface UseGenerateActionsOptions {
+  planBlocked?: boolean;
   excludeBeef?: boolean;
   vegetarian?: boolean;
   shoppingProgress?: ShoppingProgress;
@@ -25,6 +26,7 @@ interface UseGenerateActionsOptions {
 }
 
 export function useGenerateActions({
+  planBlocked = false,
   excludeBeef = false,
   vegetarian = false,
   shoppingProgress,
@@ -54,7 +56,7 @@ export function useGenerateActions({
 
   const { shoppingListView, showShoppingList, isShoppingListLoading, shoppingListError,
     preloadShoppingList, handleOpenShoppingList, handleCloseShoppingList, clearShoppingList,
-  } = useGeneratedShoppingList({ excludeBeef, weeklyPlan, pantryIngredients, servings, isAuthenticated, userId, getAccessToken, traceId });
+  } = useGeneratedShoppingList({ planBlocked, excludeBeef, weeklyPlan, pantryIngredients, servings, isAuthenticated, userId, getAccessToken, traceId });
 
   // Save State
   const [saveNotice, setSaveNotice] = useState('');
@@ -133,7 +135,7 @@ export function useGenerateActions({
   const handleSave = useCallback(async (customName?: string) => {
     // State updates are asynchronous; the ref also blocks same-tick clicks
     // and retained callbacks while token retrieval is still pending.
-    if (saveInFlightRef.current) return;
+    if (planBlocked || saveInFlightRef.current) return;
     if (!isAuthenticated) {
       try {
         const redirect = loginRedirect ? loginRedirect() : window.location.pathname;
@@ -178,7 +180,7 @@ export function useGenerateActions({
       saveInFlightRef.current = false;
       setIsSaving(false);
     }
-  }, [isAuthenticated, getAccessToken, weeklyPlan, servings, daysPerWeek, loginRedirect, shoppingProgress]);
+  }, [planBlocked, isAuthenticated, getAccessToken, weeklyPlan, servings, daysPerWeek, loginRedirect, shoppingProgress]);
 
   const handleClearAll = useCallback(() => {
     handleCloseRecipe();

@@ -1,3 +1,4 @@
+import { inspectVisiblePlan } from '@/features/generate/utils/visiblePlan';
 import { describe, expect, it } from 'vitest';
 import { filterMealCandidates, passesRestrictions } from '@/features/generate/utils/mealFilters';
 import { planWeekAdvanced } from '@/lib/mealPlanner';
@@ -45,5 +46,23 @@ describe('Generate dietary constraints', () => {
     expect(replaceRecipeInPlan(plan, 'mon', 1, pool)?.mon[1]?.id).toBe('f');
     expect(getCandidatesForAddRandom(pool, { mon: [null, side] }, 'mon', 'protein_main')).toEqual([chicken]);
     expect(getPlanAvailabilityWarnings({ recipes: pool, composition: 'meat_veg', daysPerWeek: 1 })).toEqual([]);
+  });
+});
+
+describe('visible dinner validation', () => {
+  it('finds sides without mains and hidden days even with valid replacement candidates', () => {
+    const grid = { mon: [null, side], tue: [null, null], wed: [tofu, null], thu: [] };
+    const raw = { ...grid, tue: [chicken, null], fri: [chicken] };
+    expect(inspectVisiblePlan(grid, raw, 'meat_veg', true))
+      .toEqual({ missingMainDays: [1, 2], hasRestrictedSlots: true });
+    expect(inspectVisiblePlan(grid, grid, 'meat_veg', true))
+      .toEqual({ missingMainDays: [1], hasRestrictedSlots: false });
+  });
+
+  it('accepts either main slot and respects the complete-meal setting', () => {
+    const grid = { mon: [null, tofu, side], tue: [{ meal_role: 'complete_meal' }, null, side] };
+    expect(inspectVisiblePlan(grid, grid, 'two_meat_one_veg', true).missingMainDays).toEqual([]);
+    expect(inspectVisiblePlan(grid, grid, 'two_meat_one_veg', false).missingMainDays).toEqual([2]);
+    expect(inspectVisiblePlan({ mon: [side] }, {}, 'complete_meal', true).missingMainDays).toEqual([1]);
   });
 });

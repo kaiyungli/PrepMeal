@@ -18,7 +18,7 @@ import { useGenerateHandlers } from './useGenerateHandlers';
 import { useGenerateActions } from './useGenerateActions';
 import type { GenerateNotify } from './useGeneratePlan';
 import { isVegetarianTag, passesRestrictions } from '../utils/mealFilters';
-import { getVisiblePlan } from '../utils/visiblePlan';
+import { getVisiblePlan, inspectVisiblePlan } from '../utils/visiblePlan';
 import { getPlanAvailabilityWarnings } from '../utils/planAvailability';
 
 export function useGeneratePageController({
@@ -87,6 +87,12 @@ export function useGeneratePageController({
     [safePlan, daysPerWeek, effectiveDishesPerDay]
   );
 
+  const { hasRestrictedSlots, missingMainDays } = inspectVisiblePlan(
+    visiblePlan, plan.weeklyPlan, dailyComposition as keyof typeof COMPOSITION_CONFIG, allowCompleteMeal
+  );
+  const planBlocked = missingMainDays.length > 0 || (hasRestrictedSlots && !filteredRecipes.length)
+    || data.loadingRecipes || !!data.recipesError;
+
   const availabilityWarnings = useMemo(() => getPlanAvailabilityWarnings({
     recipes: filteredRecipes, composition: dailyComposition, daysPerWeek,
     cuisines: preferences.cuisines, exclusions: preferences.exclusions, allowCompleteMeal,
@@ -105,6 +111,7 @@ export function useGeneratePageController({
     vegetarian: diet.some(isVegetarianTag),
     loginRedirect: draft.prepareLogin,
     shoppingProgress: excludeBeef ? { ...draft.shoppingProgress, excludeBeef: true } : draft.shoppingProgress,
+    planBlocked,
     weeklyPlan: visiblePlan,
     pantryIngredients: data.pantryIngredients,
     servings,
@@ -166,8 +173,9 @@ export function useGeneratePageController({
     recipesError: data.recipesError,
     retryRecipes: data.retryRecipes,
     availabilityWarnings,
-    hasRestrictedSlots: Object.entries(visiblePlan).some(([day, slots]) =>
-      slots.some((r, index) => !r && !!plan.weeklyPlan[day]?.[index])),
+    hasRestrictedSlots,
+    missingMainDays,
+    planBlocked,
     pantryIngredients: data.pantryIngredients,
     filteredRecipes,
     

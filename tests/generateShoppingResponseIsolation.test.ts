@@ -28,6 +28,35 @@ beforeEach(() => { vi.clearAllMocks(); service.fetchGeneratedPlanShoppingList.mo
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('Generate shopping list response isolation', () => {
+  it('rejects blocked save, preload and open before login or any request', async () => {
+    const loginRedirect = vi.fn();
+    const { result } = renderHook(() => useGenerateActions({ ...defaults, planBlocked: true, loginRedirect }));
+    await act(async () => {
+      await result.current.handleOpenShoppingList();
+      await result.current.preloadShoppingList();
+      await result.current.handleSave();
+    });
+    expect(token).not.toHaveBeenCalled();
+    expect(service.fetchGeneratedPlanShoppingList).not.toHaveBeenCalled();
+    expect(result.current.showShoppingList).toBe(false);
+    expect(loginRedirect).not.toHaveBeenCalled();
+  });
+
+  it('discards a late response and can preload the same IDs again when unblocked', async () => {
+    const pending = deferred<ShoppingListViewModel>();
+    service.fetchGeneratedPlanShoppingList.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(view('new'));
+    const { result, rerender } = renderHook((planBlocked: boolean) =>
+      useGenerateActions({ ...defaults, planBlocked }), { initialProps: false });
+    let previous!: Promise<void>;
+    await act(async () => { previous = result.current.handleOpenShoppingList(); });
+    rerender(true);
+    expect(result.current.showShoppingList).toBe(false);
+    rerender(false);
+    await act(async () => { await result.current.preloadShoppingList(); });
+    await act(async () => { pending.resolve(view('old')); await previous; });
+    expect(result.current.shoppingListView).toEqual(view('new'));
+  });
+
   it('keeps list B when list A resolves last', async () => {
     const a = deferred<ShoppingListViewModel>();
     service.fetchGeneratedPlanShoppingList.mockReturnValueOnce(a.promise).mockResolvedValueOnce(view('qa-b'));

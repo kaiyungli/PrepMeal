@@ -11,6 +11,8 @@ interface GenerateActionsProps {
   availabilityWarnings?: string[];
   selectedCount: number;
   hasRecipes: boolean;
+  planBlocked?: boolean;
+  missingMainDays?: number[];
   hasRestrictedSlots?: boolean;
   onAdjustFilters?: () => void;
   onClear: () => void;
@@ -29,6 +31,8 @@ export default function GenerateActions({
   availabilityWarnings = [],
   selectedCount,
   hasRecipes,
+  planBlocked = false,
+  missingMainDays = [],
   hasRestrictedSlots = false,
   onAdjustFilters,
   onClear,
@@ -42,7 +46,7 @@ export default function GenerateActions({
   const cannotGenerate = isLoadingRecipes || filteredRecipeCount === 0;
 
   const noMatches = !isLoadingRecipes && !recipesError && availableRecipeCount > 0 && filteredRecipeCount === 0;
-  const blocked = noMatches && hasRestrictedSlots;
+  const blocked = planBlocked || isLoadingRecipes || !!recipesError;
 
   return (
     <div className="bg-white rounded-xl border border-[#DDD0B0] px-4 py-4 flex flex-wrap justify-between items-center gap-3">
@@ -50,7 +54,7 @@ export default function GenerateActions({
         <span className='text-sm font-semibold text-[#3A2010]'>
           已選擇 {selectedCount} 餐
         </span>
-        {!isAuthenticated && <span className="text-xs text-[#765C42]">可預覽購物清單；登入後可保存餐單</span>}
+        {!isAuthenticated && !blocked && <span className="text-xs text-[#765C42]">可預覽購物清單；登入後可保存餐單</span>}
         {(hasRecipes || hasRestrictedSlots) && (
           <button
             onClick={onClear}
@@ -87,6 +91,11 @@ export default function GenerateActions({
           {isSaving ? '保存中...' : '保存'}
         </button>
       </div>
+      {missingMainDays.length > 0 && (
+        <p role="status" className="w-full text-sm text-[#765C42]">
+          第{missingMainDays.join('、')}天欠主菜或完整餐，請先補上才可查看購物清單或保存餐單。
+        </p>
+      )}
       {isLoadingRecipes ? (
         <p role="status" className="w-full text-sm text-[#3A2010]">正在載入食譜…</p>
       ) : !recipesError && filteredRecipeCount === 0 ? (
@@ -94,7 +103,7 @@ export default function GenerateActions({
           {availableRecipeCount === 0
             ? '暫時沒有可用食譜，請稍後再試。'
             : '沒有食譜符合目前條件，請調整篩選條件。系統不會自動放寬飲食限制。'}
-          {blocked && hasRecipes && '調整條件前，暫時無法查看購物清單或保存餐單。'}
+          {blocked && !missingMainDays.length && hasRecipes && '調整條件前，暫時無法查看購物清單或保存餐單。'}
           {noMatches && onAdjustFilters && (
             <button type="button" className={UI.buttonGhost} onClick={onAdjustFilters}>調整篩選條件</button>
           )}
