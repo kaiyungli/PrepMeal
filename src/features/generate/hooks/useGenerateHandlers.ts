@@ -241,15 +241,20 @@ export function useGenerateHandlers({
     });
   }, [lockedSlots, notify, setWeeklyPlan, unlockSlot]);
 
-  const handleClearAll = useCallback((): void => {
+  const handleClearPlan = useCallback((): void => {
     actionsClearAll();
     handleResetPlan();
+  }, [actionsClearAll, handleResetPlan]);
+
+  const handleClearAll = useCallback(() => {
+    handleClearPlan();
     clearFilters();
-  }, [actionsClearAll, handleResetPlan, clearFilters]);
+  }, [handleClearPlan, clearFilters]);
 
   return {
     handleAddRandomRecipe,
     removeRecipe,
+    handleClearPlan,
     handleClearAll,
   };
 }

@@ -10,7 +10,11 @@ import { useSavedPlanShoppingList } from '@/features/plans/hooks/useSavedPlanSho
 export default function ShoppingListSection({ recipeIds, servings = 1, planId = undefined, recipeServings = undefined }) {
   const [isOpen, setIsOpen] = useState(false);
   const progress = useSavedShoppingProgress(planId, isOpen);
-  const { shoppingList, loading, error, fetchShoppingList } = useSavedPlanShoppingList({ recipeIds, servings, recipeServings, planId });
+  // Do not reapply a stale beef selection while the saved constraints load.
+  const excludeBeef = !!planId && (!progress.ready || progress.progress.excludeBeef === true);
+  const { shoppingList, loading, error, fetchShoppingList } = useSavedPlanShoppingList({
+    recipeIds, servings, recipeServings, planId, excludeBeef,
+  });
 
   const handleOpen = () => {
     if (!shoppingList) {

@@ -9,6 +9,7 @@ import { perfNow, perfLog } from '@/utils/perf';
 import { selectionKey, scopeSelections, type OptionalSelections } from '@/features/shopping-list/optionalSelections';
 
 export interface FetchShoppingListOptions {
+  excludeBeef?: boolean;
   optionalSelections?: OptionalSelections;
   traceId?: string;
   token: string | null;
@@ -100,7 +101,7 @@ export async function fetchGeneratedPlanShoppingList(
 
   // Build cache key
   const optionalSelections = scopeSelections(options.optionalSelections || {}, recipeIds);
-  const cacheKey = JSON.stringify([getCacheKey(options.cacheScope, recipeIds, pantryIngredients, servings), selectionKey(optionalSelections)]);
+  const cacheKey = JSON.stringify([getCacheKey(options.cacheScope, recipeIds, pantryIngredients, servings), selectionKey(optionalSelections), options.excludeBeef === true]);
   
   // Check cache first
   const cachedData = getFromCache(cacheKey);
@@ -151,6 +152,7 @@ export async function fetchGeneratedPlanShoppingList(
       },
       body: JSON.stringify({
         recipeIds,
+        ...(options.excludeBeef ? { excludeBeef: true } : {}),
         pantryIngredients,
         servings,
         ...(Object.keys(optionalSelections).length ? { optionalSelections } : {}),

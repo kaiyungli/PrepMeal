@@ -133,7 +133,7 @@ export async function handleShoppingList(
       ? await fetchShoppingListIngredients(supabase, visibleRecipeIds)
       : [];
     const response = calculateShoppingList(visibleRecipes, ingredients, recipeOccurrences, servings, {
-      requestedServings, pantryIngredients, optionalSelections, unitLanguage,
+      requestedServings, pantryIngredients, optionalSelections, unitLanguage, excludeBeef: body?.excludeBeef === true,
     });
     return res.status(200).json(response);
   } catch (err) {

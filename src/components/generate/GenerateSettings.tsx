@@ -9,6 +9,7 @@ import SegmentedControl from '@/components/ui/SegmentedControl';
 interface GenerateSettingsProps {
   hasRecipes?: boolean;
   preferencesOpenRequest?: number;
+  filterRequest?: number;
   daysPerWeek: number;
   setDaysPerWeek: (v: number) => void;
   
@@ -80,11 +81,13 @@ function CheckIcon() {
 export default function GenerateSettings({ 
   hasRecipes = false,
   preferencesOpenRequest = 0,
+  filterRequest = 0,
   daysPerWeek, setDaysPerWeek,
   dailyComposition, setDailyComposition, allowCompleteMeal, setAllowCompleteMeal,
   servings, setServings,
   budget, setBudget,
   filters,
+  exclusions = [], toggleExclusion,
   setFilters,
   onClearAll,
   isFilterExpanded,
@@ -94,10 +97,12 @@ export default function GenerateSettings({
   const [editingSettings, setEditingSettings] = useState(false);
   const [handledOpenRequest, setHandledOpenRequest] = useState(0);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const openRequest = preferencesOpenRequest + filterRequest;
   // An accepted homepage preference entry opens this instance once. Manual
   // collapse remains available after the URL parameters have been consumed.
-  if (handledOpenRequest !== preferencesOpenRequest) {
-    setHandledOpenRequest(preferencesOpenRequest);
+  if (handledOpenRequest !== openRequest) {
+    setHandledOpenRequest(openRequest);
     setEditingSettings(true);
   }
   useEffect(() => {
@@ -105,6 +110,11 @@ export default function GenerateSettings({
     const target = settingsRef.current?.querySelector<HTMLElement>('input:checked, button, select');
     target?.focus();
   }, [preferencesOpenRequest]);
+  useEffect(() => {
+    if (!filterRequest) return;
+    filtersRef.current?.focus();
+    filtersRef.current?.scrollIntoView?.({ block: 'center' });
+  }, [filterRequest]);
   const settingsId = useId();
   const desktopCollapsed = hasRecipes && !editingSettings;
   const compositionLabel = DAILY_COMPOSITION_OPTIONS.find(option => option.value === dailyComposition)?.label;
@@ -130,7 +140,7 @@ export default function GenerateSettings({
   );
 
   // Count active filters
-  const activeCount = Object.values(filters).reduce((sum, arr) => sum + (arr?.length || 0), 0);
+  const activeCount = exclusions.length + Object.values(filters).reduce((sum, arr) => sum + (arr?.length || 0), 0);
   const showClear = Boolean(onClearAll) && activeCount > 0;
 
   return (
@@ -220,14 +230,27 @@ export default function GenerateSettings({
         </div>
 
         {/* Use the shared canonical FilterShell */}
+        <div ref={filtersRef} tabIndex={-1} role="group" aria-label="調整餐單篩選">
         <FilterShell
           activeFilterCount={activeCount}
           isExpanded={isFilterExpanded}
           onToggleExpand={handleToggleFilterExpanded}
         >
           {filterSections.length > 0 && <FilterGroupList sections={filterSections} />}
+          {toggleExclusion && (
+            <label className="flex min-h-11 items-center gap-2 text-sm text-[#3A2010]">
+              <input type="checkbox" checked={exclusions.includes('beef')} onChange={() => toggleExclusion('beef')} />
+              唔食牛肉
+            </label>
+          )}
+          {(filters.diet?.length > 0 || filters.protein?.length > 0 || exclusions.length > 0) && (
+            <p className="text-sm text-[#66594B]">
+              飲食需求須同時符合。主要蛋白及高蛋白只篩選主菜或完整餐，素食及排除項目適用於所有菜式。
+            </p>
+          )}
           <FilterFooter onClear={showClear ? onClearAll : undefined} clearLabel="重設所有設定" />
         </FilterShell>
+        </div>
       </div>
     </div>
   );

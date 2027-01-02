@@ -2,7 +2,7 @@ import type { ShoppingListItemViewModel, ShoppingListViewModel } from '../types'
 
 export type Purchase = { checked: boolean; note: string; quantity: number | null; unit: string; quantityText: string };
 export type ExtraItem = { id: string; name: string; quantity: string; unit: string; note: string; checked: boolean };
-export type ShoppingProgress = { version: 1; items: Record<string, Purchase>; extras: ExtraItem[] };
+export type ShoppingProgress = { version: 1; excludeBeef?: boolean; items: Record<string, Purchase>; extras: ExtraItem[] };
 export const emptyProgress = (): ShoppingProgress => ({ version: 1, items: {}, extras: [] });
 export const itemKey = (item: Pick<ShoppingListItemViewModel, 'ingredientId' | 'name' | 'unit'>) =>
   JSON.stringify([item.ingredientId || item.name.trim().toLowerCase(), item.unit || '']);
@@ -11,7 +11,7 @@ export function validProgress(value: unknown): value is ShoppingProgress {
   if (!value || typeof value !== 'object') return false;
   const v = value as ShoppingProgress;
   const text = (s: unknown, n: number) => typeof s === 'string' && s.length <= n;
-  return v.version === 1 && !!v.items && typeof v.items === 'object' && !Array.isArray(v.items) &&
+  return v.version === 1 && (v.excludeBeef === undefined || typeof v.excludeBeef === 'boolean') && !!v.items && typeof v.items === 'object' && !Array.isArray(v.items) &&
     Object.keys(v.items).length <= 500 && Object.entries(v.items).every(([key, item]) => text(key, 500) && item &&
       typeof item.checked === 'boolean' && text(item.note, 300) && text(item.unit, 50) && text(item.quantityText, 100) &&
       (item.quantity === null || (Number.isFinite(item.quantity) && item.quantity >= 0))) &&
@@ -39,7 +39,7 @@ export function reconcileProgress(progress: ShoppingProgress, view: ShoppingList
     if ((old?.checked && increased) || unitChanged) changed.push(item.name);
     items[key] = { checked: !!old?.checked && !increased, note: old?.note || previousUnit?.note || '', quantity, unit, quantityText: item.quantityText };
   }
-  return { progress: { version: 1 as const, items, extras: progress.extras }, changed };
+  return { progress: { version: 1 as const, items, extras: progress.extras, ...(progress.excludeBeef ? { excludeBeef: true } : {}) }, changed };
 }
 
 export function shoppingText(view: ShoppingListViewModel, progress: ShoppingProgress, all: boolean) {

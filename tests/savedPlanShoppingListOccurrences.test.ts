@@ -297,11 +297,12 @@ describe('/my-plans/[id] → ShoppingListSection request pass-through', () => {
 
   it('posts those props to /api/shopping-list without transforming them', () => {
     expect(section).toContain('export default function ShoppingListSection({ recipeIds, servings = 1, planId = undefined, recipeServings = undefined })');
-    expect(section).toContain('useSavedPlanShoppingList({ recipeIds, servings, recipeServings, planId })');
+    expect(section).toMatch(/useSavedPlanShoppingList\(\{\s*recipeIds, servings, recipeServings, planId, excludeBeef,?\s*\}\)/);
     expect(section).not.toMatch(/recipeIds\s*=|new Set|\.filter\(|\.reduce\(/);
-    expect(request).toContain('export function useSavedPlanShoppingList({ recipeIds, servings, recipeServings, planId }: UseSavedPlanShoppingListOptions)');
+    expect(request).toContain('export function useSavedPlanShoppingList({ recipeIds, servings, recipeServings, planId, excludeBeef = false }: UseSavedPlanShoppingListOptions)');
     expect(request).toContain("fetch('/api/shopping-list'");
     expect(request).toContain('body: JSON.stringify({ recipeIds, servings,');
+    expect(request).toContain('...(excludeBeef ? { excludeBeef: true } : {})');
     expect(request).toContain('...(recipeServings ? { recipeServings } : {})');
   });
 });

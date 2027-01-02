@@ -3,7 +3,7 @@ import { mapRawCategoryToKey } from '@/features/shopping-list/mappers';
 import type { ShoppingListResponse, ShoppingListSection, ShoppingListBuyItem, ShoppingCategoryKey, ShoppingListRecipeGroup, OptionalIngredientGroup } from '@/features/shopping-list/types';
 import { perfLog } from '@/utils/perf';
 import { recipeServingScale } from '@/lib/recipeServings';
-import { containsForbiddenAnimalProtein } from '@/constants/ingredientDietRules';
+import { excludeOptionalIngredient } from '@/constants/optionalDiet';
 import { vegetarianProductNote } from '@/constants/vegetarianProductNotes';
 
 // Unit normalization
@@ -188,7 +188,8 @@ export function calculateShoppingList(
   recipeIngredients: Awaited<ReturnType<typeof fetchShoppingListIngredients>>,
   recipeOccurrences: Map<string, number>,
   servings: number,
-  { requestedServings = new Map<string, number>(), pantryIngredients = [], optionalSelections = new Map<string, Set<string>>(), unitLanguage = 'zh' }: {
+  { requestedServings = new Map<string, number>(), pantryIngredients = [], optionalSelections = new Map<string, Set<string>>(), unitLanguage = 'zh', excludeBeef = false }: {
+    excludeBeef?: boolean;
     requestedServings?: Map<string, number>;
     pantryIngredients?: string[];
     optionalSelections?: Map<string, Set<string>>;
@@ -247,8 +248,8 @@ export function calculateShoppingList(
     if (ing.slug && NOT_PURCHASED_SLUGS.has(ing.slug)) continue;
     // Vegetarian tags describe the base recipe. Animal add-ons are not
     // selected by recipeIds alone; keep all required ingredients unchanged.
-    if (ri.is_optional === true && vegetarianRecipeIds.has(recipeId)
-      && containsForbiddenAnimalProtein({ ingredients: [ing] })) continue;
+    if (ri.is_optional === true &&
+        excludeOptionalIngredient(ing, vegetarianRecipeIds.has(recipeId), excludeBeef)) continue;
 
     if (vegetarianRecipeIds.has(recipeId)) {
       const note = vegetarianProductNote(['vegetarian'], [ing]);

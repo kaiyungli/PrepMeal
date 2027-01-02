@@ -8,11 +8,14 @@ type Availability = {
   availableRecipeCount: number;
   filteredRecipeCount: number;
   hasRecipes?: boolean;
+  hasRestrictedSlots?: boolean;
+  planBlocked?: boolean;
+  missingMainDays?: number[];
   availabilityWarnings?: string[];
   isAuthenticated?: boolean;
 };
 
-function renderActions({ isLoadingRecipes, availableRecipeCount, filteredRecipeCount, hasRecipes = false, availabilityWarnings, isAuthenticated }: Availability) {
+function renderActions({ isLoadingRecipes, availableRecipeCount, filteredRecipeCount, hasRecipes = false, hasRestrictedSlots, planBlocked, missingMainDays, availabilityWarnings, isAuthenticated }: Availability) {
   return renderToStaticMarkup(createElement(GenerateActions, {
     isSaving: false,
     isAuthenticated,
@@ -20,6 +23,10 @@ function renderActions({ isLoadingRecipes, availableRecipeCount, filteredRecipeC
     availableRecipeCount,
     filteredRecipeCount,
     hasRecipes,
+    hasRestrictedSlots,
+    planBlocked,
+    missingMainDays,
+    onAdjustFilters: vi.fn(),
     availabilityWarnings,
     selectedCount: hasRecipes ? 1 : 0,
     onClear: vi.fn(),
@@ -63,11 +70,19 @@ describe('generation availability', () => {
   });
 
   it('explains when filters exclude every available recipe without disabling existing-plan actions', () => {
-    const html = renderActions({ isLoadingRecipes: false, availableRecipeCount: 3, filteredRecipeCount: 0, hasRecipes: true });
+    const html = renderActions({ isLoadingRecipes: false, availableRecipeCount: 3, filteredRecipeCount: 0, hasRecipes: true, hasRestrictedSlots: true });
     expect(generateButton(html)).toContain('disabled=""');
-    expect(html).toContain('沒有食譜符合目前條件，請調整篩選條件。');
+    expect(html).toContain('目前條件下無法生成新餐單。購物清單及保存餐單只會包含畫面上的菜式。');
     expect(html.match(/<button\b[^>]*>購物清單<\/button>/)?.[0]).not.toContain('disabled=""');
     expect(html.match(/<button\b[^>]*>保存<\/button>/)?.[0]).not.toContain('disabled=""');
+  });
+
+  it('blocks shopping and saving when restrictions hide the main', () => {
+    const html = renderActions({ isLoadingRecipes: false, availableRecipeCount: 3,
+      filteredRecipeCount: 0, hasRecipes: true, hasRestrictedSlots: true, planBlocked: true, missingMainDays: [1] });
+    expect(html).toContain('調整篩選條件</button>');
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>購物清單<\/button>/);
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>保存<\/button>/);
   });
 
   it('enables generation and hides availability messages when candidates exist', () => {
