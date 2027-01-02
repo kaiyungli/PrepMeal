@@ -21,6 +21,7 @@ vi.mock('@/features/generate/services/fetchAvailableRecipes', () => ({ fetchAvai
   protein: ['chicken'], primary_protein: 'chicken', diet: [], flavor: [], total_time_minutes: 20,
 }, ...(state.mixed ? [
   { id: 'side', name: '菜心', meal_role: 'veg_side', diet: ['vegetarian'], primary_protein: 'vegetarian' },
+  { id: 'fish-side', name: '魚露炒椰菜', meal_role: 'veg_side', diet: [], primary_protein: 'fish' },
   { id: 'main', name: '蒸豆腐', meal_role: 'protein_main', diet: ['vegetarian'], primary_protein: 'tofu' },
 ] : [])] }));
 const snapshot: DraftSnapshot = { weeklyPlan: { mon: ['a'] }, lockedSlots: { 'mon-0': true }, notices: [],
@@ -31,7 +32,7 @@ beforeEach(() => {
   state.save.mockReset().mockResolvedValue({ success: true });
   localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', snapshot));
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('real generate page draft integration', () => {
   it('clears meals and locks without losing exclusions, filters or household settings', async () => {
@@ -291,4 +292,34 @@ it('blocks a restored side-only dinner even when a replacement main is available
   await screen.findByRole('heading', { name: '蒸豆腐' });
   expect(button('購物清單').disabled).toBe(false);
   expect(button('保存').disabled).toBe(false);
+});
+
+it('shops and saves only the visible main when a side is restricted and no new recipes match', async () => {
+  state.mixed = true;
+  const draft = { ...snapshot, weeklyPlan: { mon: ['main', 'fish-side'] }, preferences: {
+    ...snapshot.preferences, dailyComposition: 'meat_veg' as const,
+    filters: { ...snapshot.preferences.filters, diet: ['vegetarian'] },
+  } };
+  localStorage.setItem(draftKey('user:A'), encodeDraft('user:A', draft));
+  const http = vi.fn().mockResolvedValue({ ok: true, json: async () => ({
+    pantry: [], toBuy: [], byRecipe: [], summary: { pantryCount: 0, toBuyCount: 0, sectionCount: 0 },
+  }) });
+  vi.stubGlobal('fetch', http);
+  render(<GeneratePage />);
+  await screen.findByRole('heading', { name: '蒸豆腐' });
+  const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement;
+  fireEvent.click(button('修改設定'));
+  fireEvent.click(button('雞'));
+  expect(screen.queryByText('魚露炒椰菜')).toBeNull();
+  expect(button('一鍵生成').disabled).toBe(true);
+  expect(button('購物清單').disabled).toBe(false);
+  expect(button('保存').disabled).toBe(false);
+  fireEvent.click(button('購物清單'));
+  await waitFor(() => expect(http).toHaveBeenCalledWith('/api/shopping-list', expect.anything()));
+  const request = http.mock.calls.find(([url]) => url === '/api/shopping-list');
+  expect(JSON.parse(request?.[1].body).recipeIds).toEqual(['main']);
+  fireEvent.click(button('保存'));
+  fireEvent.click(button('保存餐單'));
+  await waitFor(() => expect(state.save).toHaveBeenCalledTimes(1));
+  expect(state.save.mock.calls[0][0].items.map((item: { recipe_id: string }) => item.recipe_id)).toEqual(['main']);
 });

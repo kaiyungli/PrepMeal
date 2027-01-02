@@ -102,8 +102,9 @@ export default function GenerateActions({
         <p role="status" className="w-full text-sm text-[#3A2010]">
           {availableRecipeCount === 0
             ? '暫時沒有可用食譜，請稍後再試。'
-            : '沒有食譜符合目前條件，請調整篩選條件。系統不會自動放寬飲食限制。'}
-          {blocked && !missingMainDays.length && hasRecipes && '調整條件前，暫時無法查看購物清單或保存餐單。'}
+            : hasRecipes && !blocked
+              ? '目前條件下無法生成新餐單。購物清單及保存餐單只會包含畫面上的菜式。'
+              : '沒有食譜符合目前條件，請調整篩選條件。系統不會自動放寬飲食限制。'}
           {noMatches && onAdjustFilters && (
             <button type="button" className={UI.buttonGhost} onClick={onAdjustFilters}>調整篩選條件</button>
           )}

@@ -90,7 +90,8 @@ export function useGeneratePageController({
   const { hasRestrictedSlots, missingMainDays } = inspectVisiblePlan(
     visiblePlan, plan.weeklyPlan, dailyComposition as keyof typeof COMPOSITION_CONFIG, allowCompleteMeal
   );
-  const planBlocked = missingMainDays.length > 0 || (hasRestrictedSlots && !filteredRecipes.length)
+  // Candidate counts govern new generation only. Validate existing dinners by their visible mains.
+  const planBlocked = missingMainDays.length > 0
     || data.loadingRecipes || !!data.recipesError;
 
   const availabilityWarnings = useMemo(() => getPlanAvailabilityWarnings({
